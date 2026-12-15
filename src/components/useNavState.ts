@@ -2,7 +2,7 @@
  * @module components/useNavState
  * Scroll-progress hairline hook and IntersectionObserver scrollspy hook for {@link NavBar}.
  */
-import { useEffect, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 
 /**
  * Updates `--scroll-p` on the hairline progress bar as the visitor scrolls.
@@ -56,4 +56,67 @@ export function useActiveSection(sectionIds: readonly string[]): string {
   }, [sectionIds]);
 
   return activeId;
+}
+
+function isTypingTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable;
+}
+
+/**
+ * Listens for Cmd+K, Ctrl+K, or `/` (when not typing in a field) to open the search palette.
+ * @param onOpen Callback invoked when the shortcut is triggered.
+ */
+export function useFindShortcut(onOpen: () => void): void {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent): void => {
+      const isCmdK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
+      const isSlash = event.key === '/' && !isTypingTarget(event.target);
+      if (isCmdK || isSlash) {
+        event.preventDefault();
+        onOpen();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onOpen]);
+}
+
+/** Modal state and handlers returned by {@link useNavModals}. */
+export interface NavModalsState {
+  readonly menuOpen: boolean;
+  readonly setMenuOpen: (open: boolean) => void;
+  readonly findOpen: boolean;
+  readonly toggleRef: RefObject<HTMLButtonElement | null>;
+  readonly findRef: RefObject<HTMLButtonElement | null>;
+  readonly openFind: () => void;
+  readonly closeMenu: () => void;
+  readonly closeFind: () => void;
+}
+
+/**
+ * Manages mobile drawer + Find Palette open states, refs, focus restoration, and ⌘K shortcut.
+ * @returns Modal state and handlers for {@link NavBar}.
+ */
+export function useNavModals(): NavModalsState {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [findOpen, setFindOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const findRef = useRef<HTMLButtonElement>(null);
+  const openFind = useCallback((): void => {
+    setFindOpen(true);
+  }, []);
+  useFindShortcut(openFind);
+  const closeMenu = (): void => {
+    setMenuOpen(false);
+    toggleRef.current?.focus();
+  };
+  const closeFind = (): void => {
+    setFindOpen(false);
+    findRef.current?.focus();
+  };
+  return { menuOpen, setMenuOpen, findOpen, toggleRef, findRef, openFind, closeMenu, closeFind };
 }

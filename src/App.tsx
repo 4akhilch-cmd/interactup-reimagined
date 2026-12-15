@@ -13,6 +13,7 @@ import {
 import { CollegesStepper } from './components/CollegesStepper';
 import { CompaniesShowcase } from './components/CompaniesShowcase';
 import { CompetitionsStrip } from './components/CompetitionsStrip';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FoundersJourney } from './components/FoundersJourney';
 import { HeroStage } from './components/HeroStage';
@@ -141,6 +142,15 @@ function AppShell(): ReactElement {
           {audience === null || audience === 'student' ? <MemberBenefits /> : null}
         </Section>
         <OrderedSections order={order} />
+        <Section
+          id="faq"
+          number="09"
+          eyebrow="Common Questions"
+          title="Asked often"
+          intro="Direct answers from InteractUp's real community guidelines, programmes and partnership process."
+        >
+          <FaqSection />
+        </Section>
       </main>
       <Footer />
       <MobileStickyBar />

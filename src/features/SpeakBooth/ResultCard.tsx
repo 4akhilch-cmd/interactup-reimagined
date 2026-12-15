@@ -9,9 +9,15 @@ import { LINKS } from '../../content/links';
 import type { BoothLangCode } from '../../core/booth-lang';
 import { encodeCardToken } from '../../core/card-params';
 import { formatShareText, type SpeechScore, type TranscriptSegment } from '../../core/speech-score';
+import {
+  buildStageLadder,
+  recordLadderAttempt,
+  type StageLadderSnapshot,
+} from '../../core/stage-ladder';
 import type { SpeakTopic } from '../../core/topics';
 import { shareOrCopy } from '../../lib/speech-browser';
 import { CoachPanel } from './CoachPanel';
+import { StageLadder } from './StageLadder';
 
 /** Props for {@link ResultCard}. */
 export interface ResultCardProps {
@@ -194,12 +200,13 @@ function outcomeLabel(outcome: 'shared' | 'copied' | 'unavailable', copiedText: 
   return 'Copy unavailable in this browser';
 }
 
-function buildCardShareUrl(topic: SpeakTopic, score: SpeechScore): string {
+function buildCardShareUrl(topic: SpeakTopic, score: SpeechScore, streak: number): string {
   const token = encodeCardToken({
     topicId: topic.id,
     score: score.overall,
     wpm: score.wpm,
     fillers: score.fillerCount,
+    ...(streak >= 2 ? { streak } : {}),
   });
   return `${window.location.origin}/?card=${encodeURIComponent(token)}`;
 }
@@ -236,6 +243,9 @@ export function ResultCard(props: ResultCardProps): ReactElement {
   const { lang = 'en-IN', topic, transcript, score, onRetry } = props;
   const [shareStatus, setShareStatus] = useState<string | null>(null);
   const [cardStatus, setCardStatus] = useState<string | null>(null);
+  const [ladder] = useState<StageLadderSnapshot>(() =>
+    buildStageLadder(recordLadderAttempt({ score: score.overall, wpm: score.wpm, lang })),
+  );
 
   const handleShare = (): void => {
     void shareOrCopy(formatShareText(topic, score)).then((o) => {
@@ -243,7 +253,7 @@ export function ResultCard(props: ResultCardProps): ReactElement {
     });
   };
   const handleShareCard = (): void => {
-    void shareOrCopy(buildCardShareUrl(topic, score)).then((o) => {
+    void shareOrCopy(buildCardShareUrl(topic, score, ladder.streak)).then((o) => {
       setCardStatus(outcomeLabel(o, 'Card link copied!'));
     });
   };
@@ -251,6 +261,7 @@ export function ResultCard(props: ResultCardProps): ReactElement {
   return (
     <div className="sb-result" aria-live="polite">
       <ShareCardSummary topic={topic} score={score} />
+      <StageLadder ladder={ladder} />
       <CoachPanel lang={lang} topic={topic} transcript={transcript} score={score} />
       <TranscriptPreview segments={score.segments} />
       <ResultActions

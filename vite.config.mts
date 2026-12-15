@@ -8,8 +8,8 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import type { ApiHandler } from './src/lib/http';
 
 /** Add every `api/<name>.ts` route here so `npm run dev` serves it. */
-const API_ROUTES = new Set(['health', 'coach', 'enquiry', 'card', 'events.ics']);
-const SERVER_ENV_KEYS = ['GEMINI_API_KEY', 'ENQUIRY_WEBHOOK_URL'] as const;
+const API_ROUTES = new Set(['health', 'coach', 'enquiry', 'card', 'events.ics', 'content']);
+const SERVER_ENV_KEYS = ['GEMINI_API_KEY', 'ENQUIRY_WEBHOOK_URL', 'CONTENT_SHEET_CSV_URL'] as const;
 
 function hydrateServerEnv(mode: string): void {
   const loaded = loadEnv(mode, process.cwd(), '');

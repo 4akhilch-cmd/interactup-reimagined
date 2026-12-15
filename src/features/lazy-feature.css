@@ -24,3 +24,14 @@
 .lf-skel-brief {
   min-height: 26rem;
 }
+
+/* Defer off-screen Style & Layout work on initial load while keeping anchor jumps working */
+main > section:not(#stage),
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+.lf-skeleton {
+  contain: layout style;
+}

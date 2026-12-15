@@ -177,6 +177,8 @@ async function runWalkthrough(page: Page, isPhone: boolean, marks: BeatMark[]): 
   await page.goto(`${LIVE_URL}/api/card?topicId=stage-1&score=86&wpm=132&fillers=0`, {
     waitUntil: 'networkidle',
   });
+  await expect(page.locator('svg')).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('parsererror')).toHaveCount(0);
   await page.waitForTimeout(3000);
   await page.goto(`${LIVE_URL}/?for=student`, { waitUntil: 'networkidle' });
   await installCursorHighlight(page);
@@ -254,13 +256,14 @@ async function runWalkthrough(page: Page, isPhone: boolean, marks: BeatMark[]): 
   }
   const scopeBtn = partners.getByRole('button', { name: /Scope a project/i }).first();
   if ((await scopeBtn.count()) > 0) {
-    await tapAndPause(page, scopeBtn, 2000);
+    await tapAndPause(page, scopeBtn, 400);
   }
   const briefAnchor = partners.locator('.lf-skeleton, .pbb-shell').first();
   if ((await briefAnchor.count()) > 0) {
     await briefAnchor.scrollIntoViewIfNeeded();
   }
   await expect(partners.getByLabel('Company or brand name')).toBeVisible({ timeout: 12_000 });
+  await page.waitForTimeout(1000);
   await partners
     .getByLabel('Company or brand name')
     .pressSequentially('Apex Retail India', { delay: 30 });

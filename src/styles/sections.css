@@ -551,6 +551,70 @@
   margin-top: var(--space-1);
 }
 
+/* #faq: editorial Paper accordion before #join */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 52rem;
+  border-top: 1px solid var(--ink);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.faq-heading {
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 3.25rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-base);
+  cursor: pointer;
+}
+
+.faq-trigger:hover,
+.faq-trigger-open {
+  background: var(--card);
+}
+
+.faq-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-text);
+  min-width: 1.6rem;
+}
+
+.faq-q {
+  flex: 1;
+}
+
+.faq-icon {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.faq-panel {
+  padding: 0 var(--space-4) var(--space-4) 2.75rem;
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
 @media (min-width: 48rem) {
   .stepper-layout {
     grid-template-columns: minmax(15rem, 20rem) 1fr;

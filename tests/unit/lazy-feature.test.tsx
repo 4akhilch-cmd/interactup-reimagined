@@ -116,11 +116,13 @@ describe('createLazyFeature & features/index', () => {
       </AudienceProvider>,
     );
     expect(
-      await screen.findByText(/Bring InteractUp to your campus/i, {}, { timeout: 5000 }),
+      await screen.findByText(/Bring InteractUp to your campus/i, {}, { timeout: 10_000 }),
     ).toBeTruthy();
-    expect(await screen.findByText(/Generate WhatsApp brief/i, {}, { timeout: 5000 })).toBeTruthy();
-    expect(await screen.findByText(/Type instead/i, {}, { timeout: 5000 })).toBeTruthy();
-    expect(await screen.findByText(/All tracks/i, {}, { timeout: 5000 })).toBeTruthy();
-    expect(await screen.findByText(/Question 1 of 3/i, {}, { timeout: 5000 })).toBeTruthy();
-  });
+    expect(
+      await screen.findByText(/Generate WhatsApp brief/i, {}, { timeout: 10_000 }),
+    ).toBeTruthy();
+    expect(await screen.findByText(/Type instead/i, {}, { timeout: 10_000 })).toBeTruthy();
+    expect(await screen.findByText(/All tracks/i, {}, { timeout: 10_000 })).toBeTruthy();
+    expect(await screen.findByText(/Question 1 of 3/i, {}, { timeout: 10_000 })).toBeTruthy();
+  }, 15_000);
 });

@@ -282,3 +282,18 @@ test('Speak Booth Hindi language picker emits Hindi recognition result and rende
   await expect(booth.getByText('Words / min')).toBeVisible();
   await expect(booth.getByRole('button', { name: 'Share my card' })).toBeVisible();
 });
+
+test('PWA service worker registers and serves the app shell offline', async ({ page, context }) => {
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.evaluate(async () => {
+    if ('serviceWorker' in navigator) {
+      await navigator.serviceWorker.ready;
+    }
+  });
+  await page.reload({ waitUntil: 'networkidle' });
+
+  await context.setOffline(true);
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#stage-heading')).toBeVisible({ timeout: 10_000 });
+  await context.setOffline(false);
+});

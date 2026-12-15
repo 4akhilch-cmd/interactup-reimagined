@@ -26,18 +26,27 @@ export const CircleQuiz = createLazyFeature(
   'Loading Find Your Circle quiz…',
 );
 
+const SKEL_BRIEF = 'lf-skel-brief';
+
 /** Lazy-loaded Company Project Brief Builder. */
 export const ProjectBriefBuilder = createLazyFeature(
   async () => ({
     default: (await import('./ProjectBriefBuilder/ProjectBriefBuilder')).ProjectBriefBuilder,
   }),
-  'lf-skel-brief',
+  SKEL_BRIEF,
   'Loading Project Brief Builder…',
 );
 
 /** Lazy-loaded Campus Chapter enquiry form for colleges. */
 export const CampusEnquiry = createLazyFeature(
   async () => ({ default: (await import('./CampusEnquiry/CampusEnquiry')).CampusEnquiry }),
-  'lf-skel-brief',
+  SKEL_BRIEF,
   'Loading campus enquiry form…',
+);
+
+/** Lazy-loaded bulletin strip backed by `GET /api/content` (hides when empty). */
+export const BulletinStrip = createLazyFeature(
+  async () => ({ default: (await import('./BulletinStrip/BulletinStrip')).BulletinStrip }),
+  SKEL_BRIEF,
+  'Loading bulletin…',
 );

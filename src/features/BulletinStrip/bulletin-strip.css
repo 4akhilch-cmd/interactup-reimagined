@@ -1,0 +1,64 @@
+.bs-strip {
+  background: var(--card);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-poster);
+}
+
+.bs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bs-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text);
+}
+
+.bs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bs-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--hairline);
+}
+
+.bs-copy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.bs-title {
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.bs-detail {
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.bs-link {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-text);
+  white-space: nowrap;
+}

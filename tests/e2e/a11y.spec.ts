@@ -97,3 +97,23 @@ test('partner one-pager passes WCAG 2.2 AA and prints on exactly 1 A4 page', asy
     expect(pageMatches.length).toBe(1);
   }
 });
+
+test('case study judge page passes WCAG 2.2 AA and has keyboard before/after slider', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/case-study.html');
+  await page.waitForSelector('h1');
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+
+  const slider = page.getByRole('slider', {
+    name: /Compare old interactup\.in hero and reimagined hero/i,
+  });
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveValue('51');
+});

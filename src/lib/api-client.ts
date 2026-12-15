@@ -10,6 +10,7 @@ import {
   type CoachApiResponse,
   type CoachRequest,
 } from '../core/coach-prompt';
+import { getBundledContent, type ContentApiResponse } from '../core/content-sheet';
 
 /** Payload sent to `POST /api/enquiry`. */
 export interface EnquiryClientPayload {
@@ -85,5 +86,21 @@ export async function submitEnquiry(
     return json;
   } catch {
     return { ok: false, error: 'Network unavailable — send on WhatsApp to finish.' };
+  }
+}
+
+/**
+ * Fetches live Google-Sheet-backed content from `GET /api/content`, falling back
+ * to bundled content on any network or parse failure.
+ */
+export async function fetchLiveContent(fetchFn: typeof fetch = fetch): Promise<ContentApiResponse> {
+  try {
+    const res = await fetchFn('/api/content', { method: 'GET' });
+    if (!res.ok) return getBundledContent();
+    const json = (await res.json()) as Partial<ContentApiResponse>;
+    if (json.ok !== true || !Array.isArray(json.competitions)) return getBundledContent();
+    return json as ContentApiResponse;
+  } catch {
+    return getBundledContent();
   }
 }

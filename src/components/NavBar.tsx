@@ -3,9 +3,10 @@
  * Sticky glass navigation bar with mobile drawer, focus trap, Escape handling
  * and an optional active-audience reset pill.
  */
-import { useEffect, useRef, useState, type ReactElement, type RefObject } from 'react';
+import { useEffect, useRef, type ReactElement, type RefObject } from 'react';
 import type { Audience } from '../content/programs';
-import { useActiveSection, useScrollProgress } from './useNavState';
+import { FindPalette, FindTriggerButton } from './FindPalette';
+import { useActiveSection, useNavModals, useScrollProgress } from './useNavState';
 
 /** A single navigation link targeting an anchored section. */
 export interface NavItem {
@@ -147,15 +148,49 @@ interface NavActionsProps {
   readonly audience: Audience | null;
   readonly menuOpen: boolean;
   readonly toggleRef: RefObject<HTMLButtonElement | null>;
+  readonly findRef: RefObject<HTMLButtonElement | null>;
   readonly onClearAudience?: () => void;
+  readonly onOpenFind: () => void;
   readonly onOpenMenu: () => void;
+}
+
+function MenuToggleButton({
+  toggleRef,
+  menuOpen,
+  onOpenMenu,
+}: {
+  readonly toggleRef: RefObject<HTMLButtonElement | null>;
+  readonly menuOpen: boolean;
+  readonly onOpenMenu: () => void;
+}): ReactElement {
+  return (
+    <button
+      ref={toggleRef}
+      type="button"
+      className="menu-toggle"
+      aria-label="Open navigation menu"
+      aria-expanded={menuOpen}
+      onClick={onOpenMenu}
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path
+          d="M3 5h14M3 10h14M3 15h14"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </button>
+  );
 }
 
 function NavActions({
   audience,
   menuOpen,
   toggleRef,
+  findRef,
   onClearAudience,
+  onOpenFind,
   onOpenMenu,
 }: NavActionsProps): ReactElement {
   return (
@@ -171,24 +206,8 @@ function NavActions({
           <span aria-hidden="true">✕</span>
         </button>
       ) : null}
-
-      <button
-        ref={toggleRef}
-        type="button"
-        className="menu-toggle"
-        aria-label="Open navigation menu"
-        aria-expanded={menuOpen}
-        onClick={onOpenMenu}
-      >
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path
-            d="M3 5h14M3 10h14M3 15h14"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </button>
+      <FindTriggerButton btnRef={findRef} onClick={onOpenFind} />
+      <MenuToggleButton toggleRef={toggleRef} menuOpen={menuOpen} onOpenMenu={onOpenMenu} />
     </div>
   );
 }
@@ -219,16 +238,10 @@ function DesktopNavLinks({ activeId }: { readonly activeId: string }): ReactElem
  * @returns The header element.
  */
 export function NavBar({ audience = null, onClearAudience }: NavBarProps = {}): ReactElement {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const m = useNavModals();
   const progressRef = useRef<HTMLDivElement>(null);
   const activeId = useActiveSection(NAV_SECTION_IDS);
   useScrollProgress(progressRef);
-
-  const closeMenu = (): void => {
-    setMenuOpen(false);
-    toggleRef.current?.focus();
-  };
 
   return (
     <header className="site-header">
@@ -239,18 +252,21 @@ export function NavBar({ audience = null, onClearAudience }: NavBarProps = {}): 
         <DesktopNavLinks activeId={activeId} />
         <NavActions
           audience={audience}
-          menuOpen={menuOpen}
-          toggleRef={toggleRef}
+          menuOpen={m.menuOpen}
+          toggleRef={m.toggleRef}
+          findRef={m.findRef}
           onClearAudience={onClearAudience}
+          onOpenFind={m.openFind}
           onOpenMenu={() => {
-            setMenuOpen(true);
+            m.setMenuOpen(true);
           }}
         />
       </nav>
       <div className="nav-progress-track" aria-hidden="true">
         <div ref={progressRef} className="nav-progress-bar" />
       </div>
-      <MobileDrawer open={menuOpen} onClose={closeMenu} />
+      <MobileDrawer open={m.menuOpen} onClose={m.closeMenu} />
+      <FindPalette open={m.findOpen} onClose={m.closeFind} />
     </header>
   );
 }

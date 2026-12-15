@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AudienceProvider, parseAudience, useAudience } from '../../src/hooks/useAudience';
+import { registerServiceWorker } from '../../src/lib/sw-register';
 
 function Probe(): ReactElement {
   const { audience, setAudience } = useAudience();
@@ -130,5 +131,23 @@ describe('AudienceProvider & useAudience', () => {
     render(<Probe />);
     await user.click(screen.getByRole('button', { name: 'Choose college' }));
     expect(screen.getByTestId('current').textContent).toBe('none');
+  });
+
+  it('registers /sw.js after load when serviceWorker is supported', () => {
+    const register = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: { register },
+    });
+    registerServiceWorker();
+    expect(register).toHaveBeenCalledWith('/sw.js');
+
+    Object.defineProperty(document, 'readyState', { configurable: true, value: 'loading' });
+    register.mockClear();
+    registerServiceWorker();
+    expect(register).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event('load'));
+    expect(register).toHaveBeenCalledWith('/sw.js');
+    Object.defineProperty(document, 'readyState', { configurable: true, value: 'complete' });
   });
 });

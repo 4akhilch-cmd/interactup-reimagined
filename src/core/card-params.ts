@@ -11,6 +11,7 @@ const CardQuerySchema = z.object({
   score: z.coerce.number().optional(),
   wpm: z.coerce.number().optional(),
   fillers: z.coerce.number().optional(),
+  streak: z.coerce.number().optional(),
 });
 
 /** Validated, clamped score-card parameters. */
@@ -20,6 +21,7 @@ export interface CardParams {
   readonly score: number;
   readonly wpm: number;
   readonly fillers: number;
+  readonly streak?: number;
 }
 
 const TOPIC_MAP = new Map(SPEAK_TOPICS.map((t) => [t.id, t]));
@@ -48,27 +50,33 @@ export function parseCardParams(searchParams: URLSearchParams): CardParams {
     score: searchParams.get('score') ?? undefined,
     wpm: searchParams.get('wpm') ?? undefined,
     fillers: searchParams.get('fillers') ?? undefined,
+    streak: searchParams.get('streak') ?? undefined,
   });
   const data = raw.success ? raw.data : {};
   const topic = resolveTopic(data.topicId);
+  const streak = clampInt(data.streak, 0, 365, 0);
   return {
     topicId: topic.id,
     topicPrompt: topic.prompt,
     score: clampInt(data.score, 0, 100, 82),
     wpm: clampInt(data.wpm, 0, 350, 130),
     fillers: clampInt(data.fillers, 0, 100, 1),
+    ...(streak >= 2 ? { streak } : {}),
   };
 }
 
-/** Encodes score-card params into a compact `topicId,score,wpm,fillers` token for `/?card=`. */
+/** Encodes score-card params into a compact `topicId,score,wpm,fillers[,streak]` token for `/?card=`. */
 export function encodeCardToken(params: Omit<CardParams, 'topicPrompt'>): string {
-  const qs = new URLSearchParams({
+  const fields: Record<string, string> = {
     topicId: params.topicId,
     score: String(params.score),
     wpm: String(params.wpm),
     fillers: String(params.fillers),
-  });
-  return qs.toString();
+  };
+  if (params.streak !== undefined && params.streak >= 2) {
+    fields['streak'] = String(Math.min(365, Math.round(params.streak)));
+  }
+  return new URLSearchParams(fields).toString();
 }
 
 /** Builds the `/api/card?...` image URL for a given set of score-card params. */
@@ -127,6 +135,9 @@ export function renderCardSvg(params: CardParams): string {
     '<text x="226" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#f5efe6">SPEAK BOOTH</text>',
     `<text x="226" y="335" text-anchor="middle" font-family="system-ui,sans-serif" font-size="168" font-weight="800" fill="#f2a922">${String(params.score)}</text>`,
     '<text x="226" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#f5efe6">OUT OF 100</text>',
+    params.streak && params.streak >= 2
+      ? `<text x="226" y="454" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#f5efe6">${String(params.streak)}-DAY STREAK</text>`
+      : '',
     `<text x="226" y="510" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#f2a922">${String(params.wpm)} WPM  ·  ${String(params.fillers)} FILLERS</text>`,
     `<text x="464" y="136" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#184a33">${escapeXml(subtitle.toUpperCase())}</text>`,
     ...lines.map(

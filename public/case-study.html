@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="60-second judge case study for the InteractUp redesign: measured Lighthouse before/after metrics, interactive hero comparison, four audience journeys, and day-1 architecture."
+    />
+    <title>InteractUp — Redesign Case Study (60-Second Judge Brief)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/case-study.css" />
+    <script src="/case-study.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="cs-header">
+      <div class="cs-container cs-nav">
+        <a class="cs-brand" href="/">
+          <span class="cs-mark" aria-hidden="true">IU</span>
+          <span>InteractUp</span>
+        </a>
+        <div class="cs-nav-links">
+          <a href="/#stage">Live site</a>
+          <a href="/partners.html">Partner one-pager</a>
+          <button type="button" id="cs-print-btn" class="cs-btn-ink">Print / Save PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="cs-main">
+      <section class="cs-hero">
+        <div class="cs-container">
+          <p class="cs-kicker">60-Second Judge Brief · Paper + Poster Redesign</p>
+          <h1>Built so InteractUp can ship it <em>tomorrow.</em></h1>
+          <p class="cs-lede">
+            A ground-up reimagining of interactup.in using 100% real InteractUp programmes, forms,
+            competitions and official Survey of India boundaries — zero fake testimonials, zero
+            placeholder data, zero external bloat.
+          </p>
+        </div>
+      </section>
+
+      <section class="cs-poster" aria-labelledby="metrics-heading">
+        <div class="cs-container">
+          <p class="cs-poster-kicker">01 · Before → After (Lighthouse mobile, measured 15 Dec 10:20 IST)</p>
+          <h2 id="metrics-heading" class="cs-poster-title">MEASURED IMPACT</h2>
+          <div class="cs-metrics-grid">
+            <article class="cs-metric">
+              <p class="cs-metric-label">Performance score</p>
+              <p class="cs-metric-nums">
+                <span class="cs-before">36</span>
+                <span class="cs-arrow" aria-hidden="true">→</span>
+                <strong class="cs-after">83</strong>
+              </p>
+              <div class="cs-bars" aria-hidden="true">
+                <span class="cs-bar cs-bar-before bar-w-36"></span>
+                <span class="cs-bar cs-bar-after bar-w-83"></span>
+              </div>
+            </article>
+
+            <article class="cs-metric">
+              <p class="cs-metric-label">Largest Contentful Paint</p>
+              <p class="cs-metric-nums">
+                <span class="cs-before">19.1 s</span>
+                <span class="cs-arrow" aria-hidden="true">→</span>
+                <strong class="cs-after">1.2 s</strong>
+              </p>
+              <div class="cs-bars" aria-hidden="true">
+                <span class="cs-bar cs-bar-before bar-w-100"></span>
+                <span class="cs-bar cs-bar-after bar-w-6"></span>
+              </div>
+            </article>
+
+            <article class="cs-metric">
+              <p class="cs-metric-label">Total page weight</p>
+              <p class="cs-metric-nums">
+                <span class="cs-before">9.6 MB</span>
+                <span class="cs-arrow" aria-hidden="true">→</span>
+                <strong class="cs-after">266 KB</strong>
+              </p>
+              <div class="cs-bars" aria-hidden="true">
+                <span class="cs-bar cs-bar-before bar-w-100"></span>
+                <span class="cs-bar cs-bar-after bar-w-3"></span>
+              </div>
+            </article>
+
+            <article class="cs-metric">
+              <p class="cs-metric-label">Accessibility</p>
+              <p class="cs-metric-nums">
+                <span class="cs-before">97</span>
+                <span class="cs-arrow" aria-hidden="true">→</span>
+                <strong class="cs-after">100</strong>
+              </p>
+              <div class="cs-bars" aria-hidden="true">
+                <span class="cs-bar cs-bar-before bar-w-97"></span>
+                <span class="cs-bar cs-bar-after bar-w-100"></span>
+              </div>
+            </article>
+
+            <article class="cs-metric">
+              <p class="cs-metric-label">Best practices</p>
+              <p class="cs-metric-nums">
+                <span class="cs-before">96</span>
+                <span class="cs-arrow" aria-hidden="true">→</span>
+                <strong class="cs-after">100</strong>
+              </p>
+              <div class="cs-bars" aria-hidden="true">
+                <span class="cs-bar cs-bar-before bar-w-96"></span>
+                <span class="cs-bar cs-bar-after bar-w-100"></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" aria-labelledby="compare-heading">
+        <div class="cs-container cs-compare-layout">
+          <div class="cs-compare-copy">
+            <p class="cs-kicker">02 · Mobile Hero Comparison (390×844)</p>
+            <h2 id="compare-heading">Old interactup.in vs Reimagined</h2>
+            <p>
+              Drag or use Left/Right arrow keys on the slider to compare the live
+              <code>interactup.in</code> phone hero against the Paper + Poster redesign. The new
+              hero fits the official Survey of India interactive map, headline, and primary WhatsApp
+              CTA above the fold in 266 KB.
+            </p>
+            <label class="cs-slider-label" for="compare-range">
+              Reveal reimagined hero (<span id="compare-pct">50</span>%)
+            </label>
+            <input
+              id="compare-range"
+              class="cs-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Compare old interactup.in hero and reimagined hero"
+            />
+          </div>
+
+          <div id="compare-stage" class="cs-compare-stage">
+            <img
+              class="cs-compare-img"
+              src="/case-study-before.png"
+              alt="Original interactup.in mobile hero at 390 by 844 pixels"
+              width="390"
+              height="844"
+            />
+            <div class="cs-compare-overlay">
+              <img
+                class="cs-compare-img"
+                src="/case-study-after.png"
+                alt="Reimagined InteractUp Paper and Poster mobile hero at 390 by 844 pixels"
+                width="390"
+                height="844"
+              />
+            </div>
+            <span class="cs-compare-divider" aria-hidden="true"></span>
+            <span class="cs-badge cs-badge-left">After</span>
+            <span class="cs-badge cs-badge-right">Before</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" aria-labelledby="journeys-heading">
+        <div class="cs-container">
+          <p class="cs-kicker">03 · Four Audiences, Four Journeys</p>
+          <h2 id="journeys-heading">One site that reorders around who arrives</h2>
+          <div class="cs-four-grid">
+            <a class="cs-card" href="/?for=student">
+              <span class="cs-index">01 · Student</span>
+              <h3>Practice &amp; join free</h3>
+              <p>7-language Speak Booth, 8 member benefits, 13 ecosystems, and live Unstop contests.</p>
+            </a>
+            <a class="cs-card" href="/?for=college">
+              <span class="cs-index">02 · College</span>
+              <h3>Launch a chapter</h3>
+              <p>7 official campus benefits, immersion cohorts, and direct WhatsApp chapter enquiry.</p>
+            </a>
+            <a class="cs-card" href="/?for=company">
+              <span class="cs-index">03 · Company</span>
+              <h3>Commission pan-India work</h3>
+              <p>6 partnership models, structured brief builder, and a 1-page A4 partner PDF.</p>
+            </a>
+            <a class="cs-card" href="/?for=founder">
+              <span class="cs-index">04 · Founder</span>
+              <h3>Idea → Test → Pitch → Fund</h3>
+              <p>Blueprint Syndicate, Start-Up Group pitch arenas, and curated Connect Circles.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" aria-labelledby="day1-heading">
+        <div class="cs-container">
+          <p class="cs-kicker">04 · Production Ready</p>
+          <h2 id="day1-heading">What InteractUp's team gets on day 1</h2>
+          <div class="cs-four-grid">
+            <article class="cs-card">
+              <span class="cs-index">01</span>
+              <h3>5 Serverless APIs</h3>
+              <p>Speak Booth AI coach, partner brief intake, campus chapter enquiry, health check, and content feed.</p>
+            </article>
+            <article class="cs-card">
+              <span class="cs-index">02</span>
+              <h3>Enquiry Inbox</h3>
+              <p>Structured brand &amp; campus leads stored and routed directly to the InteractUp team.</p>
+            </article>
+            <article class="cs-card">
+              <span class="cs-index">03</span>
+              <h3>Sheet-Driven Content</h3>
+              <p>Update programmes and competitions without code deploys or developer handoffs.</p>
+            </article>
+            <article class="cs-card">
+              <span class="cs-index">04</span>
+              <h3>Zero-Secret Deploy</h3>
+              <p>Every CTA resolves to existing InteractUp WhatsApp, Google Forms &amp; Unstop URLs — works out of the box.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section" aria-labelledby="tokens-heading">
+        <div class="cs-container">
+          <p class="cs-kicker">05 · Design System</p>
+          <h2 id="tokens-heading">Paper + Poster — 9 tokens, 4 typefaces</h2>
+          <ul class="cs-swatches" aria-label="Color tokens">
+            <li class="cs-swatch"><span class="sw sw-paper"></span><strong>Paper</strong><code>#f3eee4</code></li>
+            <li class="cs-swatch"><span class="sw sw-card"></span><strong>Card</strong><code>#fffdf8</code></li>
+            <li class="cs-swatch"><span class="sw sw-ink"></span><strong>Ink</strong><code>#141414</code></li>
+            <li class="cs-swatch"><span class="sw sw-ink2"></span><strong>Ink 2</strong><code>#3d3a35</code></li>
+            <li class="cs-swatch"><span class="sw sw-accent"></span><strong>Vermilion</strong><code>#e0480f</code></li>
+            <li class="cs-swatch"><span class="sw sw-accent-text"></span><strong>Accent Text</strong><code>#b8390a</code></li>
+            <li class="cs-swatch"><span class="sw sw-poster"></span><strong>Poster Green</strong><code>#0f3b2c</code></li>
+            <li class="cs-swatch"><span class="sw sw-marigold"></span><strong>Marigold</strong><code>#f2a900</code></li>
+            <li class="cs-swatch"><span class="sw sw-cream"></span><strong>Cream</strong><code>#f6efe0</code></li>
+          </ul>
+          <div class="cs-type-grid">
+            <div class="cs-card"><span class="cs-index">Display Serif</span><p class="spec-serif">Instrument Serif — Editorial headlines</p></div>
+            <div class="cs-card"><span class="cs-index">Poster Display</span><p class="spec-poster">ANTON — POSTER NUMERALS</p></div>
+            <div class="cs-card"><span class="cs-index">Body UI</span><p class="spec-sans">Inter Tight — Clean, scannable interface copy</p></div>
+            <div class="cs-card"><span class="cs-index">Labels &amp; Data</span><p class="spec-mono">JetBrains Mono — 01 · KICKERS &amp; STATS</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section cs-built" aria-labelledby="built-heading">
+        <div class="cs-container cs-built-row">
+          <div>
+            <p class="cs-kicker">06 · Built With</p>
+            <h2 id="built-heading">Honest stack &amp; AI disclosure</h2>
+            <p>
+              Built with <strong>Google Antigravity (Gemini)</strong>, <strong>React</strong>,
+              <strong>Vite</strong>, and <strong>Vercel</strong>. Tested with Vitest, Playwright,
+              and axe-core WCAG 2.2 AA.
+            </p>
+          </div>
+          <a class="cs-btn-ink" href="/">Explore the live site →</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

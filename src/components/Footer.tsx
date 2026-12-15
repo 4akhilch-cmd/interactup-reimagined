@@ -154,7 +154,10 @@ export function Footer(): ReactElement {
         </div>
         <div className="footer-bottom">
           <span>InteractUp — Global Public Speaking &amp; Leadership Community</span>
-          <span>100% free to join · Built for students, colleges, companies and founders</span>
+          <span>
+            <a href="/case-study.html">Case study: old site vs new</a> ·{' '}
+            <a href="/partners.html">Partner One-Pager (A4)</a>
+          </span>
         </div>
       </div>
     </footer>

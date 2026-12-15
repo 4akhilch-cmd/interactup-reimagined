@@ -8,12 +8,14 @@ import {
   createElement,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactElement,
   type ReactNode,
 } from 'react';
 import type { Audience } from '../content/programs';
+import { registerServiceWorker } from '../lib/sw-register';
 
 const STORAGE_KEY = 'iu-audience';
 const QUERY_PARAM = 'for';
@@ -94,6 +96,10 @@ function syncUrlParam(next: Audience | null): void {
  */
 export function AudienceProvider({ children }: AudienceProviderProps): ReactElement {
   const [audience, setAudienceState] = useState<Audience | null>(readInitialAudience);
+
+  useEffect(() => {
+    registerServiceWorker();
+  }, []);
 
   const setAudience = useCallback((next: Audience | null) => {
     setAudienceState(next);
