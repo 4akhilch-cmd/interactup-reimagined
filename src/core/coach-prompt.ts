@@ -67,6 +67,21 @@ export function stripToPlainText(raw: string, maxChars = MAX_COACH_TRANSCRIPT_CH
 }
 
 /** Picks the speaker's strongest sentence and tightens it deterministically. */
+const FILLER_WORDS = new Set(['um', 'umm', 'uh', 'uhh', 'basically', 'actually', 'like']);
+
+/** Removes filler words (and the comma pause around them) from one sentence. */
+function dropFillers(sentence: string): string {
+  const kept: string[] = [];
+  for (const word of sentence.split(/\s+/)) {
+    const bare = word.replaceAll(/[^a-z]/gi, '').toLowerCase();
+    const isFiller = FILLER_WORDS.has(bare) && (bare !== 'like' || word.endsWith(','));
+    const prev = kept.at(-1);
+    if (!isFiller) kept.push(word);
+    else if (prev?.endsWith(',')) kept[kept.length - 1] = prev.slice(0, -1);
+  }
+  return kept.join(' ').trim();
+}
+
 function sharpenBestSentence(plainTranscript: string): string {
   const sentences = plainTranscript
     .split(/[.!?]+/)
@@ -76,17 +91,13 @@ function sharpenBestSentence(plainTranscript: string): string {
   if (!best) {
     return 'Start with one bold claim, back it with a single campus example, and end on a clear takeaway.';
   }
-  const cleaned = best
-    .replace(/\b(you\s+know|basically|actually|um+|uh+|like)\b/gi, '')
-    .replace(/\s+/g, ' ')
-    .replaceAll(' ,', ',')
-    .trim();
-  const capped = cleaned.slice(0, 220);
+  const cleaned = dropFillers(best);
+  const capped = `${cleaned.charAt(0).toUpperCase()}${cleaned.slice(1, 220)}`;
   return /[.!?]$/.test(capped) ? capped : `${capped}.`;
 }
 
 /**
- * Builds the system + user prompt for Gemini 2.5 Flash coaching.
+ * Builds the system + user prompt for Gemini Flash coaching.
  * Wraps untrusted speaker text inside `<user_input>` tags.
  */
 export function buildCoachPrompt(req: CoachRequest): string {

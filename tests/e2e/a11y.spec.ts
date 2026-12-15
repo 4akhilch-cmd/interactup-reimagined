@@ -151,3 +151,18 @@ test('comfort panel passes WCAG 2.2 AA with all four accessibility modes enabled
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test('prerendered programme pages pass WCAG 2.2 AA and link to apply + related', async ({
+  page,
+}) => {
+  for (const slug of ['core', 'blueprint']) {
+    await page.setViewportSize({ width: 1200, height: 900 });
+    await page.goto(`/programmes/${slug}.html`);
+    await page.waitForSelector('h1');
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
+  }
+});

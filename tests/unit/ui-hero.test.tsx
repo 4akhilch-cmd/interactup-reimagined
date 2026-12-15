@@ -174,7 +174,7 @@ describe('<StageCurtain /> & <MobileStickyBar />', () => {
     expect(errored.container.querySelector('.stage-curtain')).toBeNull();
   });
 
-  it('shows sticky mobile bar only when scrolled past hero and above footer', () => {
+  it('renders phone app bar with scrollspy, Find trigger, scroll-hide, keyboard & tour avoidance', () => {
     let ioCb: IntersectionObserverCallback | undefined;
     class FakeIO {
       constructor(cb: IntersectionObserverCallback) {
@@ -189,34 +189,102 @@ describe('<StageCurtain /> & <MobileStickyBar />', () => {
       value: FakeIO,
     });
 
+    const vvListeners: (() => void)[] = [];
+    const fakeVV = {
+      height: 844,
+      addEventListener: (_e: string, fn: () => void) => {
+        vvListeners.push(fn);
+      },
+      removeEventListener: vi.fn(),
+    };
+    Object.defineProperty(window, 'visualViewport', {
+      writable: true,
+      configurable: true,
+      value: fakeVV,
+    });
+    Object.defineProperty(window, 'innerHeight', {
+      writable: true,
+      configurable: true,
+      value: 844,
+    });
+
     const stage = document.createElement('section');
     stage.id = 'stage';
-    const footer = document.createElement('footer');
-    footer.id = 'join';
-    document.body.append(stage, footer);
+    const booth = document.createElement('section');
+    booth.id = 'booth';
+    const input = document.createElement('input');
+    input.type = 'text';
+    document.body.append(stage, booth, input);
 
-    render(<MobileStickyBar />);
-    expect(screen.queryByRole('link', { name: /Join InteractUp free/i })).toBeNull();
+    const onEvent = vi.fn();
+    window.addEventListener('iu:open-find', onEvent);
 
-    act(() => {
-      ioCb?.(
-        [{ target: stage, isIntersecting: false } as unknown as IntersectionObserverEntry],
-        {} as IntersectionObserver,
-      );
-    });
-    expect(screen.getByRole('link', { name: /Join InteractUp free/i }).getAttribute('href')).toBe(
-      LINKS.whatsappCommunity,
-    );
+    const { rerender } = render(<MobileStickyBar />);
+    const nav = screen.getByRole('navigation', { name: 'Quick navigation' });
+    expect(nav.querySelectorAll('a, button')).toHaveLength(5);
+    expect(screen.getByRole('link', { name: 'Home' }).getAttribute('aria-current')).toBe('true');
 
     act(() => {
       ioCb?.(
-        [{ target: footer, isIntersecting: true } as unknown as IntersectionObserverEntry],
+        [{ target: booth, isIntersecting: true } as unknown as IntersectionObserverEntry],
         {} as IntersectionObserver,
       );
     });
-    expect(screen.queryByRole('link', { name: /Join InteractUp free/i })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Booth' }).getAttribute('aria-current')).toBe('true');
+
+    screen.getByRole('button', { name: 'Find' }).click();
+    expect(onEvent).toHaveBeenCalledOnce();
+
+    // Scroll down hides bar, scroll up shows bar
+    Object.defineProperty(window, 'scrollY', { writable: true, configurable: true, value: 200 });
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(nav.dataset['hidden']).toBe('true');
+
+    Object.defineProperty(window, 'scrollY', { writable: true, configurable: true, value: 120 });
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+    expect(nav.dataset['hidden']).toBe('false');
+
+    // Keyboard open via visualViewport hides bar
+    fakeVV.height = 420;
+    act(() => {
+      vvListeners.forEach((fn) => {
+        fn();
+      });
+    });
+    expect(screen.queryByRole('navigation', { name: 'Quick navigation' })).toBeNull();
+
+    fakeVV.height = 844;
+    act(() => {
+      vvListeners.forEach((fn) => {
+        fn();
+      });
+    });
+    expect(screen.getByRole('navigation', { name: 'Quick navigation' })).toBeTruthy();
+
+    // Form input focus hides bar
+    act(() => {
+      input.focus();
+      input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    });
+    expect(screen.queryByRole('navigation', { name: 'Quick navigation' })).toBeNull();
+    act(() => {
+      input.blur();
+      input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    });
+    expect(screen.getByRole('navigation', { name: 'Quick navigation' })).toBeTruthy();
+
+    // Tour open hides bar
+    rerender(<MobileStickyBar tourOpen />);
+    expect(screen.queryByRole('navigation', { name: 'Quick navigation' })).toBeNull();
+
+    window.removeEventListener('iu:open-find', onEvent);
     stage.remove();
-    footer.remove();
+    booth.remove();
+    input.remove();
   });
 });
 

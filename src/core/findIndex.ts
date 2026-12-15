@@ -173,7 +173,7 @@ const PROGRAM_ITEMS: readonly FindItem[] = PROGRAMS.map((p) => ({
   title: p.name,
   category: 'Programme',
   subtitle: p.kicker,
-  href: p.cta.href,
+  href: `/programmes/${p.id}.html`,
   external: true,
   tags: [p.track, ...p.audiences, p.kicker.toLowerCase()],
 }));

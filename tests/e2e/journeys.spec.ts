@@ -297,3 +297,53 @@ test('PWA service worker registers and serves the app shell offline', async ({ p
   await expect(page.locator('#stage-heading')).toBeVisible({ timeout: 10_000 });
   await context.setOffline(false);
 });
+
+test('Phone app bar at 390x844 has 44px+ tabs, hides on scroll down, opens Find, and respects Hindi & tour', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const bar = page.getByRole('navigation', { name: 'Quick navigation' });
+  await expect(bar).toBeVisible();
+
+  const tabs = bar.locator('a, button');
+  await expect(tabs).toHaveCount(5);
+  for (let i = 0; i < 5; i += 1) {
+    const box = await tabs.nth(i).boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(box.width).toBeGreaterThanOrEqual(44);
+    }
+  }
+
+  // Find tab opens ⌘K palette
+  await bar.getByRole('button', { name: 'Find' }).click();
+  await expect(page.getByRole('dialog', { name: /Find anything/i })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: /Find anything/i })).toBeHidden();
+
+  // Scroll down hides bar; scroll up reveals bar
+  await page.evaluate(() => {
+    window.scrollTo(0, 600);
+  });
+  await expect(bar).toHaveAttribute('data-hidden', 'true');
+  await page.evaluate(() => {
+    window.scrollTo(0, 400);
+  });
+  await expect(bar).toHaveAttribute('data-hidden', 'false');
+
+  // Hindi toggle updates labels
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
+  await page
+    .locator('.site-header')
+    .getByRole('button', { name: /हिन्दी \(Hindi\)/i })
+    .click();
+  const hiBar = page.getByRole('navigation', { name: 'त्वरित नेविगेशन' });
+  await expect(hiBar).toBeVisible();
+  await expect(hiBar.getByRole('link', { name: 'होम' })).toBeVisible();
+  await expect(hiBar.getByRole('button', { name: 'खोजें' })).toBeVisible();
+});

@@ -446,3 +446,17 @@ describe('renderCardSvg XML safety', () => {
     );
   });
 });
+
+describe('rules coach rewrite', () => {
+  it('drops comma-wrapped fillers without leaving stray punctuation', () => {
+    const { rewrite } = buildRulesCoachFallback({
+      ...VALID_COACH_BODY,
+      transcript:
+        'Um, I think public speaking is, like, really important because it helps you get jobs and, um, share ideas.',
+    });
+    expect(rewrite).toBe(
+      'I think public speaking is really important because it helps you get jobs and share ideas.',
+    );
+    expect(rewrite).not.toMatch(/,,|^,/);
+  });
+});

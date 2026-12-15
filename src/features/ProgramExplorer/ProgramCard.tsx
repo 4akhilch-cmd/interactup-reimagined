@@ -51,7 +51,11 @@ export function ProgramCard({ program, animateLayout }: ProgramCardProps): React
       <div className="pe-card-body">
         <span className="pe-card-track">{getTrackLabel(program.track)}</span>
         <div>
-          <h3 className="pe-card-title">{program.name}</h3>
+          <h3 className="pe-card-title">
+            <a className="pe-card-title-link" href={`/programmes/${program.id}.html`}>
+              {program.name}
+            </a>
+          </h3>
           <p className="pe-card-kicker">{program.kicker}</p>
         </div>
         <p className="pe-card-summary">{program.summary}</p>

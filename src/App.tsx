@@ -185,7 +185,7 @@ function AppShell(): ReactElement {
         onStartTour={startTour}
       />
       <Footer />
-      <MobileStickyBar />
+      <MobileStickyBar tourOpen={tour.open} />
       <GuidedTour
         open={tour.open}
         index={tour.index}

@@ -78,9 +78,14 @@ export function useFindShortcut(onOpen: () => void): void {
         onOpen();
       }
     };
+    const onEvent = (): void => {
+      onOpen();
+    };
     document.addEventListener('keydown', onKey);
+    window.addEventListener('iu:open-find', onEvent);
     return () => {
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('iu:open-find', onEvent);
     };
   }, [onOpen]);
 }

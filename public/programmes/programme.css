@@ -1,0 +1,253 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3eee4;
+  color: #141414;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: #141414;
+  color: #f3eee4;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+.pg-container {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+
+.pg-header {
+  background: #f3eee4;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.16);
+}
+
+.pg-nav {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pg-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  text-decoration: none;
+  color: #141414;
+  font-weight: 700;
+}
+
+.pg-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 3px;
+  background: #141414;
+  color: #f3eee4;
+  font-family: Georgia, serif;
+}
+
+.pg-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #141414;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pg-main {
+  padding-block: clamp(1.5rem, 4vw, 3rem) 4rem;
+}
+
+.pg-crumbs ol {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  color: #3d3a35;
+}
+
+.pg-crumbs li + li::before {
+  content: '/';
+  margin-right: 0.45rem;
+  color: #3d3a35;
+}
+
+.pg-crumbs a {
+  color: #141414;
+}
+
+.pg-hero {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: #fffdf8;
+  border: 1px solid #141414;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #141414;
+}
+
+.pg-kicker {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b8390a;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  margin: 0 0 0.75rem;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+.pg-summary {
+  margin: 0 0 1.25rem;
+  max-width: 44rem;
+  font-size: 1.05rem;
+  color: #3d3a35;
+}
+
+.pg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.pg-meta-label {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #3d3a35;
+}
+
+.pg-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pg-tag {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #141414;
+  background: #f3eee4;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.72rem;
+}
+
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pg-btn-ink,
+.pg-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.pg-btn-ink {
+  background: #141414;
+  color: #f3eee4;
+  border: 1px solid #141414;
+}
+
+.pg-btn-ink:hover {
+  background: #b8390a;
+  border-color: #b8390a;
+}
+
+.pg-btn-outline {
+  background: #fffdf8;
+  color: #141414;
+  border: 1px solid #141414;
+}
+
+.pg-related {
+  margin-top: 3rem;
+}
+
+.pg-rel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pg-rel-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: #fffdf8;
+  border: 1px solid rgba(20, 20, 20, 0.2);
+  border-radius: 4px;
+  text-decoration: none;
+  color: #141414;
+}
+
+.pg-rel-card:hover {
+  border-color: #141414;
+}
+
+.pg-rel-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #3d3a35;
+}

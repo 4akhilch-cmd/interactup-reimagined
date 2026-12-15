@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalProgram",
+  "name": "InspireTalk",
+  "description": "Speaker sessions where industry leaders, VPs and founders share real execution playbooks.",
+  "url": "https://interactup-woad.vercel.app/programmes/inspiretalk.html",
+  "programType": "Soft Skills & Stage",
+  "provider": {
+    "@type": "Organization",
+    "name": "InteractUp",
+    "url": "https://interactup-woad.vercel.app"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Students, Founders"
+  },
+  "isAccessibleForFree": true
+}

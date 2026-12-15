@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalProgram",
+  "name": "Start-Up Group",
+  "description": "Early-stage startups meet funding expos, VC pathways and pitch arenas.",
+  "url": "https://interactup-woad.vercel.app/programmes/startup-group.html",
+  "programType": "Execution & Startups",
+  "provider": {
+    "@type": "Organization",
+    "name": "InteractUp",
+    "url": "https://interactup-woad.vercel.app"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Founders, Companies"
+  },
+  "isAccessibleForFree": true
+}

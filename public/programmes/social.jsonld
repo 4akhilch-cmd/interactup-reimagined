@@ -1,0 +1,18 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOccupationalProgram",
+  "name": "InteractUp Social",
+  "description": "Grassroots drives in schools and local communities for education and civic impact.",
+  "url": "https://interactup-woad.vercel.app/programmes/social.html",
+  "programType": "Wellness & Global",
+  "provider": {
+    "@type": "Organization",
+    "name": "InteractUp",
+    "url": "https://interactup-woad.vercel.app"
+  },
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "Colleges, Companies"
+  },
+  "isAccessibleForFree": true
+}

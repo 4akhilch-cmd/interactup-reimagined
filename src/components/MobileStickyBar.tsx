@@ -1,69 +1,227 @@
 /**
  * @module components/MobileStickyBar
- * Slim mobile-only sticky bottom CTA bar shown after scrolling past `#stage`
- * and automatically hidden while the `#join` footer is visible.
+ * Phone-first app-style bottom tab bar (< 768 px): Home · Booth · Programmes ·
+ * Find (opens ⌘K palette) · Join. Reuses {@link useActiveSection} scrollspy,
+ * hides on scroll down / shows on scroll up, hides while the virtual keyboard
+ * is open (`visualViewport`) or a form field is focused, and respects the tour,
+ * Hindi UI mode, and comfort settings.
  */
-import { useEffect, useState, type ReactElement } from 'react';
-import { LINKS } from '../content/links';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { useActiveSection } from './useNavState';
+import { useUiLang } from './useUiLang';
 
-function WhatsAppIcon(): ReactElement {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+const OBSERVED_SECTIONS: readonly string[] = [
+  'stage',
+  'lens',
+  'booth',
+  'programmes',
+  'circle',
+  'competitions',
+  'colleges',
+  'partners',
+  'founders',
+  'faq',
+  'join',
+];
+
+type TabKey = 'home' | 'booth' | 'programmes' | 'join';
+type IconKey = TabKey | 'find';
+
+const SECTION_TO_TAB: Readonly<Record<string, TabKey>> = {
+  stage: 'home',
+  lens: 'home',
+  booth: 'booth',
+  programmes: 'programmes',
+  circle: 'programmes',
+  competitions: 'programmes',
+  colleges: 'join',
+  partners: 'join',
+  founders: 'join',
+  faq: 'join',
+  join: 'join',
+};
+
+const ICON_SHAPES: Readonly<Record<IconKey, ReactElement>> = {
+  home: (
+    <path
+      d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+  ),
+  booth: (
+    <>
+      <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="1.8" />
       <path
-        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Z"
+        d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"
         stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
+        strokeWidth="1.8"
+        strokeLinecap="round"
       />
-      <path
-        d="M9.5 9.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.6.3-1.7.4-3.2-.3-1.6-.7-3.4-2.5-4.1-4.1-.7-1.5-.6-2.6-.3-3.2Z"
-        fill="currentColor"
-      />
+    </>
+  ),
+  programmes: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" strokeWidth="1.8" />
+    </>
+  ),
+  find: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M15.5 15.5L21 21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </>
+  ),
+  join: (
+    <path
+      d="M12 3l2.6 5.4L20.5 9l-4.3 4.2 1 5.8L12 16.2 6.8 19l1-5.8L3.5 9l5.9-.6L12 3Z"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+    />
+  ),
+};
+
+/** Props for {@link MobileStickyBar}. */
+export interface MobileStickyBarProps {
+  readonly tourOpen?: boolean;
+  readonly onOpenFind?: () => void;
+}
+
+function isFormInput(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  if (target.isContentEditable) return true;
+  if (target.tagName === 'TEXTAREA' || target.tagName === 'SELECT') return true;
+  if (target.tagName === 'INPUT') {
+    const type = (target as HTMLInputElement).type;
+    return type !== 'checkbox' && type !== 'radio' && type !== 'button' && type !== 'submit';
+  }
+  return false;
+}
+
+function useScrollDirectionHidden(): boolean {
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    lastY.current = window.scrollY;
+    const onScroll = (): void => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+      if (y <= 40) setHidden(false);
+      else if (delta > 12) setHidden(true);
+      else if (delta < -8) setHidden(false);
+      lastY.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  return hidden;
+}
+
+function useKeyboardOrInputHidden(): boolean {
+  const [kbOpen, setKbOpen] = useState(false);
+  const [focused, setFocused] = useState(false);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const onResize = (): void => {
+      if (vv) setKbOpen(vv.height < window.innerHeight * 0.78);
+    };
+    const onFocusIn = (event: FocusEvent): void => {
+      if (isFormInput(event.target)) setFocused(true);
+    };
+    const onFocusOut = (): void => {
+      setFocused(isFormInput(document.activeElement));
+    };
+    vv?.addEventListener('resize', onResize);
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    return () => {
+      vv?.removeEventListener('resize', onResize);
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
+
+  return kbOpen || focused;
+}
+
+function TabIcon({ name }: { readonly name: IconKey }): ReactElement {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {ICON_SHAPES[name]}
     </svg>
   );
 }
 
+function TabAnchor({
+  href,
+  icon,
+  label,
+  active,
+}: {
+  readonly href: string;
+  readonly icon: TabKey;
+  readonly label: string;
+  readonly active: boolean;
+}): ReactElement {
+  return (
+    <a href={href} className="phone-tab" aria-current={active ? 'true' : undefined}>
+      <TabIcon name={icon} />
+      <span className="phone-tab-label">{label}</span>
+    </a>
+  );
+}
+
 /**
- * Renders the slim sticky mobile CTA bar when scrolled between hero and footer.
- * @returns The sticky bar or null when hidden.
+ * Renders the phone-only bottom tab bar with scrollspy, scroll-direction auto-hide,
+ * and keyboard/tour avoidance.
+ * @param props Optional tour visibility and Find palette open handler.
+ * @returns The bottom tab bar or null while the tour or keyboard is active.
  */
-export function MobileStickyBar(): ReactElement | null {
-  const [heroVisible, setHeroVisible] = useState(true);
-  const [footerVisible, setFooterVisible] = useState(false);
+export function MobileStickyBar({
+  tourOpen = false,
+  onOpenFind,
+}: MobileStickyBarProps = {}): ReactElement | null {
+  const { t } = useUiLang();
+  const activeSection = useActiveSection(OBSERVED_SECTIONS);
+  const scrollHidden = useScrollDirectionHidden();
+  const keyboardHidden = useKeyboardOrInputHidden();
 
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const stage = document.getElementById('stage');
-    const footer = document.getElementById('join');
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.target.id === 'stage') setHeroVisible(entry.isIntersecting);
-          if (entry.target.id === 'join') setFooterVisible(entry.isIntersecting);
-        }
-      },
-      { threshold: 0.05 },
-    );
-    if (stage) obs.observe(stage);
-    if (footer) obs.observe(footer);
-    return () => {
-      obs.disconnect();
-    };
-  }, []);
+  if (tourOpen || keyboardHidden) return null;
 
-  if (heroVisible || footerVisible) return null;
+  const activeTab: TabKey = SECTION_TO_TAB[activeSection] ?? 'home';
+  const openFind = (): void => {
+    if (onOpenFind) onOpenFind();
+    else window.dispatchEvent(new CustomEvent('iu:open-find'));
+  };
 
   return (
-    <div className="mobile-sticky-bar" role="region" aria-label="Quick join">
-      <a
-        className="mobile-sticky-cta"
-        href={LINKS.whatsappCommunity}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <WhatsAppIcon />
-        <span>Join InteractUp free</span>
-      </a>
-    </div>
+    <nav
+      className={scrollHidden ? 'phone-app-bar phone-app-bar-hidden' : 'phone-app-bar'}
+      aria-label={t.appBar.navLabel}
+      data-hidden={scrollHidden ? 'true' : 'false'}
+    >
+      <TabAnchor href="#stage" icon="home" label={t.appBar.home} active={activeTab === 'home'} />
+      <TabAnchor href="#booth" icon="booth" label={t.appBar.booth} active={activeTab === 'booth'} />
+      <TabAnchor
+        href="#programmes"
+        icon="programmes"
+        label={t.appBar.programmes}
+        active={activeTab === 'programmes'}
+      />
+      <button type="button" className="phone-tab" onClick={openFind}>
+        <TabIcon name="find" />
+        <span className="phone-tab-label">{t.appBar.find}</span>
+      </button>
+      <TabAnchor href="#join" icon="join" label={t.appBar.join} active={activeTab === 'join'} />
+    </nav>
   );
 }

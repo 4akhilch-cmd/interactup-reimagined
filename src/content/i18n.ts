@@ -11,6 +11,14 @@ export type UiLang = 'en' | 'hi';
 /** Complete set of translatable UI chrome keys. Missing keys fail typecheck. */
 export interface UiStrings {
   readonly nav: Readonly<Record<string, string>>;
+  readonly appBar: {
+    readonly navLabel: string;
+    readonly home: string;
+    readonly booth: string;
+    readonly programmes: string;
+    readonly find: string;
+    readonly join: string;
+  };
   readonly findLabel: string;
   readonly heroKickerMain: string;
   readonly heroKickerSub: string;
@@ -46,6 +54,14 @@ const EN: UiStrings = {
     '#partners': 'Partners',
     '#founders': 'Founders',
     '#join': 'Join',
+  },
+  appBar: {
+    navLabel: 'Quick navigation',
+    home: 'Home',
+    booth: 'Booth',
+    programmes: 'Programmes',
+    find: 'Find',
+    join: 'Join',
   },
   findLabel: 'Find',
   heroKickerMain: 'Free · Public speaking & leadership',
@@ -129,6 +145,14 @@ const HI: UiStrings = {
     '#partners': 'पार्टनर्स', // hi-review
     '#founders': 'फाउंडर्स', // hi-review
     '#join': 'जुड़ें', // hi-review
+  },
+  appBar: {
+    navLabel: 'त्वरित नेविगेशन', // hi-review
+    home: 'होम', // hi-review
+    booth: 'बूथ', // hi-review
+    programmes: 'प्रोग्राम्स', // hi-review
+    find: 'खोजें', // hi-review
+    join: 'जुड़ें', // hi-review
   },
   findLabel: 'खोजें', // hi-review
   heroKickerMain: 'मुफ़्त · पब्लिक स्पीकिंग और लीडरशिप', // hi-review

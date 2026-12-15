@@ -1,6 +1,6 @@
 /**
  * @module api/coach
- * POST `/api/coach` — AI speaking coach powered by Gemini 2.5 Flash (`v1beta`)
+ * POST `/api/coach` — AI speaking coach powered by Gemini Flash (`v1beta`)
  * with strict Zod validation, 8 s timeout, per-IP rate limiting, and deterministic
  * rule-based fallback so the Speak Booth works with zero env vars.
  */
@@ -16,8 +16,8 @@ import {
 import { createPostHandler, type ApiHandler } from '../src/lib/http';
 import type { SlidingWindowRateLimiter } from '../src/lib/ratelimit';
 
-const GEMINI_MODEL = 'gemini-2.5-flash';
-const COACH_TIMEOUT_MS = 8000;
+const GEMINI_MODEL = process.env['GEMINI_MODEL'] ?? 'gemini-flash-lite-latest';
+const COACH_TIMEOUT_MS = 12000;
 
 /** Injectable dependencies for testing `/api/coach` without a network or API key. */
 export interface CoachHandlerDeps {
@@ -27,7 +27,7 @@ export interface CoachHandlerDeps {
   readonly timeoutMs?: number;
 }
 
-/** Calls Gemini 2.5 Flash (`v1beta`) expecting strict JSON output. */
+/** Calls Gemini Flash (`v1beta`) expecting strict JSON output. */
 async function callGemini(apiKey: string, prompt: string): Promise<string> {
   const ai = new GoogleGenAI({ apiKey, apiVersion: 'v1beta' });
   const response = await ai.models.generateContent({
@@ -96,7 +96,8 @@ async function resolveCoachFeedback(
       timeoutMs,
     );
     return parseCoachJson(raw) ?? fallback();
-  } catch {
+  } catch (err: unknown) {
+    console.warn('coach fallback:', err instanceof Error ? err.message.slice(0, 200) : 'unknown');
     return fallback();
   }
 }
