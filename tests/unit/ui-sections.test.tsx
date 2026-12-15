@@ -11,11 +11,7 @@ import { FoundersJourney } from '../../src/components/FoundersJourney';
 import { MemberBenefits } from '../../src/components/MemberBenefits';
 import { PARTNER_WAYS } from '../../src/components/PartnerModels';
 import { Reveal } from '../../src/components/Reveal';
-import {
-  CAMPUS_BENEFITS,
-  MEMBER_BENEFITS,
-  OTHER_HUBS_LABEL,
-} from '../../src/content/impact';
+import { CAMPUS_BENEFITS, MEMBER_BENEFITS, OTHER_HUBS_LABEL } from '../../src/content/impact';
 import { LINKS } from '../../src/content/links';
 import { COMPETITIONS } from '../../src/content/programs';
 
@@ -84,9 +80,9 @@ describe('<CompaniesShowcase />', () => {
     for (const way of PARTNER_WAYS.slice(0, 4)) {
       expect(screen.getAllByText(way.title).length).toBeGreaterThanOrEqual(1);
     }
-    expect(
-      screen.getByRole('link', { name: /Full partner details/i }).getAttribute('href'),
-    ).toBe('/partners');
+    expect(screen.getByRole('link', { name: /Full partner details/i }).getAttribute('href')).toBe(
+      '/partners',
+    );
 
     const wayButtons = screen.getAllByRole('button', { name: /Scope this track/i });
     await user.click(wayButtons[0]!);

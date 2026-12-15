@@ -157,6 +157,14 @@ const QUICK_LINK_ITEMS: readonly FindItem[] = [
     tags: ['pdf', 'one-pager', 'print', 'partners', 'brands'],
   },
   {
+    id: 'ql-judge-60s',
+    title: 'Judge InteractUp in 60 seconds',
+    category: CAT_QUICK,
+    subtitle: '6-step live evaluation checklist for InteractUp Nexus 2026',
+    href: '/judge',
+    tags: ['judge', '60s', 'checklist', 'demo', 'evaluation', 'staff'],
+  },
+  {
     id: 'ql-case-study',
     title: 'Case study: old site vs new',
     category: CAT_QUICK,

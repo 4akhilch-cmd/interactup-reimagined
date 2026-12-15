@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Judge InteractUp Reimagined in 60 seconds: live 6-step interactive checklist covering Lighthouse impact, Speak Booth without a mic, Practice Scorecard verification, Hindi UI, live enquiries, and zero-cost handoff."
+    />
+    <meta property="og:title" content="Judge InteractUp Reimagined in 60 seconds" />
+    <meta
+      property="og:description"
+      content="6 live steps to evaluate InteractUp Reimagined on a phone in 60 seconds with zero setup."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://interactup-woad.vercel.app/judge" />
+    <meta property="og:image" content="https://interactup-woad.vercel.app/og.png" />
+    <link rel="canonical" href="https://interactup-woad.vercel.app/judge" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f3eee4" />
+    <title>Judge InteractUp Reimagined in 60 seconds</title>
+    <link rel="stylesheet" href="/judge.css" />
+    <script src="/judge.js" defer></script>
+  </head>
+  <body>
+    <a class="jg-skip" href="#jg-main">Skip to checklist</a>
+
+    <header class="jg-topbar">
+      <div class="jg-container jg-topbar-inner">
+        <a class="jg-brand" href="/">
+          <span class="jg-mark" aria-hidden="true">I</span>
+          <span>InteractUp</span>
+        </a>
+        <nav class="jg-nav" aria-label="Judge navigation">
+          <a href="/">Home</a>
+          <a href="/case-study">Case study</a>
+          <a href="/ops">Ops</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="jg-main" tabindex="-1">
+      <section class="jg-hero" aria-labelledby="jg-heading">
+        <div class="jg-container">
+          <p class="jg-kicker">InteractUp Nexus 2026 · 60-Second Live Evaluation</p>
+          <h1 id="jg-heading" class="jg-title">Judge InteractUp Reimagined in 60 seconds</h1>
+          <p class="jg-lede">
+            Six real checks you can run on a phone with zero login. Every button opens the live
+            feature and ticks itself off automatically.
+          </p>
+
+          <div class="jg-progress-card" role="region" aria-label="Checklist progress">
+            <div class="jg-progress-top">
+              <strong id="jg-progress-text" class="jg-progress-text" aria-live="polite"
+                >0 of 6 checked</strong
+              >
+              <button id="jg-reset" type="button" class="jg-reset-btn">Reset checklist</button>
+            </div>
+            <div class="jg-track" aria-hidden="true">
+              <div id="jg-bar" class="jg-bar jg-p-0"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="jg-steps-sec" aria-label="Six live evaluation steps">
+        <div class="jg-container">
+          <ol class="jg-grid">
+            <li class="jg-card" data-step="1">
+              <div class="jg-card-top">
+                <span class="jg-num">01 · Hear the problem</span>
+                <span class="jg-badge" data-badge="1">Pending</span>
+              </div>
+              <h2 class="jg-card-title">Old site vs Reimagined</h2>
+              <p class="jg-card-body">
+                Measured 3-run mobile Lighthouse median (15 Dec 16:45 IST): Performance
+                <strong>36 → 92</strong>, LCP <strong>19.1 s → 0.9 s</strong>, initial JS
+                <strong>93.0 KB gzip</strong>.
+              </p>
+              <a class="jg-btn" data-step-link="1" href="/case-study">Open the case study →</a>
+            </li>
+
+            <li class="jg-card" data-step="2">
+              <div class="jg-card-top">
+                <span class="jg-num">02 · Speak Booth (no mic)</span>
+                <span class="jg-badge" data-badge="2">Pending</span>
+              </div>
+              <h2 class="jg-card-title">Try the Speak Booth without a mic</h2>
+              <p class="jg-card-body">
+                Jumps straight into the Speak Booth so you can run the 25-second sample speech or
+                type a response and get live pacing, filler &amp; AI coach feedback.
+              </p>
+              <a class="jg-btn" data-step-link="2" href="/#booth-sample">Launch Speak Booth →</a>
+            </li>
+
+            <li class="jg-card" data-step="3">
+              <div class="jg-card-top">
+                <span class="jg-num">03 · Signed record</span>
+                <span class="jg-badge" data-badge="3">Pending</span>
+              </div>
+              <h2 class="jg-card-title">See your Practice Scorecard and verify it</h2>
+              <p class="jg-card-body">
+                Inspect the HMAC-signed A4 Practice Scorecard verifier—zero database required,
+                tamper-evident verification in one URL.
+              </p>
+              <a class="jg-btn" data-step-link="3" href="/verify">Open scorecard verifier →</a>
+            </li>
+
+            <li class="jg-card" data-step="4">
+              <div class="jg-card-top">
+                <span class="jg-num">04 · Indic-first UI</span>
+                <span class="jg-badge" data-badge="4">Pending</span>
+              </div>
+              <h2 class="jg-card-title">Switch to Hindi</h2>
+              <p class="jg-card-body">
+                Loads the homepage directly in हिन्दी (Devanagari) with dedicated Inter Tight 700
+                typography, ≥ 1.38 heading line-height, and zero clipping at 360 px.
+              </p>
+              <a class="jg-btn" data-step-link="4" href="/?lang=hi">Open in हिन्दी →</a>
+            </li>
+
+            <li class="jg-card" data-step="5">
+              <div class="jg-card-top">
+                <span class="jg-num">05 · Live staff pipeline</span>
+                <span class="jg-badge" data-badge="5">Pending</span>
+              </div>
+              <h2 class="jg-card-title">Send a real enquiry and watch it land</h2>
+              <p class="jg-card-body">
+                Opens the campus chapter enquiry form. Rows go straight to InteractUp's Google
+                Sheet; staff see them in <a class="jg-inline-link" href="/ops">/ops</a>.
+              </p>
+              <a class="jg-btn" data-step-link="5" href="/#campus-enquiry">Open campus form →</a>
+            </li>
+
+            <li class="jg-card" data-step="6">
+              <div class="jg-card-top">
+                <span class="jg-num">06 · Zero-cost handover</span>
+                <span class="jg-badge" data-badge="6">Pending</span>
+              </div>
+              <h2 class="jg-card-title">Own it tomorrow</h2>
+              <p class="jg-card-body">
+                One-page InteractUp handover guide covering Vercel deploy, custom domain transfer,
+                Google Sheet wiring, and ₹0 running cost.
+              </p>
+              <a class="jg-btn" data-step-link="6" href="/handoff">Open handoff guide →</a>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="jg-footer">
+      <div class="jg-container jg-footer-inner">
+        <p class="jg-footer-copy">
+          Built for InteractUp Nexus 2026 ·
+          <a
+            class="jg-footer-link"
+            href="https://github.com/4akhilch-cmd/interactup-reimagined"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Source on GitHub</a
+          >
+        </p>
+        <a class="jg-footer-link" href="/">← Back to InteractUp</a>
+      </div>
+    </footer>
+  </body>
+</html>

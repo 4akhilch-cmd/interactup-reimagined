@@ -173,6 +173,7 @@ export function renderProgramHtml(program: Program, all: readonly Program[]): st
 export function buildSitemapXml(programs: readonly Program[], lastmod = '2026-12-15'): string {
   const staticEntries = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0' },
+    { loc: `${SITE_ORIGIN}/judge`, priority: '0.9' },
     { loc: `${SITE_ORIGIN}/partners`, priority: '0.8' },
     { loc: `${SITE_ORIGIN}/case-study`, priority: '0.8' },
     { loc: `${SITE_ORIGIN}/ops`, priority: '0.5' },

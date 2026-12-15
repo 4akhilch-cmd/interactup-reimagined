@@ -217,10 +217,7 @@ test('Hindi mode at 360x740 has no button/pill overflow, no Anton, and heading l
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
-  await page
-    .locator('.site-header')
-    .getByRole('button', { name: /हिन्दी/i })
-    .click();
+  await page.locator('.site-header').getByRole('button', { name: /हिन्दी/i }).click();
 
   const audit = await page.evaluate(() => {
     const overflows: string[] = [];
@@ -228,7 +225,9 @@ test('Hindi mode at 360x740 has no button/pill overflow, no Anton, and heading l
       const r = el.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) return;
       if (el.scrollWidth > el.clientWidth + 1) {
-        overflows.push(`${el.tagName}.${el.className}:${String(el.scrollWidth)}>${String(el.clientWidth)}`);
+        overflows.push(
+          `${el.tagName}.${el.className}:${String(el.scrollWidth)}>${String(el.clientWidth)}`,
+        );
       }
     });
     const badHeadings: string[] = [];
@@ -255,4 +254,46 @@ test('Hindi mode at 360x740 has no button/pill overflow, no Anton, and heading l
   expect(audit.docOverflow).toBeLessThanOrEqual(1);
   expect(audit.overflows).toEqual([]);
   expect(audit.badHeadings).toEqual([]);
+});
+
+test('/judge at 390px passes WCAG 2.2 AA, loads all 6 targets with 200 & 0 errors, and reaches 6 of 6', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/judge');
+  await page.waitForSelector('h1');
+
+  const axe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(axe.violations).toEqual([]);
+
+  for (let step = 1; step <= 6; step += 1) {
+    const errors: string[] = [];
+    const onError = (err: Error): void => {
+      errors.push(err.message);
+    };
+    const onConsole = (msg: { type: () => string; text: () => string }): void => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    };
+    page.on('pageerror', onError);
+    page.on('console', onConsole);
+
+    const link = page.locator(`[data-step-link="${String(step)}"]`);
+    const href = await link.getAttribute('href');
+    expect(href).toBeTruthy();
+    const [res] = await Promise.all([
+      page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+      link.click(),
+    ]);
+    expect(res?.status(), `step ${String(step)} status (${href ?? ''})`).toBe(200);
+    expect(errors, `step ${String(step)} console errors`).toEqual([]);
+
+    page.off('pageerror', onError);
+    page.off('console', onConsole);
+
+    await page.goto('/judge', { waitUntil: 'domcontentloaded' });
+  }
+
+  await expect(page.locator('#jg-progress-text')).toHaveText('6 of 6 checked');
 });

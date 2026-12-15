@@ -198,10 +198,20 @@ function CollegeCtas(): ReactElement {
   return (
     <>
       <div className="college-ctas">
-        <a className="btn btn-ink" href={LINKS.whatsappTeam} target={EXTERNAL_TARGET} rel={EXTERNAL_REL}>
+        <a
+          className="btn btn-ink"
+          href={LINKS.whatsappTeam}
+          target={EXTERNAL_TARGET}
+          rel={EXTERNAL_REL}
+        >
           Start a chapter on your campus
         </a>
-        <a className="link-underlined" href={LINKS.immersionNewDelhi} target={EXTERNAL_TARGET} rel={EXTERNAL_REL}>
+        <a
+          className="link-underlined"
+          href={LINKS.immersionNewDelhi}
+          target={EXTERNAL_TARGET}
+          rel={EXTERNAL_REL}
+        >
           New Delhi Immersion Edition →
         </a>
       </div>

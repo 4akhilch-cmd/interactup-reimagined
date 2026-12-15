@@ -56,7 +56,12 @@ const SECTION_MAP: Readonly<Record<string, SectionDef>> = {
     title: 'The Speak Booth',
     intro: 'Take the mic for 30 seconds on an impromptu topic and get instant feedback.',
     variant: 'poster',
-    body: <SpeakBooth />,
+    body: (
+      <>
+        <span id="booth-sample" className="disclosure-anchor" aria-hidden="true" />
+        <SpeakBooth />
+      </>
+    ),
   },
   programmes: {
     id: 'programmes',

@@ -142,6 +142,23 @@ function JoinPosterBanner(): ReactElement {
   );
 }
 
+function FooterJudgeRow(): ReactElement {
+  return (
+    <div className="footer-judges" aria-label="For judges and InteractUp staff">
+      <span className="footer-judges-label">For judges &amp; InteractUp staff:</span>
+      <a href="/judge">60s judge guide</a>
+      <span aria-hidden="true">·</span>
+      <a href="/case-study">Case study</a>
+      <span aria-hidden="true">·</span>
+      <a href="/ops">Ops console</a>
+      <span aria-hidden="true">·</span>
+      <a href="/verify">Verify a scorecard</a>
+      <span aria-hidden="true">·</span>
+      <a href="/api/health">System health</a>
+    </div>
+  );
+}
+
 /**
  * Renders the `#join` footer with Poster Band #3 and the Paper application portal.
  * @returns The footer landmark element.
@@ -164,16 +181,7 @@ export function Footer(): ReactElement {
             ))}
           </div>
         </DisclosureDrawer>
-        <div className="footer-judges" aria-label="For judges and InteractUp staff">
-          <span className="footer-judges-label">For judges &amp; InteractUp staff:</span>
-          <a href="/case-study">Case study</a>
-          <span aria-hidden="true">·</span>
-          <a href="/ops">Ops console</a>
-          <span aria-hidden="true">·</span>
-          <a href="/verify">Verify a scorecard</a>
-          <span aria-hidden="true">·</span>
-          <a href="/api/health">System health</a>
-        </div>
+        <FooterJudgeRow />
         <div className="footer-bottom">
           <span>InteractUp — Global Public Speaking &amp; Leadership Community</span>
           <span className="footer-bottom-links">

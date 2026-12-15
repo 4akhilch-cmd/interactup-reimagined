@@ -51,6 +51,9 @@ function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): Re
           {t.heroCtaTour}
         </button>
       ) : null}
+      <a className="btn btn-outline hero-judge-pill" href="/judge">
+        Judging? Start here →
+      </a>
     </div>
   );
 }
