@@ -38,7 +38,7 @@ test.describe('QUEUE-MOTION purposeful micro-interactions (items 1-7)', () => {
     // 2 & 5 & 6a. Speak Booth sliding tab indicator, directional slide, and mic morph SVG
     const booth = page.locator('#booth');
     await booth.scrollIntoViewIfNeeded();
-    await expect(booth.locator('.sb-tabs .sliding-indicator')).toHaveCount(1);
+    await expect(booth.locator('.sb-mode-tabs .sliding-indicator')).toHaveCount(1);
     await expect(booth.locator('.sb-mic-morph')).toHaveAttribute('data-state', 'mic');
 
     await booth.getByRole('tab', { name: /Debate Duo/i }).click();
@@ -51,10 +51,10 @@ test.describe('QUEUE-MOTION purposeful micro-interactions (items 1-7)', () => {
     await programmes.scrollIntoViewIfNeeded();
     await expect(programmes.locator('.pe-chips .sliding-indicator')).toHaveCount(1);
     const initialCards = await programmes.locator('.pe-card').count();
-    await programmes.getByRole('button', { name: /Speaking/i }).click();
-    await page.waitForTimeout(260);
-    const filteredCards = await programmes.locator('.pe-card').count();
-    expect(filteredCards).toBeLessThan(initialCards);
+    await programmes.getByRole('button', { name: /Soft Skills/i }).click();
+    await expect
+      .poll(async () => programmes.locator('.pe-card').count())
+      .toBeLessThan(initialCards);
 
     // 6b. FAQ + rotates 45deg on open
     const faq = page.locator('#faq');

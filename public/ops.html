@@ -6,26 +6,83 @@
     <meta name="robots" content="noindex,nofollow" />
     <title>InteractUp — Integration Status</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/ops.css" />
   </head>
   <body>
-    <main class="ops-card">
-      <p class="ops-kicker">InteractUp Operations · Read-Only Status</p>
-      <h1 class="ops-title">Integration Checklist</h1>
-      <p class="ops-sub">
-        Checks return booleans only — no secret values are ever exposed. See
-        <code>docs/OPERATIONS.md</code> to connect any optional integration.
-      </p>
-      <ul class="ops-list" id="ops-list" aria-live="polite">
-        <li class="ops-row"><span>Loading live checks…</span><span class="ops-badge">…</span></li>
-      </ul>
-      <p class="ops-meta" id="ops-deploy">Last deploy: checking…</p>
-      <section class="ops-local" id="ops-local" aria-live="polite"></section>
-      <p class="ops-actions">
-        <a class="ops-btn" href="/">Back to InteractUp</a>
-        <a class="ops-btn ops-btn-secondary" href="/handoff.html">Founder Handoff Kit</a>
-      </p>
+    <header class="iu-topbar">
+      <div class="iu-wrap iu-topbar-inner">
+        <a class="iu-brand" href="/"><span class="iu-mark" aria-hidden="true">IU</span>InteractUp</a>
+        <a class="iu-back" href="/">← Back to site</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="iu-hero">
+        <div class="iu-wrap">
+          <p class="iu-hero-kicker">InteractUp Operations · Read-Only Status</p>
+          <h1 class="iu-hero-title">
+            Integration <span class="iu-hero-accent-violet">Checklist</span>
+          </h1>
+          <p class="iu-hero-lede">
+            Checks return booleans only — no secret values are ever exposed. See
+            <code>docs/OPERATIONS.md</code> to connect any optional integration.
+          </p>
+        </div>
+      </section>
+
+      <section class="iu-sec">
+        <div class="iu-wrap ops-grid">
+          <div class="iu-card">
+            <div class="iu-sec-head">
+              <p class="iu-sec-kicker">
+                <span class="iu-chip-index iu-chip-violet">01</span>
+                Live services
+              </p>
+              <h2 class="iu-sec-title">Connected integrations</h2>
+            </div>
+            <ul class="ops-list" id="ops-list" aria-live="polite">
+              <li class="ops-row">
+                <span>Loading live checks…</span><span class="ops-badge ops-off">…</span>
+              </li>
+            </ul>
+            <p class="ops-meta" id="ops-deploy">Last deploy: checking…</p>
+          </div>
+
+          <section class="iu-card ops-local" id="ops-local" aria-live="polite"></section>
+
+          <p class="ops-actions">
+            <a class="iu-btn iu-btn-primary" href="/handoff">
+              <span>Founder Handoff Kit</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="iu-btn iu-btn-secondary" href="/">
+              <span>Back to InteractUp</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </p>
+        </div>
+      </section>
     </main>
+
+    <footer class="iu-footer">
+      <div class="iu-wrap iu-footer-inner">
+        <span>InteractUp Reimagined · Operations Status</span>
+        <nav class="iu-footer-links" aria-label="Footer navigation">
+          <a href="/judge">60s Judge Guide</a>
+          <a href="/handoff">Founder Handoff</a>
+          <a href="/">Home</a>
+        </nav>
+      </div>
+    </footer>
+
     <script type="module" src="/ops.js"></script>
   </body>
 </html>

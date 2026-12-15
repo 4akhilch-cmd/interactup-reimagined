@@ -103,7 +103,7 @@ test.describe('Red-team full journey & hygiene suite', () => {
     }
 
     // 1. Hero map: tap a city -> card opens -> close with Escape
-    const cityBtn = page.locator('#stage button.india-hub-btn').first();
+    const cityBtn = page.locator('.poster-stats-band button.india-hub-btn').first();
     await cityBtn.click();
     const cityDialog = page.locator('.city-sheet-backdrop[role="dialog"]');
     await expect(cityDialog).toBeVisible();
@@ -112,6 +112,7 @@ test.describe('Red-team full journey & hygiene suite', () => {
     await expect(cityDialog).toBeHidden();
 
     // 2. Audience lens: all 4 lenses
+    await page.locator('#lens').scrollIntoViewIfNeeded();
     const audiences = [
       { label: /Student/i, param: 'student', section: '#booth' },
       { label: /College/i, param: 'college', section: '#colleges' },
@@ -119,7 +120,11 @@ test.describe('Red-team full journey & hygiene suite', () => {
       { label: /Founder/i, param: 'founder', section: '#founders' },
     ];
     for (const aud of audiences) {
-      await page.getByRole('radio', { name: aud.label }).click();
+      const radio = page.locator('#lens').getByRole('radio', { name: aud.label });
+      await radio.evaluate((el) => {
+        el.scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
+      await radio.click();
       await expect(page).toHaveURL(new RegExp(`\\?for=${aud.param}`));
       await expect(page.locator(aud.section)).toBeVisible();
       await assertNoOverflowAndNoBadText(page, `lens=${aud.param}`);
@@ -179,17 +184,17 @@ test.describe('Red-team full journey & hygiene suite', () => {
       );
     await booth.getByRole('button', { name: /Score my response/i }).click();
 
-    await expect(booth.getByText('out of 100')).toBeVisible({ timeout: 10_000 });
+    await expect(booth.locator('.sb-score-of')).toHaveText('out of 100', { timeout: 10_000 });
     await expect(booth.getByRole('progressbar', { name: 'Fluency' })).toBeVisible();
     // Insights + Ladder + Share + Certificate
     await expect(booth.locator('.sb-insights, .sb-ladder, .sb-cert-box').first()).toBeVisible();
     await expect(booth.getByRole('button', { name: /Share my card/i })).toBeVisible();
     await expect(booth.getByRole('button', { name: /Share your score/i })).toBeVisible();
 
-    // Certificate generation + /verify
+    // Practice Scorecard generation + /verify
     await booth.locator('#sb-cert-name').fill('Aarav Sharma');
-    await booth.getByRole('button', { name: /Create practice record/i }).click();
-    const certLink = booth.getByRole('link', { name: /Open A4 certificate/i });
+    await booth.getByRole('button', { name: /Create Practice Scorecard/i }).click();
+    const certLink = booth.getByRole('link', { name: /Open A4 Practice Scorecard/i });
     await expect(certLink).toBeVisible({ timeout: 10_000 });
     const verifyHref = await certLink.getAttribute('href');
     expect(verifyHref).toContain('/verify');
@@ -215,7 +220,7 @@ test.describe('Red-team full journey & hygiene suite', () => {
       .getByLabel(/Type what you would say/i)
       .fill('आज मंच पर बोलना हर छात्र के लिए आत्मविश्वास और नेतृत्व क्षमता बढ़ाता है।');
     await booth.getByRole('button', { name: /Score my response/i }).click();
-    await expect(booth.getByText('out of 100')).toBeVisible({ timeout: 10_000 });
+    await expect(booth.locator('.sb-score-of')).toHaveText('out of 100', { timeout: 10_000 });
 
     await assertNoOverflowAndNoBadText(page, 'speak-booth');
     expect(tel.pageErrors, 'page errors').toEqual([]);
@@ -255,14 +260,18 @@ test.describe('Red-team full journey & hygiene suite', () => {
       .getByRole('button', { name: /Startups/i })
       .first()
       .click();
+    await expect
+      .poll(async () => explorer.locator('.pe-card').count())
+      .toBeLessThan(PROGRAMS.length);
     const filteredCount = await explorer.locator('.pe-card').count();
     expect(filteredCount).toBeGreaterThan(0);
-    expect(filteredCount).toBeLessThan(PROGRAMS.length);
     await explorer.getByRole('button', { name: /^All/i }).first().click();
 
-    // Circle quiz
+    // Circle quiz (expand disclosure drawer first)
     const circle = page.locator('#circle');
     await circle.scrollIntoViewIfNeeded();
+    const quizToggle = circle.getByRole('button', { name: /Open the quiz/i });
+    if (await quizToggle.isVisible()) await quizToggle.click();
     await circle.getByRole('button', { name: /Launch a startup/i }).click();
     await circle.getByRole('button', { name: /Hands-on execution/i }).click();
     await circle.getByRole('button', { name: /6\+ hours/i }).click();
@@ -275,11 +284,10 @@ test.describe('Red-team full journey & hygiene suite', () => {
       await expect(comps.locator(`a[href="${comp.href}"]`)).toBeVisible();
     }
 
-    // Partners brief builder
+    // Partners brief builder (expand disclosure drawer via "Scope a project")
     const partners = page.locator('#partners');
-    await partners.evaluate((el) => {
-      el.scrollIntoView({ block: 'end' });
-    });
+    await partners.scrollIntoViewIfNeeded();
+    await partners.getByRole('button', { name: /Scope a project/i }).click();
     await expect(partners.getByLabel('Company or brand name')).toBeVisible({ timeout: 10_000 });
     await partners.getByLabel('Company or brand name').fill('RedTeam Retail');
     await partners.getByLabel('Project type').selectOption('mystery');
@@ -290,11 +298,11 @@ test.describe('Red-team full journey & hygiene suite', () => {
     await partners.getByRole('button', { name: 'Generate WhatsApp brief' }).click();
     await expect(partners.getByRole('link', { name: 'Send brief on WhatsApp' })).toBeVisible();
 
-    // Campus enquiry form (honeypot-free happy path)
+    // Campus enquiry form (expand disclosure drawer first, honeypot-free happy path)
     const colleges = page.locator('#colleges');
-    await colleges.evaluate((el) => {
-      el.scrollIntoView({ block: 'end' });
-    });
+    await colleges.scrollIntoViewIfNeeded();
+    const kitToggle = colleges.getByRole('button', { name: /Open chapter kit & enquiry/i });
+    if (await kitToggle.isVisible()) await kitToggle.click();
     await expect(colleges.locator('#ce-name')).toBeVisible({ timeout: 10_000 });
     await colleges.locator('#ce-name').fill('Dr. QA Reviewer');
     await colleges.locator('#ce-email').fill('qa.reviewer@example.edu.in');
@@ -419,9 +427,12 @@ test.describe('Red-team full journey & hygiene suite', () => {
 
     // /ops.html renders integration status rows without getting stuck on Loading
     await page.goto('/ops.html', { waitUntil: 'load' });
-    await expect(page.locator('#ops-list .ops-badge').first()).toContainText(/Active|Fallback/, {
-      timeout: 10_000,
-    });
+    await expect(page.locator('#ops-list .ops-badge').first()).toContainText(
+      /Connected|Not connected/,
+      {
+        timeout: 10_000,
+      },
+    );
     await expect(page.locator('body')).not.toContainText('Checking…');
 
     // 404 page

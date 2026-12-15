@@ -450,17 +450,19 @@ button:disabled:active {
   --font-serif: var(--font-heading);
 }
 
-:lang(hi) h1,
-:lang(hi) h2,
-:lang(hi) h3,
-:lang(hi) h4,
-:lang(hi) .hero-headline,
-:lang(hi) .section-title,
-:lang(hi) .poster-display,
-:lang(hi) .disclosure-title,
-:lang(hi) .comp-title,
-:lang(hi) .member-benefits-title,
-:lang(hi) .stat-num {
+html:lang(hi) h1,
+html:lang(hi) h2,
+html:lang(hi) h3,
+html:lang(hi) h4,
+html:lang(hi) .hero-headline,
+html:lang(hi) .section-title,
+html:lang(hi) .section-poster .section-title,
+html:lang(hi) #booth .section-title,
+html:lang(hi) .poster-display,
+html:lang(hi) .disclosure-title,
+html:lang(hi) .comp-title,
+html:lang(hi) .member-benefits-title,
+html:lang(hi) .stat-num {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.38;

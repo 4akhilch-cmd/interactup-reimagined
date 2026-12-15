@@ -34,7 +34,11 @@
       const done = checked.has(id);
       card.classList.toggle('jg-card-done', done);
       const badge = card.querySelector('[data-badge]');
-      if (badge) badge.textContent = done ? 'Checked ✓' : 'Pending';
+      if (badge) {
+        badge.textContent = done ? 'Done ✓' : 'Pending';
+        badge.classList.toggle('iu-status-done', done);
+        badge.classList.toggle('iu-status-pending', !done);
+      }
     });
   }
 

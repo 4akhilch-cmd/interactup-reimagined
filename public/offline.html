@@ -5,17 +5,63 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>InteractUp — Offline</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/offline.css" />
   </head>
   <body>
-    <main class="off-card">
-      <p class="off-kicker">InteractUp · Offline Mode</p>
-      <h1 class="off-title">You are offline right now.</h1>
-      <p class="off-copy">
-        Your connection dropped, so live pages could not be reached. Reconnect to open the 7-language
-        Speak Booth, pan-India programmes, and Unstop competitions.
-      </p>
-      <a class="off-btn" href="/">Try reloading InteractUp</a>
+    <header class="iu-topbar">
+      <div class="iu-wrap iu-topbar-inner">
+        <a class="iu-brand" href="/"><span class="iu-mark" aria-hidden="true">IU</span>InteractUp</a>
+        <a class="iu-back" href="/">← Back to site</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="iu-hero">
+        <div class="iu-wrap">
+          <p class="iu-hero-kicker">InteractUp · Offline Mode</p>
+          <h1 class="iu-hero-title">
+            You are <span class="iu-hero-accent-violet">offline</span> right now.
+          </h1>
+          <p class="iu-hero-lede">
+            Your connection dropped, so live pages could not be reached. Reconnect to open the
+            7-language Speak Booth, pan-India programmes, and Unstop competitions.
+          </p>
+        </div>
+      </section>
+
+      <section class="iu-sec">
+        <div class="iu-wrap">
+          <div class="iu-card off-panel">
+            <span class="iu-status iu-status-violet">PWA Offline Fallback</span>
+            <p class="off-note">
+              Once your signal returns, reload to resume practicing in the Speak Booth or exploring
+              InteractUp chapters across India.
+            </p>
+            <a class="iu-btn iu-btn-primary" href="/">
+              <span>Try reloading InteractUp</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="iu-footer">
+      <div class="iu-wrap iu-footer-inner">
+        <span>InteractUp Reimagined · Offline Fallback</span>
+        <nav class="iu-footer-links" aria-label="Footer navigation">
+          <a href="/">Reload Home</a>
+          <a href="/partners">Partner One-Pager</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

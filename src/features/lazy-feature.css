@@ -114,3 +114,9 @@ html[data-lite='true'] .marquee-track {
   font-weight: 600;
   cursor: pointer;
 }
+
+@media (max-width: 767px) {
+  .lm-bar {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+}

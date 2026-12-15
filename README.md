@@ -1,18 +1,18 @@
 # InteractUp — "Step into the Spotlight"
 
-**Live site:** [https://interactup-woad.vercel.app](https://interactup-woad.vercel.app) · [60-s Case Study](https://interactup-woad.vercel.app/case-study.html) · [Partner One-Pager (A4)](https://interactup-woad.vercel.app/partners.html) · [Ops Status](https://interactup-woad.vercel.app/ops.html)
+**Live site:** [https://interactup-woad.vercel.app](https://interactup-woad.vercel.app) · **[Judging? Start here (60 s)](https://interactup-woad.vercel.app/judge)** · [Case Study](https://interactup-woad.vercel.app/case-study.html) · [Partner One-Pager (A4)](https://interactup-woad.vercel.app/partners.html) · [Ops Status](https://interactup-woad.vercel.app/ops.html)
 
-![InteractUp InteractUp Editorial hero with official Survey of India interactive map and forest-green stats band](docs/shots/final/hero-desktop.png)
+![InteractUp hero in InteractUp's own brand: Montserrat headline "Start to be great.", violet WhatsApp CTA and real campus photos](docs/shots/final/hero-desktop.png)
 
-A fast, tactile **InteractUp Editorial** redesign of [interactup.in](https://www.interactup.in) built for InteractUp's **6,000+ members**, **45+ campus chapters**, **120+ showcases**, and **13 specialised ecosystems** — using 100% real programmes, competitions, forms, and photography so InteractUp can ship it tomorrow.
+A fast redesign of [interactup.in](https://www.interactup.in) in **InteractUp's own brand** (Montserrat + Inter, violet `#5B21B6`, emerald, crimson; flat, no glassmorphism) built for InteractUp's **6,000+ members**, **45+ campus chapters**, **120+ showcases**, and **13 specialised ecosystems** — using 100% real programmes, competitions, forms, and photography so InteractUp can ship it tomorrow.
 
 ---
 
 ## What's Inside
 
-1. **Official Survey of India interactive map & 4-audience lens (`?for=`)** — tap Delhi NCR, Mumbai · Pune, Bengaluru, or Kolkata on the Survey of India outline, or pick _Student, College, Company, or Founder_ to reorder every section around your goal.
-2. **7-language Speak Booth + AI coach (`#booth`)** — 30-second impromptu mic (`en-IN`, `hi-IN`, and 5 more Indian languages) with full typed fallback, live WPM/filler scoring, speech insights, personal Stage Ladder, and Gemini 2.5 Flash coaching (with instant deterministic rules fallback).
-3. **Verifiable practice certificate (`/verify`) & WhatsApp-ready share cards (`/s/:token`)** — generate a printable A4 practice record with HMAC verification + LinkedIn Add-to-Profile, and 1200×630 InteractUp Editorial PNG cards rendered for WhatsApp/Open Graph previews.
+1. **Showpiece India map on the official Survey of India outline (glowing dot matrix, pulsing chapter hubs, live arcs) & 4-audience lens (`?for=`)** — tap Delhi NCR, Mumbai · Pune, Bengaluru, or Kolkata on the Survey of India outline, or pick _Student, College, Company, or Founder_ to reorder every section around your goal.
+2. **7-language Speak Booth + AI coach (`#booth`)** — 30-second impromptu mic (`en-IN`, `hi-IN`, and 5 more Indian languages) with full typed fallback, live WPM/filler scoring, speech insights, personal Stage Ladder, and Gemini Flash-Lite coaching (with instant deterministic rules fallback).
+3. **Verifiable practice certificate (`/verify`) & WhatsApp-ready share cards (`/s/:token`)** — generate a printable A4 practice record with HMAC verification + LinkedIn Add-to-Profile, and 1200×630 PNG cards rendered for WhatsApp/Open Graph previews.
 4. **Sheet-driven CMS & zero-infra enquiry inbox** — update live competitions, announcements, and events from a published Google Sheet (`/api/content`), capture Campus Chapter & Project Brief leads via webhook (`/api/enquiry`) with guaranteed prefilled `wa.me` fallback, and inspect live health at `/ops.html`.
 5. **Built for Bharat & 4G phones** — installable offline PWA service worker, one-tap **Data-saver Lite mode**, natural **English / हिन्दी (`EN | हिं`)** UI toggle, persistent **Reading & Comfort panel (`Aa`)** (text scale, high contrast, reduced motion, readable spacing), `⌘K` instant search, and a **60-second guided tour**.
 6. **Zero fluff, ship-ready editorial craft** — self-hosted Latin-subset fonts, strict Content Security Policy (zero inline scripts/styles), 0 fake testimonials, and every CTA wired to InteractUp's real WhatsApp, Unstop, and Google Form destinations.
@@ -25,7 +25,7 @@ Measured on live URLs with **Lighthouse Mobile** (`15 Dec 2026`):
 
 | Metric                       | Legacy `interactup.in` | Redesign (`interactup-woad.vercel.app`) | Improvement      |
 | ---------------------------- | ---------------------: | --------------------------------------: | ---------------- |
-| **Lighthouse Performance**   |                     36 |                                  **83** | **+47 pts**      |
+| **Lighthouse Performance**   |                     36 |                       **87–95** (21:05) | **+51–59 pts**   |
 | **Largest Contentful Paint** |                 19.1 s |                               **1.2 s** | **15.9× faster** |
 | **Total Page Weight**        |                 9.6 MB |                              **266 KB** | **36× lighter**  |
 | **Accessibility**            |                     97 |                                 **100** | **WCAG 2.2 AA**  |
@@ -80,7 +80,7 @@ flowchart TB
 
 | Gate                      | Command                 | What It Verifies                                                                                                               |
 | ------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Unit & Integration**    | `npm run test:coverage` | 29 Vitest suites / 104 tests across core speech scoring, circle matching, API endpoints, i18n, comfort, and UI flows           |
+| **Unit & Integration**    | `npm run test:coverage` | 49 Vitest files / 174 tests across core speech scoring, circle matching, API endpoints, i18n, comfort, and UI flows            |
 | **End-to-End & Red-Team** | `npm run e2e`           | Playwright journeys + WCAG 2.2 AA (`@axe-core/playwright`) + full red-team suite on Desktop (`1440×900`) & Pixel 7 (`412×915`) |
 | **Static Analysis**       | `npm run lint`          | ESLint (`typescript-eslint` strict, `sonarjs`, `jsdoc`, DOM-XSS bans) + Prettier                                               |
 | **Type Safety**           | `npm run typecheck`     | TypeScript strict mode (`tsc --noEmit`)                                                                                        |

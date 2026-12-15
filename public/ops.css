@@ -1,134 +1,62 @@
-:root {
-  color-scheme: light;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
+/* Page-specific styles for /ops.html (extends /brand.css). */
+.ops-grid {
   display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: #FFFFFF;
-  color: #141414;
-  font-family: system-ui, -apple-system, sans-serif;
-}
-
-.ops-card {
-  width: min(100%, 38rem);
-  background: #FFFFFF;
-  border: 2px solid #141414;
-  border-radius: 4px;
-  padding: 2rem;
-  box-shadow: 5px 5px 0 #141414;
-}
-
-.ops-kicker {
-  margin: 0 0 0.4rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0F172A;
-}
-
-.ops-title {
-  margin: 0 0 0.5rem;
-  font-size: 1.85rem;
-  line-height: 1.1;
-}
-
-.ops-sub {
-  margin: 0 0 1.25rem;
-  color: #3d3a35;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  gap: 1.25rem;
 }
 
 .ops-list {
   margin: 0 0 1.25rem;
   padding: 0;
   list-style: none;
-  border-top: 1px solid rgba(20, 20, 20, 0.2);
+  border-top: 1px solid var(--border);
 }
 
 .ops-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
-  font-size: 0.95rem;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.94rem;
+  color: var(--ink);
 }
 
 .ops-badge {
   flex-shrink: 0;
   white-space: nowrap;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.24rem 0.7rem;
+  border-radius: var(--radius-pill);
 }
 
 .ops-ok {
-  background: #0F172A;
-  color: #FFFFFF;
+  background: var(--emerald-tint);
+  border: 1px solid #a7f3d0;
+  color: var(--emerald);
 }
 
 .ops-off {
-  background: #FFFFFF;
-  color: #3d3a35;
-  border: 1px solid rgba(20, 20, 20, 0.28);
+  background: var(--bg-slate);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
 }
 
 .ops-meta {
-  margin: 0 0 1.25rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  margin: 0;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: #3d3a35;
+  color: var(--muted);
 }
 
 .ops-actions {
-  margin: 0;
+  margin: 0.25rem 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.ops-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.6rem 1.1rem;
-  border-radius: 999px;
-  border: 2px solid #141414;
-  background: #141414;
-  color: #FFFFFF;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-}
-
-.ops-btn-secondary {
-  background: #FFFFFF;
-  color: #141414;
-}
-
-.ops-local {
-  margin: 0 0 1.25rem;
-  padding: 1rem;
-  border: 1px solid rgba(20, 20, 20, 0.25);
-  border-radius: 4px;
-  background: #FFFFFF;
+  gap: 0.75rem;
 }
 
 .ops-local-head {
@@ -136,32 +64,45 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .ops-local-title {
   margin: 0;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
   font-weight: 700;
+  color: var(--ink);
 }
 
 .ops-local-note {
-  margin: 0 0 0.75rem;
-  font-size: 0.85rem;
-  color: #3d3a35;
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: var(--ink-2);
 }
 
 .ops-clear-btn {
   min-height: 36px;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid #141414;
-  background: #FFFFFF;
-  color: #141414;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.78rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-white);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+.ops-clear-btn:hover:not(:disabled) {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--bg-white);
+}
+
+.ops-clear-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .ops-local-list {
@@ -169,7 +110,7 @@ body {
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.6rem;
   transform-origin: top center;
   opacity: 1;
   transform: scaleY(1);
@@ -184,17 +125,41 @@ body {
   pointer-events: none;
 }
 
+.ops-local-item {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-slate);
+  font-size: 0.86rem;
+}
+
+.ops-local-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--violet);
+  margin-bottom: 0.25rem;
+}
+
+.ops-local-msg {
+  margin: 0;
+  color: var(--ink-2);
+}
+
 .ops-undo-toast {
-  margin-top: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: 4px;
-  background: #0F172A;
-  color: #FFFFFF;
+  margin-top: 0.85rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg-white);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   opacity: 0;
   transform: translateY(6px);
   transition:
@@ -208,20 +173,20 @@ body {
 }
 
 .ops-undo-btn {
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid #FFFFFF;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bg-white);
   background: transparent;
-  color: #FFFFFF;
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  color: var(--bg-white);
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .ops-undo-btn:hover {
-  background: #5B21B6;
-  border-color: #5B21B6;
+  background: var(--violet);
+  border-color: var(--violet);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -229,28 +194,4 @@ body {
   .ops-undo-toast {
     transition: none;
   }
-}
-
-.ops-local-item {
-  padding: 0.65rem 0.75rem;
-  border: 1px solid rgba(20, 20, 20, 0.2);
-  border-radius: 4px;
-  background: #FFFFFF;
-  font-size: 0.85rem;
-}
-
-.ops-local-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.75rem;
-  color: #0F172A;
-  margin-bottom: 0.25rem;
-}
-
-.ops-local-msg {
-  margin: 0;
-  color: #2b2926;
 }

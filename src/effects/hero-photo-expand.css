@@ -2,7 +2,8 @@
 .hpe-band {
   position: sticky;
   top: var(--nav-height);
-  z-index: 1;
+  z-index: 0;
+  pointer-events: none;
   background: var(--bg-white);
   overflow: hidden;
   contain: layout style;
@@ -52,8 +53,8 @@
   text-transform: uppercase;
 }
 
-/* Ink stats band slides cleanly over the sticky full-bleed 16:9 photo */
-.hpe-band + .poster-stats-band {
+/* Ink stats band and all following sections slide cleanly over the sticky 16:9 photo */
+.hpe-band ~ * {
   position: relative;
   z-index: 2;
 }

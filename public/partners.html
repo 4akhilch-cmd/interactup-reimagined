@@ -5,98 +5,163 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>InteractUp — Partner One-Pager (A4)</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/partners.css" />
     <script src="/partners.js" defer></script>
   </head>
   <body>
-    <div class="print-toolbar">
-      <a class="toolbar-link" href="/#partners">← Back to InteractUp</a>
-      <button type="button" id="print-btn" class="toolbar-btn">Print / Save A4 PDF</button>
-    </div>
+    <header class="iu-topbar print-toolbar">
+      <div class="iu-wrap iu-topbar-inner">
+        <a class="iu-brand" href="/#partners"
+          ><span class="iu-mark" aria-hidden="true">IU</span>InteractUp</a
+        >
+        <div class="toolbar-actions">
+          <a class="iu-back" href="/#partners">← Back to site</a>
+          <button type="button" id="print-btn" class="iu-btn iu-btn-primary">
+            <span>Print / Save A4 PDF</span>
+            <span class="iu-btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-    <main class="sheet">
-      <header class="sheet-head">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">IU</span>
-          <div>
-            <p class="kicker">Partner One-Pager · Pan-India</p>
-            <h1>InteractUp</h1>
+    <div class="sheet-wrap">
+      <main class="sheet">
+        <header class="sheet-head">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">IU</span>
+            <div>
+              <p class="kicker">Partner One-Pager · Pan-India</p>
+              <h1>InteractUp</h1>
+            </div>
           </div>
-        </div>
-        <p class="mission">
-          A 100% free global public speaking and leadership community for students of every
-          discipline, working professionals and founders.
-        </p>
-      </header>
-
-      <section class="reach-band" aria-label="The audience you reach">
-        <p class="reach-kicker">The audience you reach</p>
-        <ul class="reach-grid">
-          <li><strong>6,000+</strong><span>Community members</span></li>
-          <li><strong>45+</strong><span>Campus chapters</span></li>
-          <li><strong>120+</strong><span>Speaking &amp; debate showcases</span></li>
-          <li><strong>13</strong><span>Specialised ecosystems</span></li>
-        </ul>
-        <p class="reach-cities">
-          5 metros (Delhi NCR · Mumbai · Bengaluru · Pune · Kolkata) + Tier-2/3 hubs
-        </p>
-      </section>
-
-      <section class="block" aria-labelledby="ways-heading">
-        <h2 id="ways-heading">Ways to partner</h2>
-        <div class="ways-grid">
-          <article class="way-card">
-            <h3>01 · Field &amp; Store Audits</h3>
-            <p><strong>What you get:</strong> Store, branch, fixed-asset and stock audits with compliance reporting.</p>
-            <p><strong>What InteractUp does:</strong> Runs pan-India field audits across metros and Tier-2/3 hubs.</p>
-          </article>
-          <article class="way-card">
-            <h3>02 · Market &amp; Youth Research</h3>
-            <p><strong>What you get:</strong> Primary field surveys, retail checks and youth consumer insights.</p>
-            <p><strong>What InteractUp does:</strong> Mobilises student and young-professional contributors pan-India.</p>
-          </article>
-          <article class="way-card">
-            <h3>03 · Campus Activation</h3>
-            <p><strong>What you get:</strong> Outreach, product launches and brand awareness across 45+ campuses.</p>
-            <p><strong>What InteractUp does:</strong> Activates official campus chapters and flagship immersion cohorts.</p>
-          </article>
-          <article class="way-card">
-            <h3>04 · Managed Competitions</h3>
-            <p><strong>What you get:</strong> Custom case leagues, hackathons, debates and co-founder tracks.</p>
-            <p><strong>What InteractUp does:</strong> Designs, hosts and runs national competitions on Unstop and campuses.</p>
-          </article>
-          <article class="way-card">
-            <h3>05 · Internships &amp; Talent</h3>
-            <p><strong>What you get:</strong> Internship pathways aligned to campus schedules and specialisations.</p>
-            <p><strong>What InteractUp does:</strong> Connects partners with chapters and InteractUp Professionals.</p>
-          </article>
-          <article class="way-card">
-            <h3>06 · Start-Up &amp; Social Drives</h3>
-            <p><strong>What you get:</strong> Pitch arenas, funding expos or grassroots school &amp; civic drives.</p>
-            <p><strong>What InteractUp does:</strong> Co-hosts summits and community care initiatives with chapters.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="block" aria-labelledby="how-heading">
-        <h2 id="how-heading">How it works</h2>
-        <ol class="steps">
-          <li><strong>01 Scope</strong> — Pick tracks, cities and timeline in the brief builder on interactup.in.</li>
-          <li><strong>02 Plan with the InteractUp team</strong> — Align deliverables and campus coverage on WhatsApp.</li>
-          <li><strong>03 Launch across campuses</strong> — Execute across 5 metros, 45+ chapters and Tier-2/3 hubs.</li>
-        </ol>
-      </section>
-
-      <footer class="sheet-footer">
-        <div>
-          <p class="footer-label">Start a partnership</p>
-          <p class="footer-contact">
-            WhatsApp Team: <a href="https://wa.me/918383848516">wa.me/918383848516</a> ·
-            LinkedIn: <a href="https://www.linkedin.com/company/interactup/">linkedin.com/company/interactup</a>
+          <p class="mission">
+            A 100% free global public speaking and leadership community for students of every
+            discipline, working professionals and founders.
           </p>
-        </div>
-        <span class="footer-url">interactup.in/#partners</span>
-      </footer>
-    </main>
+        </header>
+
+        <section class="reach-band" aria-label="The audience you reach">
+          <p class="reach-kicker">The audience you reach</p>
+          <ul class="reach-grid">
+            <li><strong>6,000+</strong><span>Community members</span></li>
+            <li><strong>45+</strong><span>Campus chapters</span></li>
+            <li><strong>120+</strong><span>Speaking &amp; debate showcases</span></li>
+            <li><strong>13</strong><span>Specialised ecosystems</span></li>
+          </ul>
+          <p class="reach-cities">
+            5 metros (Delhi NCR · Mumbai · Bengaluru · Pune · Kolkata) + Tier-2/3 hubs
+          </p>
+        </section>
+
+        <section class="block" aria-labelledby="ways-heading">
+          <h2 id="ways-heading">Ways to partner</h2>
+          <div class="ways-grid">
+            <article class="way-card">
+              <h3>01 · Field &amp; Store Audits</h3>
+              <p>
+                <strong>What you get:</strong> Store, branch, fixed-asset and stock audits with
+                compliance reporting.
+              </p>
+              <p>
+                <strong>What InteractUp does:</strong> Runs pan-India field audits across metros and
+                Tier-2/3 hubs.
+              </p>
+            </article>
+            <article class="way-card">
+              <h3>02 · Market &amp; Youth Research</h3>
+              <p>
+                <strong>What you get:</strong> Primary field surveys, retail checks and youth
+                consumer insights.
+              </p>
+              <p>
+                <strong>What InteractUp does:</strong> Mobilises student and young-professional
+                contributors pan-India.
+              </p>
+            </article>
+            <article class="way-card">
+              <h3>03 · Campus Activation</h3>
+              <p>
+                <strong>What you get:</strong> Outreach, product launches and brand awareness across
+                45+ campuses.
+              </p>
+              <p>
+                <strong>What InteractUp does:</strong> Activates official campus chapters and
+                flagship immersion cohorts.
+              </p>
+            </article>
+            <article class="way-card">
+              <h3>04 · Managed Competitions</h3>
+              <p>
+                <strong>What you get:</strong> Custom case leagues, hackathons, debates and
+                co-founder tracks.
+              </p>
+              <p>
+                <strong>What InteractUp does:</strong> Designs, hosts and runs national competitions
+                on Unstop and campuses.
+              </p>
+            </article>
+            <article class="way-card">
+              <h3>05 · Internships &amp; Talent</h3>
+              <p>
+                <strong>What you get:</strong> Internship pathways aligned to campus schedules and
+                specialisations.
+              </p>
+              <p>
+                <strong>What InteractUp does:</strong> Connects partners with chapters and
+                InteractUp Professionals.
+              </p>
+            </article>
+            <article class="way-card">
+              <h3>06 · Start-Up &amp; Social Drives</h3>
+              <p>
+                <strong>What you get:</strong> Pitch arenas, funding expos or grassroots school
+                &amp; civic drives.
+              </p>
+              <p>
+                <strong>What InteractUp does:</strong> Co-hosts summits and community care
+                initiatives with chapters.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="how-heading">
+          <h2 id="how-heading">How it works</h2>
+          <ol class="steps">
+            <li>
+              <strong>01 Scope</strong> — Pick tracks, cities and timeline in the brief builder on
+              interactup.in.
+            </li>
+            <li>
+              <strong>02 Plan with the InteractUp team</strong> — Align deliverables and campus
+              coverage on WhatsApp.
+            </li>
+            <li>
+              <strong>03 Launch across campuses</strong> — Execute across 5 metros, 45+ chapters and
+              Tier-2/3 hubs.
+            </li>
+          </ol>
+        </section>
+
+        <footer class="sheet-footer">
+          <div>
+            <p class="footer-label">Start a partnership</p>
+            <p class="footer-contact">
+              WhatsApp Team: <a href="https://wa.me/918383848516">wa.me/918383848516</a> · LinkedIn:
+              <a href="https://www.linkedin.com/company/interactup/">linkedin.com/company/interactup</a>
+            </p>
+          </div>
+          <span class="footer-url">interactup.in/#partners</span>
+        </footer>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,66 +1,35 @@
+/* Page-specific styles for /partners (1-page A4 one-pager extending /brand.css). */
 @page {
   size: A4 portrait;
   margin: 10mm;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 body {
-  margin: 0;
-  padding: 1.25rem;
-  background: #FFFFFF;
-  color: #141414;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--bg-slate);
   line-height: 1.4;
 }
 
-.print-toolbar {
-  max-width: 190mm;
-  margin: 0 auto 1rem;
+.toolbar-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.65rem;
 }
 
-.toolbar-link {
-  color: #141414;
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2rem;
-}
-
-.toolbar-btn {
-  padding: 0.6rem 1.25rem;
-  border: 1px solid #141414;
-  border-radius: 999px;
-  background: #141414;
-  color: #FFFFFF;
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.toolbar-btn:hover {
-  background: #5B21B6;
-  border-color: #5B21B6;
+.sheet-wrap {
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.75rem, 3vw, 1.5rem);
 }
 
 .sheet {
   max-width: 190mm;
   margin: 0 auto;
   padding: 8mm;
-  background: #FFFFFF;
-  border: 1px solid #141414;
-  border-radius: 4px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
-  gap: 5mm;
+  gap: 4.5mm;
 }
 
 .sheet-head {
@@ -68,7 +37,7 @@ body {
   flex-direction: column;
   gap: 2.5mm;
   padding-bottom: 4mm;
-  border-bottom: 1px solid #141414;
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
@@ -82,54 +51,59 @@ body {
   place-items: center;
   width: 11mm;
   height: 11mm;
-  border-radius: 3px;
-  background: #141414;
-  color: #FFFFFF;
-  font-family: Georgia, serif;
-  font-size: 14pt;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg-white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13pt;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .kicker {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 7.5pt;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #5B21B6;
+  color: var(--violet);
 }
 
 h1 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: 22pt;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21pt;
   line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
 .mission {
   margin: 0;
   font-size: 9.5pt;
-  color: #3d3a35;
+  color: var(--ink-2);
 }
 
 .reach-band {
   padding: 4.5mm 5mm;
-  border-radius: 4px;
-  background: #0F172A;
-  color: #FFFFFF;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg-white);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .reach-kicker {
   margin: 0 0 2.5mm;
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 7pt;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: #c4b5fd;
 }
 
 .reach-grid {
@@ -148,35 +122,37 @@ h1 {
 }
 
 .reach-grid strong {
-  font-size: 18pt;
+  font-family: var(--font-display);
+  font-size: 17pt;
   line-height: 1;
-  color: #FFFFFF;
+  color: var(--bg-white);
   font-weight: 800;
 }
 
 .reach-grid span {
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 7pt;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #FFFFFF;
+  color: #e2e8f0;
 }
 
 .reach-cities {
   margin: 3mm 0 0;
   padding-top: 2.5mm;
-  border-top: 1px solid rgba(246, 239, 224, 0.25);
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  border-top: 1px solid rgba(226, 232, 240, 0.25);
+  font-family: var(--font-mono);
   font-size: 7.5pt;
-  color: #FFFFFF;
+  color: #e2e8f0;
 }
 
 .block h2 {
   margin: 0 0 2.5mm;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: 14pt;
-  color: #141414;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13pt;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .ways-grid {
@@ -187,24 +163,25 @@ h1 {
 
 .way-card {
   padding: 3mm 3.5mm;
-  border: 1px solid rgba(20, 20, 20, 0.25);
-  border-radius: 3px;
-  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-white);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 
 .way-card h3 {
   margin: 0 0 1.5mm;
-  font-size: 9.5pt;
+  font-family: var(--font-display);
+  font-size: 9pt;
   font-weight: 700;
-  color: #141414;
+  color: var(--ink);
 }
 
 .way-card p {
   margin: 0 0 1mm;
   font-size: 8pt;
-  color: #3d3a35;
+  color: var(--ink-2);
 }
 
 .way-card p:last-child {
@@ -212,7 +189,7 @@ h1 {
 }
 
 .way-card strong {
-  color: #141414;
+  color: var(--ink);
 }
 
 .steps {
@@ -226,68 +203,92 @@ h1 {
 
 .steps li {
   padding: 2.5mm 3mm;
-  border-top: 2px solid #141414;
+  border-top: 2px solid var(--violet);
   font-size: 8pt;
-  color: #3d3a35;
+  color: var(--ink-2);
 }
 
 .steps strong {
   display: block;
   margin-bottom: 0.8mm;
-  color: #141414;
+  font-family: var(--font-display);
+  color: var(--ink);
   font-size: 8.5pt;
 }
 
 .sheet-footer {
   margin-top: auto;
   padding-top: 3.5mm;
-  border-top: 1px solid #141414;
+  border-top: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 4mm;
+  gap: 3mm;
 }
 
 .footer-label {
   margin: 0 0 0.8mm;
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 7pt;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #5B21B6;
+  color: var(--violet);
 }
 
 .footer-contact {
   margin: 0;
   font-size: 8.5pt;
-  color: #141414;
+  color: var(--ink);
 }
 
 .footer-contact a {
-  color: #141414;
+  color: var(--violet);
   font-weight: 600;
 }
 
 .footer-url {
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 8pt;
-  color: #3d3a35;
+  color: var(--muted);
+}
+
+@media screen and (max-width: 640px) {
+  .sheet {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .reach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ways-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media print {
   body {
     padding: 0;
-    background: #FFFFFF;
+    background: var(--bg-white);
   }
 
   .print-toolbar {
     display: none;
   }
 
+  .sheet-wrap {
+    padding: 0;
+  }
+
   .sheet {
     max-width: none;
     border: 0;
+    border-radius: 0;
     padding: 0;
-    gap: 4.5mm;
+    gap: 4mm;
   }
 }

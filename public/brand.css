@@ -1,0 +1,440 @@
+/* Shared InteractUp rebrand stylesheet for all static pages (CSP-safe, zero inline styles). */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/montserrat-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+  --bg-white: #ffffff;
+  --bg-slate: #f8fafc;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --violet: #5b21b6;
+  --violet-hover: #4c1d95;
+  --emerald: #065f46;
+  --crimson: #be123c;
+  --violet-tint: #f5f3ff;
+  --emerald-tint: #ecfdf5;
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-white);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+:where(body *:not(input, textarea, select, [contenteditable='true'])) {
+  caret-color: transparent;
+}
+
+input,
+textarea,
+select,
+[contenteditable='true'] {
+  caret-color: var(--violet);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.iu-wrap {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 2rem);
+}
+
+/* Sticky solid white top bar */
+.iu-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+}
+
+.iu-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.iu-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.iu-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg-white);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: -0.02em;
+}
+
+.iu-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition:
+    background 180ms ease-out,
+    color 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+.iu-back:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--bg-white);
+}
+
+/* Ink hero band */
+.iu-hero {
+  background: var(--ink);
+  color: var(--bg-white);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.iu-hero-kicker {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.iu-hero-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--bg-white);
+  text-wrap: balance;
+}
+
+.iu-hero-accent-crimson {
+  color: #fb7185;
+}
+
+.iu-hero-accent-violet {
+  color: #c4b5fd;
+}
+
+.iu-hero-lede {
+  margin: 0;
+  max-width: 60ch;
+  color: #e2e8f0;
+  font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+  line-height: 1.6;
+}
+
+/* Section header with coloured index chip */
+.iu-sec {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.iu-sec-slate {
+  background: var(--bg-slate);
+}
+
+.iu-sec-violet {
+  background: var(--violet-tint);
+}
+
+.iu-sec-emerald {
+  background: var(--emerald-tint);
+}
+
+.iu-sec-head {
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.iu-sec-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.iu-chip-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bg-white);
+}
+
+.iu-chip-violet {
+  background: var(--violet);
+}
+
+.iu-chip-emerald {
+  background: var(--emerald);
+}
+
+.iu-chip-crimson {
+  background: var(--crimson);
+}
+
+.iu-sec-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.iu-sec-lede {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Buttons matching live rebrand (primary violet + 1.5px ink outline + arrow slide) */
+.iu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 180ms ease-out,
+    color 180ms ease-out,
+    border-color 180ms ease-out,
+    transform 60ms ease-out;
+}
+
+.iu-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.iu-btn-primary {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--bg-white);
+}
+
+.iu-btn-primary:hover {
+  background: var(--violet-hover);
+  border-color: var(--violet-hover);
+}
+
+.iu-btn-secondary {
+  background: var(--bg-white);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.iu-btn-secondary:hover {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--bg-white);
+}
+
+.iu-btn-arrow {
+  display: inline-block;
+  transition: transform 180ms ease-out;
+}
+
+.iu-btn:hover .iu-btn-arrow,
+.iu-btn:focus-visible .iu-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Shared card & status chip */
+.iu-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+}
+
+.iu-card-muted {
+  background: var(--bg-slate);
+}
+
+.iu-card-violet {
+  background: var(--violet-tint);
+  border-color: #ddd6fe;
+}
+
+.iu-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.iu-status-pending {
+  background: var(--bg-slate);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+
+.iu-status-done {
+  background: var(--emerald-tint);
+  border: 1px solid #a7f3d0;
+  color: var(--emerald);
+}
+
+.iu-status-violet {
+  background: var(--violet-tint);
+  border: 1px solid #ddd6fe;
+  color: var(--violet);
+}
+
+/* Shared footer strip */
+.iu-footer {
+  margin-top: 2rem;
+  padding-block: 1.5rem 2.25rem;
+  background: var(--bg-slate);
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+.iu-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.iu-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.iu-footer a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.iu-footer a:hover {
+  color: var(--violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iu-btn,
+  .iu-btn-arrow,
+  .iu-back {
+    transition: none;
+  }
+
+  .iu-btn:active:not(:disabled),
+  .iu-btn:hover .iu-btn-arrow,
+  .iu-btn:focus-visible .iu-btn-arrow {
+    transform: none;
+  }
+}

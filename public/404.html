@@ -5,17 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>404 — This stage is empty · InteractUp</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/404.css" />
   </head>
   <body>
+    <header class="iu-topbar">
+      <div class="iu-wrap iu-topbar-inner">
+        <a class="iu-brand" href="/"><span class="iu-mark" aria-hidden="true">IU</span>InteractUp</a>
+        <a class="iu-back" href="/">← Back to site</a>
+      </div>
+    </header>
+
     <main>
-      <p class="kicker">404 · Page not found</p>
-      <h1>This stage is <em>empty.</em></h1>
-      <p>
-        The page you looked for isn't on the programme. Head back to InteractUp to explore free
-        speaking circles, campus chapters and live competitions.
-      </p>
-      <a href="/">Back to InteractUp</a>
+      <section class="iu-hero nf-hero">
+        <div class="iu-wrap">
+          <p class="iu-hero-kicker">404 · Page not found</p>
+          <h1 class="iu-hero-title">
+            This stage is <span class="iu-hero-accent-crimson">empty.</span>
+          </h1>
+          <p class="iu-hero-lede">
+            The page you looked for isn't on the programme. Head back to InteractUp to explore free
+            speaking circles, campus chapters and live competitions.
+          </p>
+          <div class="nf-actions">
+            <a class="iu-btn iu-btn-primary" href="/">
+              <span>Back to InteractUp</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="iu-btn nf-outline" href="/judge">
+              <span>60s Judge Guide</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="iu-footer">
+      <div class="iu-wrap iu-footer-inner">
+        <span>InteractUp Reimagined · 100% Free Community</span>
+        <nav class="iu-footer-links" aria-label="Footer navigation">
+          <a href="/">Home</a>
+          <a href="/judge">60s Judge Guide</a>
+          <a href="/ops">Ops Status</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

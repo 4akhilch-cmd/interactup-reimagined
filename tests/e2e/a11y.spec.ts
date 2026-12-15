@@ -235,8 +235,12 @@ test('Hindi mode at 360x740 has no button/pill overflow, no Anton, and heading l
       const cs = getComputedStyle(el);
       const fs = parseFloat(cs.fontSize);
       const lh = parseFloat(cs.lineHeight);
-      if (cs.fontFamily.toLowerCase().includes('anton')) {
-        badHeadings.push(`anton:${el.tagName}.${el.className}`);
+      const ff = cs.fontFamily.toLowerCase();
+      if (
+        ff.includes('anton') ||
+        (!ff.includes('noto') && !ff.includes('montserrat') && !ff.includes('inter'))
+      ) {
+        badHeadings.push(`font:${el.tagName}.${el.className}=${cs.fontFamily}`);
       }
       if (fs > 0 && lh > 0 && lh / fs < 1.34) {
         badHeadings.push(`lh:${el.tagName}.${el.className}=${(lh / fs).toFixed(2)}`);

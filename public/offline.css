@@ -1,55 +1,14 @@
-:root {
-  color-scheme: light;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
+/* Page-specific styles for /offline.html (extends /brand.css). */
+.off-panel {
   display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: #FFFFFF;
-  color: #141414;
-  font-family: system-ui, -apple-system, sans-serif;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 40rem;
 }
 
-.off-card {
-  max-width: 30rem;
-  background: #FFFFFF;
-  border: 2px solid #141414;
-  border-radius: 4px;
-  padding: 2rem;
-  box-shadow: 5px 5px 0 #141414;
-}
-
-.off-kicker {
-  margin: 0 0 0.5rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0F172A;
-}
-
-.off-title {
-  margin: 0 0 0.75rem;
-  font-size: 1.75rem;
-  line-height: 1.15;
-}
-
-.off-copy {
-  margin: 0 0 1.5rem;
-  color: #3d3a35;
-  line-height: 1.55;
-}
-
-.off-btn {
-  display: inline-block;
-  padding: 0.7rem 1.2rem;
-  background: #0F172A;
-  color: #FFFFFF;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 700;
+.off-note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 0.95rem;
+  line-height: 1.6;
 }

@@ -6,196 +6,267 @@
     <meta name="robots" content="noindex,nofollow" />
     <title>InteractUp — Founder Handoff Kit</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-800-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/brand.css" />
     <link rel="stylesheet" href="/handoff/handoff.css" />
   </head>
   <body>
-    <main class="ho-shell">
-      <header class="ho-hero">
-        <p class="ho-kicker">InteractUp Ownership &amp; Deployment Guide</p>
-        <h1 class="ho-title">Own and run this site tomorrow</h1>
-        <p class="ho-lead">
-          Everything an InteractUp founder needs to deploy, attach <code>interactup.in</code>, run
-          daily content and enquiries at ₹0/month, and verify privacy and uptime — with zero
-          developer lock-in.
-        </p>
-        <nav class="ho-actions" aria-label="Handoff actions">
-          <a
-            class="ho-btn ho-btn-primary"
-            href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Finteractup%2Finteractup-web&amp;env=CONTENT_SHEET_CSV_URL,ENQUIRY_WEBHOOK_URL,GEMINI_API_KEY,CERT_SECRET&amp;envDescription=All%20four%20environment%20variables%20are%20optional.%20The%20site%20runs%20out%20of%20the%20box%20without%20them.&amp;project-name=interactup-web"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Deploy to Vercel
-          </a>
-          <a class="ho-btn ho-btn-secondary" href="/ops.html">Live Ops Status</a>
-          <a class="ho-btn ho-btn-secondary" href="/">Back to InteractUp</a>
-        </nav>
-      </header>
+    <header class="iu-topbar">
+      <div class="iu-wrap iu-topbar-inner">
+        <a class="iu-brand" href="/"><span class="iu-mark" aria-hidden="true">IU</span>InteractUp</a>
+        <a class="iu-back" href="/">← Back to site</a>
+      </div>
+    </header>
 
-      <section class="ho-card" aria-labelledby="sec-deploy">
-        <h2 id="sec-deploy">1. Deploy in 3 minutes (Vercel)</h2>
-        <ol>
-          <li>
-            Click <strong>Deploy to Vercel</strong> above, or fork the repository to InteractUp's
-            GitHub account and import it at
-            <a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer"
-              >vercel.com/new</a
+    <main>
+      <section class="iu-hero ho-hero">
+        <div class="iu-wrap">
+          <p class="iu-hero-kicker">InteractUp Ownership &amp; Deployment Guide</p>
+          <h1 class="iu-hero-title">
+            Own and run this site <span class="iu-hero-accent-violet">tomorrow</span>
+          </h1>
+          <p class="iu-hero-lede">
+            Everything an InteractUp founder needs to deploy, attach <code>interactup.in</code>,
+            run daily content and enquiries at ₹0/month, and verify privacy and uptime — with zero
+            developer lock-in.
+          </p>
+          <nav class="ho-actions" aria-label="Handoff actions">
+            <a
+              class="iu-btn iu-btn-primary"
+              href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Finteractup%2Finteractup-web&amp;env=CONTENT_SHEET_CSV_URL,ENQUIRY_WEBHOOK_URL,GEMINI_API_KEY,CERT_SECRET&amp;envDescription=All%20four%20environment%20variables%20are%20optional.%20The%20site%20runs%20out%20of%20the%20box%20without%20them.&amp;project-name=interactup-web"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-            (Framework Preset: <strong>Vite</strong>, Build Command: <code>npm run build</code>,
-            Output Directory: <code>dist</code>).
-          </li>
-          <li>
-            You can leave all four environment variables blank on day one — every feature degrades
-            gracefully with zero secrets.
-          </li>
-          <li>
-            When ready, add any of the four optional variables under
-            <strong>Project Settings → Environment Variables</strong> and redeploy:
-          </li>
-        </ol>
-        <div class="ho-table-wrap">
-          <table class="ho-table">
-            <thead>
-              <tr>
-                <th>Variable</th>
-                <th>Purpose</th>
-                <th>If unset (fallback)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>CONTENT_SHEET_CSV_URL</code></td>
-                <td>Google Sheet / Apps Script CSV feed for live competitions, bulletin &amp; events.</td>
-                <td>Serves bundled <code>src/content/</code> data; bulletin hides cleanly.</td>
-              </tr>
-              <tr>
-                <td><code>ENQUIRY_WEBHOOK_URL</code></td>
-                <td>Apps Script <code>/exec</code> URL appending campus &amp; partner enquiries to Sheets.</td>
-                <td>Prefilled WhatsApp link + local browser log on <code>/ops.html</code>.</td>
-              </tr>
-              <tr>
-                <td><code>GEMINI_API_KEY</code></td>
-                <td>Server-side Gemini 2.5 Flash key for multilingual Speak Booth AI coaching.</td>
-                <td>Instant deterministic rule-based coach with quoted phrases.</td>
-              </tr>
-              <tr>
-                <td><code>CERT_SECRET</code></td>
-                <td>Random 32+ char secret for HMAC-SHA256 Practice Scorecard verification.</td>
-                <td>Scorecards still generate and honestly show <em>Unknown (unverified)</em>.</td>
-              </tr>
-            </tbody>
-          </table>
+              <span>Deploy to Vercel</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="iu-btn ho-hero-outline" href="/ops">
+              <span>Live Ops Status</span>
+              <span class="iu-btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
         </div>
       </section>
 
-      <section class="ho-card" aria-labelledby="sec-domain">
-        <h2 id="sec-domain">2. Point interactup.in safely (zero downtime)</h2>
-        <ol>
-          <li>
-            Keep your current site live while you test the Vercel preview URL (e.g.
-            <code>interactup-web.vercel.app</code>).
-          </li>
-          <li>
-            In Vercel, open <strong>Project Settings → Domains</strong> and add both
-            <code>interactup.in</code> and <code>www.interactup.in</code> (see
-            <a
-              href="https://vercel.com/docs/projects/domains/add-a-domain"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Vercel domain docs</a
-            >).
-          </li>
-          <li>
-            At your DNS registrar, update the apex <strong>A record</strong> for
-            <code>@</code> to <code>76.76.21.21</code> and the <strong>CNAME record</strong> for
-            <code>www</code> to <code>cname.vercel-dns.com</code>.
-          </li>
-          <li>
-            Vercel automatically provisions HTTPS certificates within minutes. Your old host stays
-            untouched until DNS switches.
-          </li>
-        </ol>
-      </section>
+      <section class="iu-sec">
+        <div class="iu-wrap ho-stack">
+          <section class="iu-card ho-card" aria-labelledby="sec-deploy">
+            <p class="iu-sec-kicker">
+              <span class="iu-chip-index iu-chip-violet">01</span> Deployment
+            </p>
+            <h2 id="sec-deploy">Deploy in 3 minutes (Vercel)</h2>
+            <ol>
+              <li>
+                Click <strong>Deploy to Vercel</strong> above, or fork the repository to
+                InteractUp's GitHub account and import it at
+                <a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer"
+                  >vercel.com/new</a
+                >
+                (Framework Preset: <strong>Vite</strong>, Build Command: <code>npm run build</code>,
+                Output Directory: <code>dist</code>).
+              </li>
+              <li>
+                You can leave all four environment variables blank on day one — every feature
+                degrades gracefully with zero secrets.
+              </li>
+              <li>
+                When ready, add any of the four optional variables under
+                <strong>Project Settings → Environment Variables</strong> and redeploy:
+              </li>
+            </ol>
+            <div class="ho-table-wrap">
+              <table class="ho-table">
+                <thead>
+                  <tr>
+                    <th>Variable</th>
+                    <th>Purpose</th>
+                    <th>If unset (fallback)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>CONTENT_SHEET_CSV_URL</code></td>
+                    <td>
+                      Google Sheet / Apps Script CSV feed for live competitions, bulletin &amp;
+                      events.
+                    </td>
+                    <td>Serves bundled <code>src/content/</code> data; bulletin hides cleanly.</td>
+                  </tr>
+                  <tr>
+                    <td><code>ENQUIRY_WEBHOOK_URL</code></td>
+                    <td>
+                      Apps Script <code>/exec</code> URL appending campus &amp; partner enquiries to
+                      Sheets.
+                    </td>
+                    <td>Prefilled WhatsApp link + local browser log on <code>/ops</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>GEMINI_API_KEY</code></td>
+                    <td>Server-side Gemini 2.5 Flash key for multilingual Speak Booth AI coaching.</td>
+                    <td>Instant deterministic rule-based coach with quoted phrases.</td>
+                  </tr>
+                  <tr>
+                    <td><code>CERT_SECRET</code></td>
+                    <td>Random 32+ char secret for HMAC-SHA256 Practice Scorecard verification.</td>
+                    <td>Scorecards still generate and honestly show <em>Unknown (unverified)</em>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
 
-      <section class="ho-card" aria-labelledby="sec-cost">
-        <h2 id="sec-cost">3. Running cost: ₹0 / month</h2>
-        <ul>
-          <li>
-            <strong>Vercel Hobby (₹0):</strong> 100 GB fast edge bandwidth/month and 1M edge
-            requests/month. Honest limit: Hobby is for non-commercial / community sites; upgrade to
-            Pro only if monthly bandwidth or team-seat needs exceed Hobby limits.
-          </li>
-          <li>
-            <strong>Google AI Studio Gemini free tier (₹0):</strong> Free daily quota on
-            <code>gemini-2.5-flash</code> for Speak Booth coaching. Honest limit: rate-limited per
-            minute/day; if exhausted, <code>/api/coach</code> automatically falls back to instant
-            rule-based coaching with zero user errors.
-          </li>
-          <li>
-            <strong>Google Sheets + Apps Script (₹0):</strong> Free spreadsheet storage and web-app
-            triggers. Honest limit: Google Apps Script allows up to ~20,000 URL fetches/day and 30
-            simultaneous executions — plenty for campus chapters and partner leads.
-          </li>
-        </ul>
-      </section>
+          <section class="iu-card ho-card" aria-labelledby="sec-domain">
+            <p class="iu-sec-kicker">
+              <span class="iu-chip-index iu-chip-emerald">02</span> Custom Domain
+            </p>
+            <h2 id="sec-domain">Point interactup.in safely (zero downtime)</h2>
+            <ol>
+              <li>
+                Keep your current site live while you test the Vercel preview URL (e.g.
+                <code>interactup-web.vercel.app</code>).
+              </li>
+              <li>
+                In Vercel, open <strong>Project Settings → Domains</strong> and add both
+                <code>interactup.in</code> and <code>www.interactup.in</code> (see
+                <a
+                  href="https://vercel.com/docs/projects/domains/add-a-domain"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Vercel domain docs</a
+                >).
+              </li>
+              <li>
+                At your DNS registrar, update the apex <strong>A record</strong> for
+                <code>@</code> to <code>76.76.21.21</code> and the <strong>CNAME record</strong>
+                for <code>www</code> to <code>cname.vercel-dns.com</code>.
+              </li>
+              <li>
+                Vercel automatically provisions HTTPS certificates within minutes. Your old host
+                stays untouched until DNS switches.
+              </li>
+            </ol>
+          </section>
 
-      <section class="ho-card" aria-labelledby="sec-ops">
-        <h2 id="sec-ops">4. Daily operations &amp; rollbacks</h2>
-        <ul>
-          <li>
-            <strong>Edit site content:</strong> Update rows in the Sheet tabs
-            (<code>competitions</code>, <code>announcements</code>, <code>events</code>). Changes
-            appear live within 5 minutes (<code>s-maxage=300</code>) with zero code deploys.
-          </li>
-          <li>
-            <strong>Read enquiries:</strong> Every Campus Chapter enquiry and Company Project Brief
-            appends a timestamped row to the <code>Enquiries</code> tab via
-            <code>ops/google-apps-script.gs</code>, and still offers <strong>Chat now on WhatsApp</strong>.
-          </li>
-          <li>
-            <strong>Rotate <code>CERT_SECRET</code>:</strong> Generate a new 32+ character string,
-            replace <code>CERT_SECRET</code> in Vercel Environment Variables, and redeploy. (Note:
-            previously issued Practice Scorecards signed under the old secret will then show
-            <em>Tampered</em> on <code>/verify</code>.)
-          </li>
-          <li>
-            <strong>1-click rollback:</strong> Open Vercel → <strong>Deployments</strong>, pick any
-            prior green deployment, and click <strong>Instant Rollback / Promote to Production</strong>.
-          </li>
-        </ul>
-      </section>
+          <section class="iu-card ho-card" aria-labelledby="sec-cost">
+            <p class="iu-sec-kicker">
+              <span class="iu-chip-index iu-chip-crimson">03</span> Cost Breakdown
+            </p>
+            <h2 id="sec-cost">Running cost: ₹0 / month</h2>
+            <ul>
+              <li>
+                <strong>Vercel Hobby (₹0):</strong> 100 GB fast edge bandwidth/month and 1M edge
+                requests/month. Honest limit: Hobby is for non-commercial / community sites; upgrade
+                to Pro only if monthly bandwidth or team-seat needs exceed Hobby limits.
+              </li>
+              <li>
+                <strong>Google AI Studio Gemini free tier (₹0):</strong> Free daily quota on
+                <code>gemini-2.5-flash</code> for Speak Booth coaching. Honest limit: rate-limited
+                per minute/day; if exhausted, <code>/api/coach</code> automatically falls back to
+                instant rule-based coaching with zero user errors.
+              </li>
+              <li>
+                <strong>Google Sheets + Apps Script (₹0):</strong> Free spreadsheet storage and
+                web-app triggers. Honest limit: Google Apps Script allows up to ~20,000 URL
+                fetches/day and 30 simultaneous executions — plenty for campus chapters and partner
+                leads.
+              </li>
+            </ul>
+          </section>
 
-      <section class="ho-card" aria-labelledby="sec-trust">
-        <h2 id="sec-trust">5. Trust, privacy &amp; security</h2>
-        <ul>
-          <li>
-            <strong>Strict Content Security Policy:</strong> Zero inline scripts or inline styles,
-            <code>frame-ancestors 'none'</code>, HSTS, and <code>X-Content-Type-Options: nosniff</code>.
-          </li>
-          <li>
-            <strong>Rate limits &amp; validation:</strong> Every API route enforces per-IP sliding
-            window rate limits, an 8 KB POST cap, and strict Zod schema validation.
-          </li>
-          <li>
-            <strong>No audio stored:</strong> Microphone audio never leaves the speaker's browser.
-            <code>/api/coach</code> sends only the plain-text transcript (≤ 2,000 chars) and
-            numeric pace metrics to Gemini — never a name, email, IP, or cookie — and stores nothing.
-          </li>
-          <li>
-            <strong>Official India map:</strong> Uses the official Survey of India outline untouched.
-          </li>
-        </ul>
-      </section>
+          <section class="iu-card ho-card" aria-labelledby="sec-ops">
+            <p class="iu-sec-kicker">
+              <span class="iu-chip-index iu-chip-violet">04</span> Operations
+            </p>
+            <h2 id="sec-ops">Daily operations &amp; rollbacks</h2>
+            <ul>
+              <li>
+                <strong>Edit site content:</strong> Update rows in the Sheet tabs
+                (<code>competitions</code>, <code>announcements</code>, <code>events</code>).
+                Changes appear live within 5 minutes (<code>s-maxage=300</code>) with zero code
+                deploys.
+              </li>
+              <li>
+                <strong>Read enquiries:</strong> Every Campus Chapter enquiry and Company Project
+                Brief appends a timestamped row to the <code>Enquiries</code> tab via
+                <code>ops/google-apps-script.gs</code>, and still offers
+                <strong>Chat now on WhatsApp</strong>.
+              </li>
+              <li>
+                <strong>Rotate <code>CERT_SECRET</code>:</strong> Generate a new 32+ character
+                string, replace <code>CERT_SECRET</code> in Vercel Environment Variables, and
+                redeploy. (Note: previously issued Practice Scorecards signed under the old secret
+                will then show <em>Tampered</em> on <code>/verify</code>.)
+              </li>
+              <li>
+                <strong>1-click rollback:</strong> Open Vercel → <strong>Deployments</strong>, pick
+                any prior green deployment, and click
+                <strong>Instant Rollback / Promote to Production</strong>.
+              </li>
+            </ul>
+          </section>
 
-      <section class="ho-card" aria-labelledby="sec-maint">
-        <h2 id="sec-maint">6. Monthly maintenance checklist</h2>
-        <ul>
-          <li>Open <a href="/ops.html">/ops.html</a> and verify all connected integrations are green.</li>
-          <li>Review new rows in the <code>Enquiries</code> Sheet tab and archive closed leads.</li>
-          <li>Refresh live Unstop competition URLs and ISO dates in the <code>competitions</code> tab.</li>
-          <li>Check Vercel Hobby bandwidth &amp; function usage in the Vercel dashboard.</li>
-        </ul>
+          <section class="iu-card ho-card" aria-labelledby="sec-trust">
+            <p class="iu-sec-kicker">
+              <span class="iu-chip-index iu-chip-emerald">05</span> Security &amp; Privacy
+            </p>
+            <h2 id="sec-trust">Trust, privacy &amp; security</h2>
+            <ul>
+              <li>
+                <strong>Strict Content Security Policy:</strong> Zero inline scripts or inline
+                styles, <code>frame-ancestors 'none'</code>, HSTS, and
+                <code>X-Content-Type-Options: nosniff</code>.
+              </li>
+              <li>
+                <strong>Rate limits &amp; validation:</strong> Every API route enforces per-IP
+                sliding window rate limits, an 8 KB POST cap, and strict Zod schema validation.
+              </li>
+              <li>
+                <strong>No audio stored:</strong> Microphone audio never leaves the speaker's
+                browser. <code>/api/coach</code> sends only the plain-text transcript (≤ 2,000 chars)
+                and numeric pace metrics to Gemini — never a name, email, IP, or cookie — and stores
+                nothing.
+              </li>
+              <li>
+                <strong>Official India map:</strong> Uses the official Survey of India outline
+                untouched.
+              </li>
+            </ul>
+          </section>
+
+          <section class="iu-card ho-card" aria-labelledby="sec-maint">
+            <p class="iu-sec-kicker">
+              <span class="iu-chip-index iu-chip-crimson">06</span> Routine
+            </p>
+            <h2 id="sec-maint">Monthly maintenance checklist</h2>
+            <ul>
+              <li>Open <a href="/ops">/ops</a> and verify all connected integrations are green.</li>
+              <li>Review new rows in the <code>Enquiries</code> Sheet tab and archive closed leads.</li>
+              <li>
+                Refresh live Unstop competition URLs and ISO dates in the
+                <code>competitions</code> tab.
+              </li>
+              <li>Check Vercel Hobby bandwidth &amp; function usage in the Vercel dashboard.</li>
+            </ul>
+          </section>
+        </div>
       </section>
     </main>
+
+    <footer class="iu-footer">
+      <div class="iu-wrap iu-footer-inner">
+        <span>InteractUp Reimagined · Founder Handoff Kit</span>
+        <nav class="iu-footer-links" aria-label="Footer navigation">
+          <a href="/ops">Ops Status</a>
+          <a href="/judge">60s Judge Guide</a>
+          <a href="/">Home</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
