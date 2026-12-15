@@ -21,10 +21,26 @@ type LazyLoader = () => Promise<{ default: ComponentType }>;
 const warmLoaders: LazyLoader[] = [];
 let warmScheduled = false;
 
+function scheduleNextIdle(queue: readonly LazyLoader[], index: number): void {
+  const load = queue[index];
+  if (!load) return;
+  const run = (): void => {
+    void load()
+      .catch(() => undefined)
+      .finally(() => {
+        scheduleNextIdle(queue, index + 1);
+      });
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(run, { timeout: 2500 });
+  } else {
+    window.setTimeout(run, 180);
+  }
+}
+
 /**
- * On the visitor's first scroll, touch or key press, fetches every feature chunk in
- * the background so a fast scroll never lands on a placeholder. Waiting for real
- * intent keeps the first load's main thread free (no extra blocking time).
+ * Staggers background chunk pre-warming one-by-one during browser idle periods
+ * after the first interaction, so scrolling never triggers a burst of JS parsing.
  */
 function scheduleWarmUp(): void {
   if (warmScheduled || typeof window === 'undefined') return;
@@ -32,7 +48,7 @@ function scheduleWarmUp(): void {
   const events = ['scroll', 'pointerdown', 'keydown'] as const;
   const run = (): void => {
     for (const name of events) window.removeEventListener(name, run);
-    for (const load of warmLoaders) void load().catch(() => undefined);
+    scheduleNextIdle([...warmLoaders], 0);
   };
   for (const name of events) window.addEventListener(name, run, { once: true, passive: true });
 }
@@ -55,7 +71,7 @@ function useNearViewport(ref: { current: HTMLDivElement | null }): boolean {
           });
         }
       },
-      { rootMargin: '150px 0px' },
+      { rootMargin: '450px 0px' },
     );
     observer.observe(node);
     return () => {

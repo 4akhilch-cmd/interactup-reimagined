@@ -67,7 +67,7 @@ function MainContent({
   const { t } = useUiLang();
   const faqNum = String(order.length + FIRST_ORDERED_NUMBER).padStart(2, '0');
   return (
-    <main id="main" tabIndex={-1}>
+    <main id="main">
       <HeroStage audience={audience} onStartTour={onStartTour} />
       <LensBand audience={audience} setAudience={setAudience} />
       <OrderedSections order={order} />

@@ -79,6 +79,11 @@ export default defineConfig(
       eqeqeq: ['error', 'always'],
       'prefer-const': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: {
       '@typescript-eslint/explicit-module-boundary-types': 'error',
     },
   },

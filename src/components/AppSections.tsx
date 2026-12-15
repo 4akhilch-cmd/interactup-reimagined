@@ -5,10 +5,11 @@
  */
 import type { ReactElement, ReactNode } from 'react';
 import { AudienceLens } from './AudienceLens';
+import { BlurredBgWords } from './BlurredBgWords';
 import { DisclosureDrawer } from './DisclosureDrawer';
 import { FoundersJourney } from './FoundersJourney';
 import { MemberBenefits } from './MemberBenefits';
-import { Section, type SectionVariant } from './Section';
+import { Section, type SectionAccent, type SectionVariant } from './Section';
 import { useUiLang } from './useUiLang';
 import { CircleQuiz, ProgramExplorer, SpeakBooth } from '../features';
 import { createLazyFeature } from '../features/LazyFeature';
@@ -123,9 +124,18 @@ const SECTION_MAP: Readonly<Record<string, SectionDef>> = {
   },
 };
 
+const BAND_RHYTHM = [
+  'section-band-white',
+  'section-band-violet',
+  'section-band-white',
+  'section-band-emerald',
+] as const;
+const ACCENT_ROTATION: readonly SectionAccent[] = ['violet', 'emerald', 'crimson'];
+
 /** Renders the ordered inline homepage sections below `#lens`. */
 export function OrderedSections({ order }: { readonly order: readonly string[] }): ReactElement {
   const { t } = useUiLang();
+  let paperIndex = 0;
   return (
     <>
       {order.map((id, idx) => {
@@ -133,12 +143,23 @@ export function OrderedSections({ order }: { readonly order: readonly string[] }
         if (!sec) return null;
         const copy = t.sections[sec.id] ?? sec;
         const number = String(idx + FIRST_ORDERED_NUMBER).padStart(2, '0');
+        const variant = sec.variant ?? 'paper';
+        const bandClass =
+          variant === 'paper' ? BAND_RHYTHM[paperIndex++ % BAND_RHYTHM.length] : undefined;
+        const accent = ACCENT_ROTATION[idx % ACCENT_ROTATION.length];
+        const backdrop =
+          sec.id === 'booth' || sec.id === 'programmes' ? (
+            <BlurredBgWords section={sec.id} />
+          ) : undefined;
         return (
           <Section
             key={sec.id}
             id={sec.id}
             number={number}
-            variant={sec.variant ?? 'paper'}
+            variant={variant}
+            accent={accent}
+            backdrop={backdrop}
+            className={bandClass}
             eyebrow={copy.eyebrow}
             title={copy.title}
             intro={copy.intro}

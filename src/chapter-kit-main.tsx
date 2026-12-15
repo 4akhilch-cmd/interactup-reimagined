@@ -3,12 +3,10 @@
  * Standalone React entry for `/chapter-kit.html` rendering the printable A4
  * Campus Chapter Starter Kit poster with a live client-side SVG QR code.
  */
-import '@fontsource/anton/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource/inter-tight/latin-400.css';
-import '@fontsource/inter-tight/latin-600.css';
-import '@fontsource/inter-tight/latin-700.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
 import { StrictMode, useState, type ReactElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { TAGLINE } from './content/impact';

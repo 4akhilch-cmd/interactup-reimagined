@@ -10,7 +10,7 @@ body {
   display: grid;
   place-items: center;
   padding: 2rem 1.25rem;
-  background: #f3eee4;
+  background: #FFFFFF;
   color: #141414;
   font-family: system-ui, -apple-system, sans-serif;
 }
@@ -18,7 +18,7 @@ body {
 main {
   max-width: 34rem;
   width: 100%;
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 1px solid #141414;
   border-radius: 4px;
   padding: clamp(1.75rem, 5vw, 3rem);
@@ -33,7 +33,7 @@ main {
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b8390a;
+  color: #5B21B6;
 }
 
 h1 {
@@ -47,7 +47,7 @@ h1 {
 
 h1 em {
   font-style: italic;
-  color: #e0480f;
+  color: #5B21B6;
 }
 
 p {
@@ -64,17 +64,17 @@ a {
   padding: 0.72rem 1.5rem;
   border-radius: 999px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   font-weight: 600;
   font-size: 0.9rem;
   text-decoration: none;
 }
 
 a:hover {
-  background: #b8390a;
+  background: #5B21B6;
 }
 
 a:focus-visible {
-  outline: 2px solid #b8390a;
+  outline: 2px solid #5B21B6;
   outline-offset: 3px;
 }

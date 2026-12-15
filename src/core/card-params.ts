@@ -1,6 +1,6 @@
 /**
  * @module core/card-params
- * Query-string validation, share-link encoding and Paper + Poster 1200x630 SVG
+ * Query-string validation, share-link encoding and InteractUp Editorial 1200x630 SVG
  * renderer for `GET /api/card`.
  */
 import { z } from 'zod';
@@ -216,7 +216,7 @@ function renderTopicLines(
 }
 
 /**
- * Renders a 1200×630 Paper + Poster score card SVG (cream paper, ink type,
+ * Renders a 1200×630 InteractUp Editorial score card SVG (cream paper, ink type,
  * forest-green poster strip, marigold score, topic, WPM, fillers, interactup.in footer).
  */
 export function renderCardSvg(params: CardParams): string {
@@ -238,12 +238,12 @@ export function renderCardSvg(params: CardParams): string {
     '<rect x="36" y="36" width="1128" height="558" rx="20" fill="#fbf8f2" stroke="#181818" stroke-width="3"/>',
     '<rect x="36" y="36" width="380" height="558" rx="20" fill="#184a33"/>',
     '<text x="226" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#f5efe6">SPEAK BOOTH</text>',
-    `<text x="226" y="335" text-anchor="middle" font-family="system-ui,sans-serif" font-size="168" font-weight="800" fill="#f2a922">${String(params.score)}</text>`,
+    `<text x="226" y="335" text-anchor="middle" font-family="system-ui,sans-serif" font-size="168" font-weight="800" fill="#FFFFFF">${String(params.score)}</text>`,
     '<text x="226" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#f5efe6">OUT OF 100</text>',
     params.streak && params.streak >= 2
       ? `<text x="226" y="454" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#f5efe6">${String(params.streak)}-DAY STREAK</text>`
       : '',
-    `<text x="226" y="510" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#f2a922">${String(params.wpm)} WPM  ·  ${String(params.fillers)} FILLERS</text>`,
+    `<text x="226" y="510" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">${String(params.wpm)} WPM  ·  ${String(params.fillers)} FILLERS</text>`,
     `<text x="464" y="136" font-family="${scriptFont}" font-size="22" font-weight="700" fill="#184a33">${escapeXml(subtitle)}</text>`,
     ...renderTopicLines(lines, enCaption, scriptFont, isIndic),
     '<line x1="464" y1="470" x2="1110" y2="470" stroke="#181818" stroke-width="2" stroke-opacity="0.18"/>',

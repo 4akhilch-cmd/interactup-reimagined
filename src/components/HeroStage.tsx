@@ -1,6 +1,6 @@
 /**
  * @module components/HeroStage
- * Executive "Paper + Poster" hero: mono quote eyebrow, monumental Instrument Serif
+ * Executive "InteractUp Editorial" hero: mono quote eyebrow, monumental Montserrat
  * "Start to be great." headline, exactly 2 CTAs (ink pill + outline pill), verified
  * mono trust line, quiet mono utility row (60-s tour + /judge), and an offset 3-photo
  * poster collage of real InteractUp speakers (2-photo horizontal strip on phone),
@@ -10,6 +10,9 @@ import type { ReactElement } from 'react';
 import { HERO_SUBLINES_HI } from '../content/i18n-extra';
 import { LINKS } from '../content/links';
 import type { Audience } from '../content/programs';
+import { HeroPhotoExpand } from '../effects/HeroPhotoExpand';
+import { HeroTextFill } from '../effects/HeroTextFill';
+import { HeroLightMomentum } from './HeroLightMomentum';
 import { StatsTicker } from './StatsTicker';
 import { useUiLang } from './useUiLang';
 
@@ -82,6 +85,32 @@ function HeroCollage(): ReactElement {
   );
 }
 
+function HeroUtility({
+  hi,
+  tourLabel,
+  onStartTour,
+}: {
+  readonly hi: boolean;
+  readonly tourLabel: string;
+  readonly onStartTour?: () => void;
+}): ReactElement {
+  return (
+    <div className="hero-utility">
+      {onStartTour ? (
+        <>
+          <button type="button" className="hero-utility-link" onClick={onStartTour}>
+            {tourLabel}
+          </button>
+          <span aria-hidden="true">·</span>
+        </>
+      ) : null}
+      <a className="hero-utility-link" href="/judge">
+        {hi ? 'जज कर रहे हैं? यहाँ शुरू करें →' : 'Judging? Start here →'}
+      </a>
+    </div>
+  );
+}
+
 function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): ReactElement {
   const { lang, t } = useUiLang();
   const hi = lang === 'hi';
@@ -94,10 +123,16 @@ function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): Re
           target="_blank"
           rel="noopener noreferrer"
         >
-          {t.heroCtaJoin}
+          <span>{t.heroCtaJoin}</span>
+          <span className="btn-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
         <a className="btn btn-outline hero-secondary-cta" href="#booth">
-          {hi ? 'स्पीक बूथ आज़माएं · 30 सेकंड' : 'Try the Speak Booth · 30 s'}
+          <span>{hi ? 'स्पीक बूथ आज़माएं · 30 सेकंड' : 'Try the Speak Booth · 30 s'}</span>
+          <span className="btn-arrow" aria-hidden="true">
+            →
+          </span>
         </a>
       </div>
       <p className="hero-trust">
@@ -105,19 +140,7 @@ function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): Re
           ? '6,000+ सदस्य · 45+ कैंपस चैप्टर्स · 13 प्रोग्राम्स · 100% फ्री'
           : '6,000+ members · 45+ campus chapters · 13 programmes · 100% free'}
       </p>
-      <div className="hero-utility">
-        {onStartTour ? (
-          <>
-            <button type="button" className="hero-utility-link" onClick={onStartTour}>
-              {t.heroCtaTour}
-            </button>
-            <span aria-hidden="true">·</span>
-          </>
-        ) : null}
-        <a className="hero-utility-link" href="/judge">
-          {hi ? 'जज कर रहे हैं? यहाँ शुरू करें →' : 'Judging? Start here →'}
-        </a>
-      </div>
+      <HeroUtility hi={hi} tourLabel={t.heroCtaTour} onStartTour={onStartTour} />
     </>
   );
 }
@@ -139,12 +162,14 @@ export function HeroStage({ audience = null, onStartTour }: HeroStageProps = {})
   return (
     <>
       <section id="stage" className="hero-stage" aria-labelledby="stage-heading">
+        <HeroLightMomentum />
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="kicker hero-quote-eyebrow">{t.heroQuote}</p>
             <h1 id="stage-heading" className="hero-headline">
               {t.heroTitleLead} <em className="hero-italic">{t.heroTitleAccent}</em>
             </h1>
+            <HeroTextFill />
             <p className="hero-mission">{lede}</p>
             <HeroActions onStartTour={onStartTour} />
           </div>
@@ -153,6 +178,7 @@ export function HeroStage({ audience = null, onStartTour }: HeroStageProps = {})
           </div>
         </div>
       </section>
+      <HeroPhotoExpand />
       <StatsTicker />
     </>
   );

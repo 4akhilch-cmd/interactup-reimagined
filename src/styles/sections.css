@@ -629,9 +629,25 @@
 }
 
 .faq-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-mono);
   font-size: 1.15rem;
+  line-height: 1;
   color: var(--ink);
+  transform: rotate(0deg);
+  transition: transform 180ms ease-out;
+}
+
+.faq-trigger[aria-expanded='true'] .faq-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon {
+    transition: none;
+  }
 }
 
 .faq-panel {
@@ -970,4 +986,82 @@
     gap: 0 var(--space-2);
     padding-block: var(--space-1);
   }
+}
+
+/* QUEUE-AGA22 Item 3: Alternating section bands, index chips & tinted card strips */
+.section-band-white {
+  background: #ffffff;
+}
+
+.section-band-violet {
+  background: #f5f3ff;
+}
+
+.section-band-emerald {
+  background: #ecfdf5;
+}
+
+.section-band-violet .kicker,
+.section-band-emerald .kicker {
+  color: var(--ink-2);
+}
+
+.section-index-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.14rem 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.section-chip-violet {
+  background: #5b21b6;
+}
+
+.section-chip-emerald {
+  background: #065f46;
+}
+
+.section-chip-crimson {
+  background: #be123c;
+}
+
+.section-poster .section-index-chip {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.comp-card {
+  border-top: 4px solid #5b21b6;
+  overflow: hidden;
+}
+
+.comp-card .comp-meta {
+  background: #f5f3ff;
+  margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-2);
+  padding: 0.65rem var(--space-4);
+  border-bottom: 1px solid #ddd6fe;
+}
+
+.partner-way-compact-card {
+  border-top: 4px solid #065f46;
+  overflow: hidden;
+}
+
+.partner-way-compact-card .card-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
 }

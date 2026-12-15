@@ -80,12 +80,7 @@ function localApiPlugin(mode: string): Plugin {
   };
 }
 
-const HERO_PRELOAD_FONTS = [
-  'anton-latin-400-normal',
-  'instrument-serif-latin-400-normal',
-  'instrument-serif-latin-400-italic',
-  'inter-tight-latin-400-normal',
-] as const;
+const HERO_PRELOAD_FONTS = ['montserrat-latin-800-normal', 'inter-latin-400-normal'] as const;
 
 /** Preloads the hero Latin woff2 fonts in production builds so first paint has zero font-swap CLS. */
 function preloadDisplayFontPlugin(): Plugin {

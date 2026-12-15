@@ -1,6 +1,6 @@
 /**
  * @module api/card
- * GET `/api/card` — renders a shareable 1200×630 Paper + Poster Speak Booth
+ * GET `/api/card` — renders a shareable 1200×630 InteractUp Editorial Speak Booth
  * score card SVG from clamped query params (`topicId`, `score`, `wpm`, `fillers`).
  */
 import { parseCardParams, renderCardSvg } from '../src/core/card-params';

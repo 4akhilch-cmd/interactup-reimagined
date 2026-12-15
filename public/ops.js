@@ -1,5 +1,6 @@
 /* Read-only status loader + "This device" local enquiry log for /ops.html (CSP-safe). */
 const LOCAL_KEY = 'iu-local-enquiries';
+export const UNDO_DELAY_MS = 5000;
 
 function readLocalEnquiries() {
   try {
@@ -12,7 +13,13 @@ function readLocalEnquiries() {
   }
 }
 
-export function renderLocalEnquiriesPanel(container, webhookConnected) {
+/**
+ * Renders the "This device" local enquiry list with a 5-second undoable Clear action.
+ * @param {HTMLElement | null} container - Target container element.
+ * @param {boolean} webhookConnected - Whether the Sheet webhook is configured.
+ * @returns {void}
+ */
+function renderLocalEnquiriesPanel(container, webhookConnected) {
   if (!container) return;
   container.replaceChildren();
 
@@ -33,14 +40,6 @@ export function renderLocalEnquiriesPanel(container, webhookConnected) {
   clearBtn.type = 'button';
   clearBtn.className = 'ops-clear-btn';
   clearBtn.textContent = 'Clear';
-  clearBtn.addEventListener('click', () => {
-    try {
-      window.localStorage.removeItem(LOCAL_KEY);
-    } catch {
-      // ignore storage errors
-    }
-    renderLocalEnquiriesPanel(container, false);
-  });
   head.append(title, clearBtn);
 
   const note = document.createElement('p');
@@ -50,6 +49,7 @@ export function renderLocalEnquiriesPanel(container, webhookConnected) {
 
   const entries = readLocalEnquiries();
   if (entries.length === 0) {
+    clearBtn.disabled = true;
     const empty = document.createElement('p');
     empty.className = 'ops-local-msg';
     empty.textContent =
@@ -78,6 +78,56 @@ export function renderLocalEnquiriesPanel(container, webhookConnected) {
     ul.appendChild(li);
   }
   container.appendChild(ul);
+
+  let pendingTimer = null;
+  clearBtn.addEventListener('click', () => {
+    if (pendingTimer !== null) return;
+    clearBtn.disabled = true;
+    ul.classList.add('ops-local-list-collapsing');
+    ul.setAttribute('aria-hidden', 'true');
+
+    const toast = document.createElement('div');
+    toast.className = 'ops-undo-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    const text = document.createElement('span');
+    text.textContent = 'Enquiries cleared · ';
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.className = 'ops-undo-btn';
+    undoBtn.textContent = 'Undo';
+    toast.append(text, undoBtn);
+    container.appendChild(toast);
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => {
+        toast.classList.add('ops-undo-toast-visible');
+      });
+    } else {
+      toast.classList.add('ops-undo-toast-visible');
+    }
+
+    undoBtn.addEventListener('click', () => {
+      if (pendingTimer !== null) {
+        window.clearTimeout(pendingTimer);
+        pendingTimer = null;
+      }
+      toast.remove();
+      ul.classList.remove('ops-local-list-collapsing');
+      ul.removeAttribute('aria-hidden');
+      clearBtn.disabled = false;
+    });
+
+    pendingTimer = window.setTimeout(() => {
+      pendingTimer = null;
+      try {
+        window.localStorage.removeItem(LOCAL_KEY);
+      } catch {
+        // ignore storage errors
+      }
+      renderLocalEnquiriesPanel(container, false);
+    }, UNDO_DELAY_MS);
+  });
 }
 
 async function loadOpsStatus() {
@@ -127,5 +177,7 @@ async function loadOpsStatus() {
   deployEl.textContent = `Last deploy: ${String(health.deployedAt || 'local')}`;
   renderLocalEnquiriesPanel(localEl, Boolean(c.enquiryWebhook));
 }
+
+export { renderLocalEnquiriesPanel };
 
 void loadOpsStatus();

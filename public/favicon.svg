@@ -7,9 +7,9 @@
     font-family="Georgia, serif"
     font-size="34"
     font-weight="400"
-    fill="#f3eee4"
+    fill="#FFFFFF"
   >
     IU
   </text>
-  <circle cx="52" cy="42" r="4" fill="#e0480f" />
+  <circle cx="52" cy="42" r="4" fill="#5B21B6" />
 </svg>

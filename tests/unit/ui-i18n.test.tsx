@@ -25,7 +25,12 @@ describe('EN | हिं UI language toggle', () => {
 
     expect(document.documentElement.lang).toBe('hi');
     expect(window.localStorage.getItem('iu-ui-lang')).toBe('hi');
-    expect(screen.getByText(UI_STRINGS.hi.heroTitleAccent)).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: `${UI_STRINGS.hi.heroTitleLead} ${UI_STRINGS.hi.heroTitleAccent}`,
+      }),
+    ).toBeTruthy();
     expect(screen.getByText(UI_STRINGS.hi.faqTitle)).toBeTruthy();
     expect(screen.getByText('स्टूडेंट')).toBeTruthy();
     const firstQ = Object.values(UI_STRINGS.hi.faqQuestions)[0] ?? '';

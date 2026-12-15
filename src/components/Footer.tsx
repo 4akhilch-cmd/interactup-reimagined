@@ -1,12 +1,13 @@
 /**
  * @module components/Footer
- * Poster Band #3 (final Join CTA with word-by-word staggered reveal in deep
- * green + marigold) followed by the crisp Paper application portal linking
- * every real InteractUp destination from `src/content/links.ts`.
+ * Monochrome ink Join banner + 4-column editorial footer (Explore, For colleges,
+ * For partners, For judges & staff), full-width clipped "InteractUp" Montserrat 800
+ * wordmark, and bottom colophon with official map note & GitHub source.
  */
 import { useEffect, useRef, useState, type ReactElement, type RefObject } from 'react';
 import { MISSION } from '../content/impact';
 import { LINKS, type Cta } from '../content/links';
+import { BlurredBgWords } from './BlurredBgWords';
 import { ComfortButton } from './ComfortPanel';
 import { DisclosureDrawer } from './DisclosureDrawer';
 import { isReducedMotion } from './motionPrefs';
@@ -25,52 +26,72 @@ interface LinkGroup {
 export const PORTAL_GROUPS: readonly LinkGroup[] = [
   {
     index: '01',
-    title: 'Community & Socials',
+    title: 'Explore',
     links: [
       { label: 'WhatsApp Community (Free)', href: LINKS.whatsappCommunity },
       { label: 'Member Sign-Up Form', href: LINKS.memberSignupForm },
-      { label: 'Message the InteractUp Team', href: LINKS.whatsappTeam },
-      { label: 'LinkedIn', href: LINKS.linkedin },
-      { label: 'Instagram', href: LINKS.instagram },
-      { label: 'New Delhi Immersion Edition', href: LINKS.immersionNewDelhi },
+      { label: 'Fluency & Weekend Coaching', href: LINKS.fluencyCoachingForm },
+      { label: 'Theatre Group Application', href: LINKS.theatreForm },
+      { label: 'Connect Circle Registration', href: LINKS.connectCircleForm },
     ],
   },
   {
     index: '02',
-    title: 'Speaking & Stage Forms',
+    title: 'For colleges',
     links: [
-      { label: 'Fluency & Weekend Coaching', href: LINKS.fluencyCoachingForm },
-      { label: 'Theatre Group Application', href: LINKS.theatreForm },
-      { label: 'Connect Circle Registration', href: LINKS.connectCircleForm },
-      { label: 'LinkedIn Personal Branding', href: LINKS.linkedinBranding },
+      { label: 'Message the InteractUp Team', href: LINKS.whatsappTeam },
+      { label: 'New Delhi Immersion Edition', href: LINKS.immersionNewDelhi },
+      { label: 'Campus Chapter Starter Kit', href: '/chapter-kit' },
+      { label: 'LinkedIn', href: LINKS.linkedin },
+      { label: 'Instagram', href: LINKS.instagram },
     ],
   },
   {
     index: '03',
-    title: 'Careers & Founders Forms',
+    title: 'For partners',
     links: [
+      { label: 'Partner One-Pager (A4)', href: '/partners' },
+      { label: 'LinkedIn Personal Branding', href: LINKS.linkedinBranding },
       { label: 'Mind Nutrients (Invite-only)', href: LINKS.mindNutrientsForm },
       { label: 'Blueprint Syndicate & Startups', href: LINKS.blueprintSyndicateForm },
       { label: 'Professionals — City Chapters', href: LINKS.professionalsCityForm },
       { label: 'Professionals — Corporate Circle', href: LINKS.professionalsCorporateForm },
     ],
   },
+  {
+    index: '04',
+    title: 'For judges & staff',
+    links: [
+      { label: '60s judge guide', href: '/judge' },
+      { label: 'Case study: old site vs new', href: '/case-study' },
+      { label: 'Ops console', href: '/ops' },
+      { label: 'Verify a scorecard', href: '/verify' },
+      { label: 'Handoff guide', href: '/handoff' },
+      { label: 'System health', href: '/api/health' },
+    ],
+  },
 ];
 
 function PortalColumn({ group }: { readonly group: LinkGroup }): ReactElement {
   return (
-    <div className="paper-card footer-col">
-      <span className="card-index">{group.index}</span>
-      <h3>{group.title}</h3>
+    <div className="footer-col-clean">
+      <p className="card-index">{group.title}</p>
       <ul className="footer-link-list">
-        {group.links.map((item) => (
-          <li key={item.label}>
-            <a href={item.href} target={EXTERNAL_TARGET} rel={EXTERNAL_REL}>
-              <span>{item.label}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
+        {group.links.map((item) => {
+          const isExternal = item.href.startsWith('http');
+          return (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                target={isExternal ? EXTERNAL_TARGET : undefined}
+                rel={isExternal ? EXTERNAL_REL : undefined}
+              >
+                <span>{item.label}</span>
+                {isExternal ? <span aria-hidden="true">↗</span> : null}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -102,41 +123,56 @@ function useRevealOnce(): [RefObject<HTMLDivElement | null>, boolean] {
   return [ref, revealed];
 }
 
+function JoinPosterCtas({
+  cta,
+  partner,
+}: {
+  readonly cta: string;
+  readonly partner: string;
+}): ReactElement {
+  return (
+    <div className="footer-cta-row">
+      <a
+        className="btn btn-ink btn-poster"
+        href={LINKS.whatsappCommunity}
+        target={EXTERNAL_TARGET}
+        rel={EXTERNAL_REL}
+      >
+        <span>{cta}</span>
+        <span className="btn-arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
+      <a
+        className="link-underlined-cream"
+        href={LINKS.whatsappTeam}
+        target={EXTERNAL_TARGET}
+        rel={EXTERNAL_REL}
+      >
+        {partner}
+      </a>
+    </div>
+  );
+}
+
 function JoinPosterBanner(): ReactElement {
   const { t } = useUiLang();
   const [bannerRef, revealed] = useRevealOnce();
   const titleClass = revealed ? 'poster-display poster-display-in' : 'poster-display';
-
   return (
     <div ref={bannerRef} className="poster-band footer-poster-band">
+      <BlurredBgWords section="join" />
       <div className="container footer-poster-inner">
         <div className="footer-lead">
           <p className="poster-kicker">{t.footerKicker}</p>
           <h2 id="join-heading" className={titleClass}>
             <span className="poster-word poster-word-0">STEP</span>{' '}
             <span className="poster-word poster-word-1">INTO</span>{' '}
-            <span className="poster-word poster-word-2 poster-accent">INTERACTUP.</span>
+            <span className="poster-word poster-word-2">INTERACTUP.</span>
           </h2>
           <p className="poster-lede">{MISSION}</p>
         </div>
-        <div className="footer-cta-row">
-          <a
-            className="btn-poster"
-            href={LINKS.whatsappCommunity}
-            target={EXTERNAL_TARGET}
-            rel={EXTERNAL_REL}
-          >
-            {t.footerCta}
-          </a>
-          <a
-            className="link-underlined-cream"
-            href={LINKS.whatsappTeam}
-            target={EXTERNAL_TARGET}
-            rel={EXTERNAL_REL}
-          >
-            {t.footerPartner}
-          </a>
-        </div>
+        <JoinPosterCtas cta={t.footerCta} partner={t.footerPartner} />
       </div>
     </div>
   );
@@ -163,8 +199,32 @@ function FooterJudgeRow(): ReactElement {
   );
 }
 
+function FooterColophon(): ReactElement {
+  return (
+    <>
+      <div className="footer-wordmark-wrap" aria-hidden="true">
+        <p className="container footer-wordmark">InteractUp</p>
+      </div>
+      <div className="container footer-bottom">
+        <span>Official Survey of India outline · Built for InteractUp Nexus 2026</span>
+        <span className="footer-bottom-links">
+          <a
+            href="https://github.com/akhil-4/interactup"
+            target={EXTERNAL_TARGET}
+            rel={EXTERNAL_REL}
+          >
+            Source on GitHub
+          </a>
+          <ComfortButton />
+        </span>
+      </div>
+    </>
+  );
+}
+
 /**
- * Renders the `#join` footer with Poster Band #3 and the Paper application portal.
+ * Renders the `#join` footer with ink Join banner, 4 editorial link columns,
+ * full-width clipped "InteractUp" wordmark, and colophon.
  * @returns The footer landmark element.
  */
 export function Footer(): ReactElement {
@@ -176,31 +236,24 @@ export function Footer(): ReactElement {
       <div className="container footer-portal">
         <DisclosureDrawer
           id="portal"
-          kicker={hi ? 'सभी 14 आधिकारिक फ़ॉर्म और सोशल' : 'All 14 Official Forms & Socials'}
-          title={hi ? 'आवेदन और कम्युनिटी पोर्टल' : 'Application & Community Portal'}
+          kicker={hi ? 'सभी आधिकारिक लिंक और फ़ॉर्म' : 'Explore · Colleges · Partners · Judges'}
+          title={hi ? 'आवेदन और कम्युनिटी पोर्टल' : 'All InteractUp Links & Forms'}
           teaser={
             hi
-              ? 'WhatsApp कम्युनिटी, स्पीकिंग फ़ॉर्म, थिएटर, करियर और फाउंडर लिंक।'
-              : 'Direct links to WhatsApp communities, speaking forms, theatre, careers & founder tracks.'
+              ? 'WhatsApp कम्युनिटी, कॉलेज, पार्टनर्स और जज लिंक।'
+              : 'Direct links for students, campus chapters, partners, and judges.'
           }
           openLabel={hi ? 'सभी 14 लिंक खोलें →' : 'Open all 14 links →'}
         >
-          <div className="footer-grid">
+          <div className="footer-grid-4">
             {PORTAL_GROUPS.map((group) => (
               <PortalColumn key={group.title} group={group} />
             ))}
           </div>
         </DisclosureDrawer>
         <FooterJudgeRow />
-        <div className="footer-bottom">
-          <span>InteractUp — Global Public Speaking &amp; Leadership Community</span>
-          <span className="footer-bottom-links">
-            <a href="/case-study">Case study: old site vs new</a>
-            <a href="/partners">Partner One-Pager (A4)</a>
-            <ComfortButton />
-          </span>
-        </div>
       </div>
+      <FooterColophon />
     </footer>
   );
 }

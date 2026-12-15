@@ -3,8 +3,9 @@
  * Interactive explorer for all 13 InteractUp programmes with track chips
  * and an "Only for me" toggle synced with the active audience lens.
  */
-import { motion, useReducedMotion } from 'motion/react';
-import { useMemo, useState, type ReactElement } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useMemo, useRef, useState, type ReactElement } from 'react';
+import { SlidingIndicator } from '../../components/SlidingIndicator';
 import { PROGRAMS, type Audience } from '../../content/programs';
 import {
   AUDIENCE_LABELS,
@@ -24,6 +25,44 @@ interface ExplorerToolbarProps {
   readonly onToggleMine: () => void;
 }
 
+function TrackChips({
+  track,
+  onSelectTrack,
+}: {
+  readonly track: TrackFilter;
+  readonly onSelectTrack: (track: TrackFilter) => void;
+}): ReactElement {
+  const chipsRef = useRef<HTMLDivElement>(null);
+  return (
+    <div
+      ref={chipsRef}
+      className="pe-chips sliding-indicator-host"
+      role="group"
+      aria-label="Filter programmes by track"
+    >
+      {TRACK_OPTIONS.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          className="pe-chip"
+          data-track={option.id}
+          aria-pressed={track === option.id}
+          onClick={() => {
+            onSelectTrack(option.id);
+          }}
+        >
+          {option.label}
+        </button>
+      ))}
+      <SlidingIndicator
+        containerRef={chipsRef}
+        activeSelector="[aria-pressed='true']"
+        dep={track}
+      />
+    </div>
+  );
+}
+
 /** Renders the track filter chips and the audience-bound "Only for me" toggle. */
 function ExplorerToolbar({
   track,
@@ -35,21 +74,7 @@ function ExplorerToolbar({
   const mineLabel = audience ? `Only for me (${AUDIENCE_LABELS[audience]})` : 'Only for me';
   return (
     <div className="pe-toolbar">
-      <div className="pe-chips" role="group" aria-label="Filter programmes by track">
-        {TRACK_OPTIONS.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            className="pe-chip"
-            aria-pressed={track === option.id}
-            onClick={() => {
-              onSelectTrack(option.id);
-            }}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      <TrackChips track={track} onSelectTrack={onSelectTrack} />
       <button
         type="button"
         className="pe-chip pe-chip-amber"
@@ -85,9 +110,11 @@ function ProgramGrid({
   }
   return (
     <motion.div layout={animateLayout} className="pe-grid">
-      {visible.map((program) => (
-        <ProgramCard key={program.id} program={program} animateLayout={animateLayout} />
-      ))}
+      <AnimatePresence mode="popLayout" initial={false}>
+        {visible.map((program) => (
+          <ProgramCard key={program.id} program={program} animateLayout={animateLayout} />
+        ))}
+      </AnimatePresence>
     </motion.div>
   );
 }

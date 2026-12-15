@@ -906,3 +906,73 @@
   color: var(--cream);
   opacity: 0.85;
 }
+
+.sb-tabpanel {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    transform 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.sb-tabpanel[data-slide-state='enter'][data-slide-dir='left'] {
+  opacity: 0;
+  transform: translateX(16px);
+  transition: none;
+}
+
+.sb-tabpanel[data-slide-state='enter'][data-slide-dir='right'] {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-tabpanel,
+  .sb-tabpanel[data-slide-state='enter'][data-slide-dir='left'],
+  .sb-tabpanel[data-slide-state='enter'][data-slide-dir='right'] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.sb-stop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sb-morph-mic-head,
+.sb-morph-mic-stand,
+.sb-morph-stop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 180ms ease-out,
+    opacity 180ms ease-out;
+}
+
+.sb-mic-morph[data-state='mic'] .sb-morph-stop {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.sb-mic-morph[data-state='stop'] .sb-morph-mic-head,
+.sb-mic-morph[data-state='stop'] .sb-morph-mic-stand {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+.sb-mic-morph[data-state='stop'] .sb-morph-stop {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-morph-mic-head,
+  .sb-morph-mic-stand,
+  .sb-morph-stop {
+    transition: none;
+  }
+}

@@ -11,29 +11,16 @@ import { useSpeechSession, type SpeechSessionState } from '../../hooks/useSpeech
 import { createLazyFeature } from '../LazyFeature';
 import { DebateDuo } from './DebateDuo';
 import { LanguagePicker } from './LanguagePicker';
+import { MicStopIcon } from './MicStopIcon';
 import { MockInterview } from './MockInterview';
 import { ModeTabs, type BoothMode } from './ModeTabs';
 import { ResultCard } from './ResultCard';
 import { SharedCardBanner } from './SharedCardBanner';
+import { useTabSlide } from './tabSlide';
 import { TimerRing } from './TimerRing';
 import { TypedFallback } from './TypedFallback';
 import { WeeklyStageCard } from './WeeklyStageCard';
 import './speak-booth.css';
-
-/** Microphone icon rendered inside the thumb-reachable start button. */
-function MicIcon(): ReactElement {
-  return (
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="2" />
-      <path
-        d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 /** Renders the right-hand (or stacked on mobile) live transcript box with auto-scroll. */
 function LiveTranscriptPanel({ session }: { readonly session: SpeechSessionState }): ReactElement {
@@ -78,7 +65,7 @@ function IdleControls({ session }: { readonly session: SpeechSessionState }): Re
         aria-label={micLabel}
         onClick={session.startVoice}
       >
-        <MicIcon />
+        <MicStopIcon recording={false} />
       </button>
       <p className="sb-mic-caption">{micLabel}</p>
       <p className="sb-perm-note">
@@ -121,8 +108,13 @@ function ActiveStageView({ session }: { readonly session: SpeechSessionState }):
       {isSample ? (
         <p className="sb-muted">Playing 25-second sample speech — scoring next…</p>
       ) : (
-        <button type="button" className="sb-btn sb-btn-amber" onClick={session.stopRecording}>
-          {chrome.finishScore}
+        <button
+          type="button"
+          className="sb-btn sb-btn-amber sb-stop-btn"
+          onClick={session.stopRecording}
+        >
+          <MicStopIcon recording size={18} />
+          <span>{chrome.finishScore}</span>
         </button>
       )}
     </div>
@@ -221,6 +213,7 @@ export function SpeakBooth(): ReactElement {
   const chrome = BOOTH_CHROME[lang];
   const session = useSpeechSession();
   const [mode, setMode] = useState<BoothMode>('solo');
+  const panelRef = useTabSlide(mode);
 
   return (
     <div className="sb-shell">
@@ -238,7 +231,13 @@ export function SpeakBooth(): ReactElement {
           {session.notice}
         </p>
       )}
-      <div id="sb-tabpanel" role="tabpanel" aria-labelledby={`sb-tab-${mode}`}>
+      <div
+        ref={panelRef}
+        id="sb-tabpanel"
+        className="sb-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`sb-tab-${mode}`}
+      >
         {renderModeBody(mode, session)}
       </div>
       <p className="sb-privacy">{chrome.privacy}</p>

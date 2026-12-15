@@ -1,0 +1,73 @@
+.dg-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 2rem;
+}
+
+.dg-counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--brand-primary);
+  background: var(--bg-white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.dg-hint {
+  font-size: var(--text-xs);
+  color: inherit;
+  opacity: 0.78;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dg-hint-desktop {
+    display: none;
+  }
+}
+
+.osg-track.dg-enhanced {
+  cursor: grab;
+  scroll-behavior: smooth;
+}
+
+.osg-track.dg-enhanced:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.osg-track.dg-enhanced .osg-card {
+  transition: transform 180ms var(--ease-out);
+}
+
+.osg-track.dg-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.osg-track.dg-dragging .osg-card {
+  transform: rotate(var(--dg-tilt, 0deg));
+  transition: transform 60ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .osg-track.dg-enhanced {
+    scroll-behavior: auto;
+  }
+
+  .osg-track.dg-enhanced .osg-card,
+  .osg-track.dg-dragging .osg-card {
+    transform: none;
+    transition: none;
+  }
+}

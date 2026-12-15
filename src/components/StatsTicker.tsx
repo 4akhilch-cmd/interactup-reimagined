@@ -1,13 +1,14 @@
 /**
  * @module components/StatsTicker
  * Poster Band #1: full-bleed deep-green halftone band displaying `STATS`
- * (6,000+ / 45+ / 120+ / 13) in marigold Anton numerals alongside the
+ * (6,000+ / 45+ / 120+ / 13) in marigold Montserrat 800 numerals alongside the
  * interactive official Survey of India outline ("Where we meet"), followed by
  * the single-line 13-programme marquee.
  */
 import type { ReactElement } from 'react';
 import { STATS, type Stat } from '../content/impact';
 import { PROGRAMS } from '../content/programs';
+import { CountUpValue } from './CountUpValue';
 import { IndiaLineMap } from './IndiaLineMap';
 import { useUiLang } from './useUiLang';
 
@@ -16,10 +17,7 @@ const PROGRAM_NAMES = PROGRAMS.map((p) => p.name);
 function PosterStatItem({ stat }: { readonly stat: Stat }): ReactElement {
   return (
     <li className="poster-stat-item">
-      <span className="poster-stat-num">
-        {stat.value.toLocaleString('en-IN')}
-        {stat.suffix}
-      </span>
+      <CountUpValue value={stat.value} suffix={stat.suffix} className="poster-stat-num" />
       <span className="poster-stat-label">{stat.label}</span>
     </li>
   );
@@ -41,7 +39,7 @@ function ProgramMarqueeGroup({ hidden }: { readonly hidden: boolean }): ReactEle
 }
 
 /**
- * Renders Poster Band #1 with marigold Anton numerals, the interactive "Where we meet"
+ * Renders Poster Band #1 with marigold Montserrat 800 numerals, the interactive "Where we meet"
  * official India map, and the 13-programme marquee.
  * @returns The full-bleed stats poster band.
  */

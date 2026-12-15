@@ -34,7 +34,7 @@ function FaqRow({ item, idx, expanded, question, answer, onToggle }: FaqRowProps
           <span className="faq-num">{String(idx + 1).padStart(2, '0')}</span>
           <span className="faq-q">{question}</span>
           <span className="faq-icon" aria-hidden="true">
-            {expanded ? '−' : '+'}
+            +
           </span>
         </button>
       </h3>

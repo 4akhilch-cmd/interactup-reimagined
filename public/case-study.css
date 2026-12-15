@@ -6,7 +6,7 @@
 
 body {
   margin: 0;
-  background: #f3eee4;
+  background: #FFFFFF;
   color: #141414;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   line-height: 1.5;
@@ -20,7 +20,7 @@ body {
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   text-decoration: none;
 }
 
@@ -37,7 +37,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: #f3eee4;
+  background: #FFFFFF;
   border-bottom: 1px solid rgba(20, 20, 20, 0.16);
 }
 
@@ -67,7 +67,7 @@ body {
   height: 2rem;
   border-radius: 3px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   font-family: Georgia, serif;
 }
 
@@ -94,7 +94,7 @@ body {
   border: 1px solid #141414;
   border-radius: 999px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   font-weight: 600;
   font-size: 0.85rem;
   text-decoration: none;
@@ -102,8 +102,8 @@ body {
 }
 
 .cs-btn-ink:hover {
-  background: #b8390a;
-  border-color: #b8390a;
+  background: #5B21B6;
+  border-color: #5B21B6;
 }
 
 .cs-hero {
@@ -118,7 +118,7 @@ body {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b8390a;
+  color: #5B21B6;
 }
 
 h1,
@@ -137,7 +137,7 @@ h1 {
 
 h1 em {
   font-style: italic;
-  color: #e0480f;
+  color: #5B21B6;
 }
 
 h2 {
@@ -156,8 +156,8 @@ h3 {
 }
 
 .cs-poster {
-  background: #0f3b2c;
-  color: #f6efe0;
+  background: #0F172A;
+  color: #FFFFFF;
   padding-block: clamp(2rem, 5vw, 3.5rem);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -169,14 +169,14 @@ h3 {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #f2a900;
+  color: #FFFFFF;
 }
 
 .cs-poster-title {
   font-family: Impact, 'Arial Narrow', sans-serif;
   letter-spacing: 0.03em;
   font-size: clamp(2rem, 5vw, 3.4rem);
-  color: #f6efe0;
+  color: #FFFFFF;
   margin-bottom: 1.5rem;
 }
 
@@ -196,7 +196,7 @@ h3 {
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 0.72rem;
   text-transform: uppercase;
-  color: #f6efe0;
+  color: #FFFFFF;
 }
 
 .cs-metric-nums {
@@ -213,13 +213,13 @@ h3 {
 }
 
 .cs-arrow {
-  color: #f2a900;
+  color: #FFFFFF;
 }
 
 .cs-after {
   font-size: 2rem;
   line-height: 1;
-  color: #f2a900;
+  color: #FFFFFF;
   font-weight: 800;
 }
 
@@ -240,7 +240,7 @@ h3 {
 }
 
 .cs-bar-after {
-  background: #f2a900;
+  background: #FFFFFF;
 }
 
 .bar-w-3 { width: 3%; min-width: 6px; }
@@ -280,7 +280,7 @@ h3 {
 .cs-range {
   width: 100%;
   max-width: 24rem;
-  accent-color: #b8390a;
+  accent-color: #5B21B6;
   cursor: pointer;
 }
 
@@ -293,7 +293,7 @@ h3 {
   border: 2px solid #141414;
   border-radius: 6px;
   overflow: hidden;
-  background: #fffdf8;
+  background: #FFFFFF;
 }
 
 .cs-compare-img {
@@ -318,7 +318,7 @@ h3 {
   bottom: 0;
   left: var(--split);
   width: 2px;
-  background: #e0480f;
+  background: #5B21B6;
 }
 
 .cs-badge {
@@ -327,13 +327,13 @@ h3 {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 0.68rem;
   text-transform: uppercase;
 }
 
-.cs-badge-left { left: 0.6rem; background: #0f3b2c; color: #f2a900; }
+.cs-badge-left { left: 0.6rem; background: #0F172A; color: #FFFFFF; }
 .cs-badge-right { right: 0.6rem; }
 
 .cs-four-grid {
@@ -347,7 +347,7 @@ h3 {
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 1px solid rgba(20, 20, 20, 0.2);
   border-radius: 4px;
   text-decoration: none;
@@ -378,7 +378,7 @@ a.cs-card:hover {
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.65rem;
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 1px solid rgba(20, 20, 20, 0.16);
   border-radius: 4px;
   font-size: 0.8rem;
@@ -391,15 +391,15 @@ a.cs-card:hover {
   border: 1px solid rgba(20, 20, 20, 0.2);
 }
 
-.sw-paper { background: #f3eee4; }
-.sw-card { background: #fffdf8; }
+.sw-paper { background: #FFFFFF; }
+.sw-card { background: #FFFFFF; }
 .sw-ink { background: #141414; }
 .sw-ink2 { background: #3d3a35; }
-.sw-accent { background: #e0480f; }
-.sw-accent-text { background: #b8390a; }
-.sw-poster { background: #0f3b2c; }
-.sw-marigold { background: #f2a900; }
-.sw-cream { background: #f6efe0; }
+.sw-accent { background: #5B21B6; }
+.sw-accent-text { background: #5B21B6; }
+.sw-poster { background: #0F172A; }
+.sw-marigold { background: #FFFFFF; }
+.sw-cream { background: #FFFFFF; }
 
 .cs-type-grid {
   display: grid;
@@ -408,9 +408,9 @@ a.cs-card:hover {
 }
 
 .spec-serif { font-family: Georgia, serif; font-size: 1.25rem !important; color: #141414 !important; }
-.spec-poster { font-family: Impact, 'Arial Narrow', sans-serif; font-size: 1.35rem !important; color: #0f3b2c !important; }
+.spec-poster { font-family: Impact, 'Arial Narrow', sans-serif; font-size: 1.35rem !important; color: #0F172A !important; }
 .spec-sans { font-weight: 600; color: #141414 !important; }
-.spec-mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85rem !important; color: #b8390a !important; }
+.spec-mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.85rem !important; color: #5B21B6 !important; }
 
 .cs-built-row {
   display: flex;

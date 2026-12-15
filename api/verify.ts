@@ -2,7 +2,7 @@
  * @module api/verify
  * GET `/verify?c=...` (rewritten to `/api/verify`) — recomputes the HMAC-SHA256
  * signature on a Speak Booth practice record and renders an A4 landscape
- * Paper + Poster verification page (`Valid`, `Unverified`, or `Invalid`).
+ * InteractUp Editorial verification page (`Valid`, `Unverified`, or `Invalid`).
  */
 import { timingSafeEqual } from 'node:crypto';
 import { decodeCertToken, renderVerifyHtml } from '../src/core/certificate';

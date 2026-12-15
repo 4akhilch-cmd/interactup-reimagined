@@ -4,23 +4,43 @@
  */
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 
+function supportsCssScrollTimeline(): boolean {
+  return (
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline', 'scroll()')
+  );
+}
+
 /**
  * Updates `--scroll-p` on the hairline progress bar as the visitor scrolls.
+ * Skips JS completely when the browser supports CSS `animation-timeline: scroll()`.
  * @param barRef Ref to the progress bar fill element.
  */
 export function useScrollProgress(barRef: RefObject<HTMLDivElement | null>): void {
   useEffect(() => {
-    const update = (): void => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    if (supportsCssScrollTimeline()) return undefined;
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let rafId = 0;
+    const apply = (): void => {
+      rafId = 0;
+      const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
       barRef.current?.style.setProperty('--scroll-p', ratio.toFixed(4));
     };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
+    const onScroll = (): void => {
+      if (!rafId) rafId = window.requestAnimationFrame(apply);
+    };
+    const onResize = (): void => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      onScroll();
+    };
+    apply();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
     };
   }, [barRef]);
 }

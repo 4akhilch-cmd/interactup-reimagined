@@ -1,4 +1,4 @@
-/* Printable A4 Paper + Poster stylesheet for /chapter-kit.html */
+/* Printable A4 InteractUp Editorial stylesheet for /chapter-kit.html */
 *,
 *::before,
 *::after {
@@ -7,7 +7,7 @@
 
 body {
   margin: 0;
-  background: #f3eee4;
+  background: #ffffff;
   color: #141414;
   font-family: 'Inter Tight', system-ui, sans-serif;
 }
@@ -50,12 +50,12 @@ body {
 
 .ck-btn-ink {
   background: #141414;
-  color: #f6efe0;
+  color: #ffffff;
   border: 2px solid #141414;
 }
 
 .ck-btn-outline {
-  background: #fffdf8;
+  background: #ffffff;
   color: #141414;
   border: 1.5px solid #141414;
 }
@@ -63,7 +63,7 @@ body {
 .ck-sheet {
   width: min(100%, 210mm);
   min-height: 297mm;
-  background: #fffdf8;
+  background: #ffffff;
   border: 2px solid #141414;
   box-shadow: 6px 6px 0 #141414;
   padding: 16mm;
@@ -74,24 +74,32 @@ body {
 }
 
 .ck-banner {
-  background: #0f3b2c;
-  color: #f6efe0;
+  background: #0f172a;
+  color: #ffffff;
   padding: 12mm 10mm;
   border-radius: 4px;
 }
 
 .ck-kicker {
   margin: 0 0 0.5rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f2a900;
+  color: #ffffff;
 }
 
 .ck-college {
   margin: 0 0 0.4rem;
-  font-family: 'Anton', Impact, sans-serif;
+  font-family:
+    'Montserrat',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: clamp(2rem, 5vw, 3.2rem);
   letter-spacing: 0.02em;
   line-height: 1.05;
@@ -107,8 +115,12 @@ body {
 .ck-motto {
   margin: 0;
   padding-left: 1rem;
-  border-left: 4px solid #e0480f;
-  font-family: 'Instrument Serif', Georgia, serif;
+  border-left: 4px solid #5b21b6;
+  font-family:
+    'Montserrat',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-style: italic;
   font-size: clamp(1.4rem, 3vw, 2rem);
   line-height: 1.25;
@@ -116,11 +128,15 @@ body {
 
 .ck-sec-head {
   margin: 0 0 0.8rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #0f3b2c;
+  color: #0f172a;
 }
 
 .ck-benefit-list {
@@ -146,7 +162,7 @@ body {
   height: 44mm;
   padding: 2mm;
   border: 2px solid #141414;
-  background: #fffdf8;
+  background: #ffffff;
   flex-shrink: 0;
 }
 
@@ -164,16 +180,24 @@ body {
 
 .ck-scan-title {
   margin: 0;
-  font-family: 'Anton', Impact, sans-serif;
+  font-family:
+    'Montserrat',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 1.6rem;
   text-transform: uppercase;
-  color: #e0480f;
+  color: #5b21b6;
 }
 
 .ck-scan-url,
 .ck-meta {
   margin: 0;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 0.82rem;
   overflow-wrap: anywhere;
 }
@@ -191,7 +215,7 @@ body {
 
 @media print {
   body {
-    background: #fffdf8;
+    background: #ffffff;
   }
   .no-print {
     display: none !important;

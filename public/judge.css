@@ -1,19 +1,19 @@
-/* Paper + Poster house stylesheet for /judge (CSP-safe, zero inline styles) */
+/* InteractUp Editorial house stylesheet for /judge (CSP-safe, zero inline styles) */
 :root {
-  --paper: #f3eee4;
-  --card: #fbf8f1;
+  --paper: #FFFFFF;
+  --card: #F8FAFC;
   --ink: #141414;
   --ink-2: #4a4842;
-  --accent: #e0480f;
-  --accent-text: #a33b0a;
-  --poster: #0c4738;
-  --marigold: #f2a922;
-  --cream: #f6efe0;
+  --accent: #5B21B6;
+  --accent-text: #5B21B6;
+  --poster: #0F172A;
+  --marigold: #FFFFFF;
+  --cream: #FFFFFF;
   --hairline: rgba(20, 20, 20, 0.14);
   --hairline-strong: rgba(20, 20, 20, 0.32);
   --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 *,

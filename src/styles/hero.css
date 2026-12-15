@@ -28,35 +28,21 @@
 .hero-frame {
   position: relative;
   margin: 0;
-  background: var(--card);
-  border: 2px solid var(--ink);
-  padding: 0.3rem 0.3rem 0.4rem;
-  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  box-shadow: var(--shadow-subtle);
 }
 
-.hero-frame::before {
-  content: '';
-  position: absolute;
-  top: -7px;
-  right: 12px;
-  width: 34px;
-  height: 12px;
-  background: var(--accent);
-  transform: rotate(8deg);
-  z-index: 2;
-}
-
-.hero-frame-1 {
-  transform: rotate(-1.5deg);
-}
-
+.hero-frame-1,
 .hero-frame-2 {
-  transform: rotate(1.5deg);
+  transform: none;
 }
 
 .hero-frame-3 {
   display: none;
-  transform: rotate(-1deg);
+  transform: none;
 }
 
 .hero-frame img {
@@ -278,7 +264,7 @@
 }
 
 .india-hub-dot {
-  fill: var(--accent);
+  fill: var(--brand-crimson);
 }
 
 .india-hub-label {
@@ -334,17 +320,17 @@
 }
 
 .hero-headline {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(3.9rem, 11vw, 9.2rem);
-  line-height: 0.9;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 8.5vw, 7rem);
+  line-height: 0.94;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
 
 .hero-italic {
-  font-style: italic;
-  color: var(--accent);
+  font-style: normal;
+  color: var(--brand-crimson);
 }
 
 .hero-mission {
@@ -398,7 +384,7 @@
   cursor: pointer;
 }
 
-/* Poster Band #1: Stats in huge marigold Anton numerals + Where we meet India map */
+/* Poster Band #1: Stats in huge marigold Montserrat 800 numerals + Where we meet India map */
 .poster-stats-band {
   padding-block: clamp(2rem, 4vw, 3.25rem);
   contain: layout style;
@@ -418,14 +404,23 @@
 }
 
 .poster-map-card {
-  background: var(--paper);
+  background: var(--bg-white);
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   padding: var(--space-3);
-  box-shadow: 5px 5px 0 var(--marigold);
+  box-shadow: var(--shadow-subtle);
   display: flex;
   justify-content: center;
+}
+
+.poster-stat-num {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--bg-white);
 }
 
 .poster-stats-grid {
@@ -727,36 +722,30 @@
   }
 
   .hero-headline {
-    font-size: clamp(4.5rem, 8.2vw, 9rem);
-    line-height: 0.9;
+    font-size: clamp(3.5rem, 7.5vw, 7rem);
+    line-height: 0.94;
   }
 
   .hero-collage {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
-    align-items: start;
+    align-items: stretch;
   }
 
   .hero-frame-1 {
-    grid-column: 1 / 10;
-    transform: rotate(-2deg);
-    z-index: 2;
+    grid-column: 1 / -1;
+    transform: none;
   }
 
   .hero-frame-2 {
-    grid-column: 5 / 13;
-    margin-top: -2.25rem;
-    transform: rotate(1.5deg);
-    z-index: 3;
+    grid-column: 1 / 2;
+    transform: none;
   }
 
   .hero-frame-3 {
     display: block;
-    grid-column: 2 / 10;
-    margin-top: -1.75rem;
-    transform: rotate(-1.2deg);
-    z-index: 1;
+    grid-column: 2 / 3;
+    transform: none;
   }
 }

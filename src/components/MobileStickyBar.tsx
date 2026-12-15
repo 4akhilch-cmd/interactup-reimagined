@@ -108,13 +108,19 @@ function useScrollDirectionHidden(): boolean {
 
   useEffect(() => {
     lastY.current = window.scrollY;
+    let currentHidden = false;
     const onScroll = (): void => {
       const y = window.scrollY;
       const delta = y - lastY.current;
-      if (y <= 40) setHidden(false);
-      else if (delta > 12) setHidden(true);
-      else if (delta < -8) setHidden(false);
+      let next = currentHidden;
+      if (y <= 40) next = false;
+      else if (delta > 12) next = true;
+      else if (delta < -8) next = false;
       lastY.current = y;
+      if (next !== currentHidden) {
+        currentHidden = next;
+        setHidden(next);
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {

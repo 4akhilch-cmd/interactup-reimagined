@@ -1,0 +1,387 @@
+/* QUEUE-AGB22: "India, lit up by its speakers" showpiece map */
+
+/* Deep ink #0F172A island card (rounded 16px) */
+.india-showpiece-card {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: var(--space-4);
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.india-showpiece-card.india-map-wrap-compact {
+  max-width: 22rem;
+  padding: var(--space-3);
+}
+
+.poster-stats-band .poster-map-card {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.india-showpiece-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.india-showpiece-eyebrow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+
+.india-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: #1e293b;
+  border: 1px solid rgba(124, 58, 237, 0.55);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.india-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.india-showpiece-card .india-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.india-showpiece-card .india-line-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Official boundary fill + dot-matrix reveal */
+.india-land-base {
+  fill: rgba(124, 58, 237, 0.09);
+}
+
+.india-dot-fill {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out) 450ms;
+}
+
+.india-showpiece-card.is-revealed .india-dot-fill {
+  opacity: 1;
+}
+
+/* Static outer glow (rendered once, never re-filtered) + 1.5px gradient stroke draw-in (1.2s) */
+.india-boundary-glow {
+  fill: none;
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.india-showpiece-card .india-boundary-path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1200ms var(--ease-out);
+}
+
+.india-showpiece-card.is-revealed .india-boundary-path {
+  stroke-dashoffset: 0;
+}
+
+/* Curved network arcs + animated data packets */
+.india-arcs-layer {
+  opacity: 0;
+  transition: opacity 500ms var(--ease-out) 950ms;
+}
+
+.india-showpiece-card.is-revealed .india-arcs-layer {
+  opacity: 1;
+}
+
+.india-arc-base {
+  fill: none;
+  stroke: rgba(226, 232, 240, 0.28);
+  stroke-width: 1.1;
+  transition:
+    stroke 180ms ease,
+    stroke-width 180ms ease,
+    opacity 180ms ease;
+}
+
+.india-arc-base.india-arc-active {
+  stroke: #f59e0b;
+  stroke-width: 1.9;
+  opacity: 1;
+}
+
+@keyframes india-arc-travel {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.india-arc-packet {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.16 0.84;
+  stroke-dashoffset: 1;
+  animation: india-arc-travel 2.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.india-showpiece-card.is-live .india-arc-packet {
+  animation-play-state: running;
+}
+
+.india-arc-packet.india-arc-active {
+  stroke-width: 2.6;
+}
+
+/* Chapter hub dots + 2 staggered expanding pulse rings */
+@keyframes india-hub-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+.india-hub-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
+}
+
+.india-hub-group.india-hub-hot {
+  transform: scale(1.28);
+}
+
+.india-hub-ring {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: india-hub-pulse 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  animation-play-state: paused;
+}
+
+.india-hub-ring-2 {
+  stroke: #a78bfa;
+  animation-delay: 1.2s;
+}
+
+.india-showpiece-card.is-live .india-hub-ring {
+  animation-play-state: running;
+}
+
+.india-showpiece-card .india-hub-dot {
+  fill: #ffffff;
+  stroke: #7c3aed;
+  stroke-width: 2.2;
+}
+
+.india-hub-group.india-hub-hot .india-hub-dot {
+  stroke: #f59e0b;
+  stroke-width: 2.6;
+}
+
+.india-showpiece-card .india-hub-label {
+  fill: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  paint-order: stroke;
+  stroke: #0f172a;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+
+.india-showpiece-card .india-tier-dot {
+  fill: #a78bfa;
+  opacity: 0.75;
+}
+
+/* >= 44px interactive hub buttons + visible focus rings */
+.india-showpiece-card .india-hub-btn {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.india-showpiece-card .india-hub-btn:hover,
+.india-showpiece-card .india-hub-btn-active {
+  border-color: rgba(245, 158, 11, 0.8);
+  background: rgba(124, 58, 237, 0.16);
+}
+
+.india-showpiece-card .india-hub-btn:focus-visible {
+  outline: 2.5px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* Glass-free solid hover/focus label card (AA contrast > 10:1) */
+.india-hover-card {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: #1e293b;
+  border: 1px solid #7c3aed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.india-hover-city {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.india-hover-meta {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.india-showpiece-card .map-tap-hint {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Companies hub card dark-island legend */
+.india-hub-island {
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 16px;
+}
+
+.india-hub-island .kicker,
+.india-hub-island .map-subtitle,
+.india-hub-island .map-legend {
+  color: #cbd5e1;
+}
+
+.india-hub-island h3 {
+  color: #ffffff;
+}
+
+.india-hub-island .legend-city {
+  background: #ffffff;
+  border: 2px solid #7c3aed;
+}
+
+.india-hub-island .legend-hub {
+  background: #a78bfa;
+}
+
+/* Beside the map: 4 stats in white Montserrat 800 + gradient underline under biggest number only */
+.poster-stats-band .poster-stat-num {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.poster-stats-band .poster-stat-item:first-child .poster-stat-num {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+.poster-stats-band .poster-stat-item:first-child .poster-stat-num::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7c3aed 0%, #e11d48 52%, #f59e0b 100%);
+}
+
+/* Reduced motion: final state immediately, zero animation loops */
+@media (prefers-reduced-motion: reduce) {
+  .india-dot-fill {
+    opacity: 1;
+    clip-path: none;
+    transition: none;
+  }
+
+  .india-boundary-glow {
+    opacity: 0.55;
+    transition: none;
+  }
+
+  .india-showpiece-card .india-boundary-path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .india-arcs-layer {
+    opacity: 1;
+    transition: none;
+  }
+
+  .india-arc-packet,
+  .india-hub-ring {
+    animation: none;
+    opacity: 0;
+  }
+
+  .india-hub-group {
+    transition: none;
+  }
+}

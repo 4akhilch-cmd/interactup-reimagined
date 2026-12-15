@@ -9,16 +9,16 @@ body {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: #f3eee4;
+  background: #FFFFFF;
   color: #141414;
   font-family: system-ui, -apple-system, sans-serif;
 }
 
 .vc-sheet {
   width: min(100%, 56rem);
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 3px solid #141414;
-  border-left: 18px solid #0f3b2c;
+  border-left: 18px solid #0F172A;
   border-radius: 4px;
   padding: 2.5rem;
   box-shadow: 6px 6px 0 #141414;
@@ -37,18 +37,18 @@ body {
 }
 
 .vc-valid {
-  background: #0f3b2c;
-  color: #f6efe0;
+  background: #0F172A;
+  color: #FFFFFF;
 }
 
 .vc-unverified {
-  background: #f2a900;
+  background: #FFFFFF;
   color: #141414;
 }
 
 .vc-invalid {
-  background: #e0480f;
-  color: #fffdf8;
+  background: #5B21B6;
+  color: #FFFFFF;
 }
 
 .vc-kicker {
@@ -57,7 +57,7 @@ body {
   font-size: 0.85rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #0f3b2c;
+  color: #0F172A;
 }
 
 .vc-name {
@@ -97,7 +97,7 @@ body {
   padding: 0.65rem 1.2rem;
   border-radius: 999px;
   background: #141414;
-  color: #f6efe0;
+  color: #FFFFFF;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.9rem;
@@ -105,7 +105,7 @@ body {
 
 @media print {
   body {
-    background: #fffdf8;
+    background: #FFFFFF;
     padding: 0;
   }
 

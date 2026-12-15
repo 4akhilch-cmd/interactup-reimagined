@@ -1,0 +1,47 @@
+/* Static blurred speaking-word backdrop (QUEUE-AGA22 Item 5). */
+#booth,
+#programmes,
+.footer-poster-band {
+  position: relative;
+  overflow: hidden;
+}
+
+#booth > .container,
+#programmes > .container,
+.footer-poster-band > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-words-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  contain: paint;
+  z-index: 0;
+}
+
+.bg-words-text {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  font-size: clamp(4rem, 14vw, 12rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: var(--ink);
+  opacity: 0.06;
+  filter: blur(6px);
+  max-width: 100%;
+  padding-inline: var(--space-4);
+}
+
+.section-poster .bg-words-text,
+.footer-poster-band .bg-words-text {
+  color: #ffffff;
+  opacity: 0.065;
+}

@@ -12,7 +12,7 @@
 body {
   margin: 0;
   padding: 1.25rem;
-  background: #f3eee4;
+  background: #FFFFFF;
   color: #141414;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   line-height: 1.4;
@@ -40,22 +40,22 @@ body {
   border: 1px solid #141414;
   border-radius: 999px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   font-weight: 600;
   font-size: 0.85rem;
   cursor: pointer;
 }
 
 .toolbar-btn:hover {
-  background: #b8390a;
-  border-color: #b8390a;
+  background: #5B21B6;
+  border-color: #5B21B6;
 }
 
 .sheet {
   max-width: 190mm;
   margin: 0 auto;
   padding: 8mm;
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 1px solid #141414;
   border-radius: 4px;
   display: flex;
@@ -84,7 +84,7 @@ body {
   height: 11mm;
   border-radius: 3px;
   background: #141414;
-  color: #f3eee4;
+  color: #FFFFFF;
   font-family: Georgia, serif;
   font-size: 14pt;
   -webkit-print-color-adjust: exact;
@@ -97,7 +97,7 @@ body {
   font-size: 7.5pt;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b8390a;
+  color: #5B21B6;
 }
 
 h1 {
@@ -117,8 +117,8 @@ h1 {
 .reach-band {
   padding: 4.5mm 5mm;
   border-radius: 4px;
-  background: #0f3b2c;
-  color: #f6efe0;
+  background: #0F172A;
+  color: #FFFFFF;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -129,7 +129,7 @@ h1 {
   font-size: 7pt;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f2a900;
+  color: #FFFFFF;
 }
 
 .reach-grid {
@@ -150,7 +150,7 @@ h1 {
 .reach-grid strong {
   font-size: 18pt;
   line-height: 1;
-  color: #f2a900;
+  color: #FFFFFF;
   font-weight: 800;
 }
 
@@ -159,7 +159,7 @@ h1 {
   font-size: 7pt;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #f6efe0;
+  color: #FFFFFF;
 }
 
 .reach-cities {
@@ -168,7 +168,7 @@ h1 {
   border-top: 1px solid rgba(246, 239, 224, 0.25);
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 7.5pt;
-  color: #f6efe0;
+  color: #FFFFFF;
 }
 
 .block h2 {
@@ -189,7 +189,7 @@ h1 {
   padding: 3mm 3.5mm;
   border: 1px solid rgba(20, 20, 20, 0.25);
   border-radius: 3px;
-  background: #f3eee4;
+  background: #FFFFFF;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -254,7 +254,7 @@ h1 {
   font-size: 7pt;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #b8390a;
+  color: #5B21B6;
 }
 
 .footer-contact {
@@ -277,7 +277,7 @@ h1 {
 @media print {
   body {
     padding: 0;
-    background: #fffdf8;
+    background: #FFFFFF;
   }
 
   .print-toolbar {

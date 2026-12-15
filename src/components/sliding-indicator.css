@@ -1,0 +1,30 @@
+/* Shared 2px violet sliding tab indicator (GPU transform + opacity only) */
+.sliding-indicator-host {
+  position: relative;
+}
+
+.sliding-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--brand-primary);
+  transform-origin: left center;
+  transform: translateX(var(--ind-x, 0px)) scaleX(var(--ind-w, 0));
+  opacity: var(--ind-o, 0);
+  pointer-events: none;
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 150ms var(--ease-out);
+}
+
+.sliding-indicator-inverse {
+  background: var(--bg-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliding-indicator {
+    transition: none;
+  }
+}

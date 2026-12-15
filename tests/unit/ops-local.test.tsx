@@ -78,7 +78,25 @@ describe('Ops "This device" local enquiries panel (before & after Sheet webhook)
 
     const clearBtn = container.querySelector('button');
     expect(clearBtn?.textContent).toBe('Clear');
+    vi.useFakeTimers();
     clearBtn?.click();
+    // Rows collapse and undo toast appears before localStorage is cleared
+    expect(container.querySelector('.ops-local-list-collapsing')).not.toBeNull();
+    expect(container.textContent).toContain('Enquiries cleared');
+    expect(window.localStorage.getItem(LOCAL_ENQUIRIES_KEY)).not.toBeNull();
+
+    // Clicking Undo restores the rows and cancels the clear
+    const undoBtn = container.querySelector<HTMLButtonElement>('.ops-undo-btn');
+    expect(undoBtn?.textContent).toBe('Undo');
+    undoBtn?.click();
+    expect(container.querySelector('.ops-local-list-collapsing')).toBeNull();
+    expect(container.querySelector('.ops-undo-toast')).toBeNull();
+    expect(window.localStorage.getItem(LOCAL_ENQUIRIES_KEY)).not.toBeNull();
+
+    // Clicking Clear again and waiting 5 s commits the removal
+    clearBtn?.click();
+    vi.advanceTimersByTime(5000);
+    vi.useRealTimers();
     expect(window.localStorage.getItem(LOCAL_ENQUIRIES_KEY)).toBeNull();
     expect(container.textContent).toContain('No enquiries submitted from this browser yet');
 

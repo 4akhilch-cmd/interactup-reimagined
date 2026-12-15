@@ -2,9 +2,9 @@
 
 **Live site:** [https://interactup-woad.vercel.app](https://interactup-woad.vercel.app) · [60-s Case Study](https://interactup-woad.vercel.app/case-study.html) · [Partner One-Pager (A4)](https://interactup-woad.vercel.app/partners.html) · [Ops Status](https://interactup-woad.vercel.app/ops.html)
 
-![InteractUp Paper + Poster hero with official Survey of India interactive map and forest-green stats band](docs/shots/final/hero-desktop.png)
+![InteractUp InteractUp Editorial hero with official Survey of India interactive map and forest-green stats band](docs/shots/final/hero-desktop.png)
 
-A fast, tactile **Paper + Poster** redesign of [interactup.in](https://www.interactup.in) built for InteractUp's **6,000+ members**, **45+ campus chapters**, **120+ showcases**, and **13 specialised ecosystems** — using 100% real programmes, competitions, forms, and photography so InteractUp can ship it tomorrow.
+A fast, tactile **InteractUp Editorial** redesign of [interactup.in](https://www.interactup.in) built for InteractUp's **6,000+ members**, **45+ campus chapters**, **120+ showcases**, and **13 specialised ecosystems** — using 100% real programmes, competitions, forms, and photography so InteractUp can ship it tomorrow.
 
 ---
 
@@ -12,7 +12,7 @@ A fast, tactile **Paper + Poster** redesign of [interactup.in](https://www.inter
 
 1. **Official Survey of India interactive map & 4-audience lens (`?for=`)** — tap Delhi NCR, Mumbai · Pune, Bengaluru, or Kolkata on the Survey of India outline, or pick _Student, College, Company, or Founder_ to reorder every section around your goal.
 2. **7-language Speak Booth + AI coach (`#booth`)** — 30-second impromptu mic (`en-IN`, `hi-IN`, and 5 more Indian languages) with full typed fallback, live WPM/filler scoring, speech insights, personal Stage Ladder, and Gemini 2.5 Flash coaching (with instant deterministic rules fallback).
-3. **Verifiable practice certificate (`/verify`) & WhatsApp-ready share cards (`/s/:token`)** — generate a printable A4 practice record with HMAC verification + LinkedIn Add-to-Profile, and 1200×630 Paper + Poster PNG cards rendered for WhatsApp/Open Graph previews.
+3. **Verifiable practice certificate (`/verify`) & WhatsApp-ready share cards (`/s/:token`)** — generate a printable A4 practice record with HMAC verification + LinkedIn Add-to-Profile, and 1200×630 InteractUp Editorial PNG cards rendered for WhatsApp/Open Graph previews.
 4. **Sheet-driven CMS & zero-infra enquiry inbox** — update live competitions, announcements, and events from a published Google Sheet (`/api/content`), capture Campus Chapter & Project Brief leads via webhook (`/api/enquiry`) with guaranteed prefilled `wa.me` fallback, and inspect live health at `/ops.html`.
 5. **Built for Bharat & 4G phones** — installable offline PWA service worker, one-tap **Data-saver Lite mode**, natural **English / हिन्दी (`EN | हिं`)** UI toggle, persistent **Reading & Comfort panel (`Aa`)** (text scale, high contrast, reduced motion, readable spacing), `⌘K` instant search, and a **60-second guided tour**.
 6. **Zero fluff, ship-ready editorial craft** — self-hosted Latin-subset fonts, strict Content Security Policy (zero inline scripts/styles), 0 fake testimonials, and every CTA wired to InteractUp's real WhatsApp, Unstop, and Google Form destinations.
@@ -58,7 +58,7 @@ See [docs/DEPLOY.md](docs/DEPLOY.md) and [docs/OPERATIONS.md](docs/OPERATIONS.md
 
 ```mermaid
 flowchart TB
-  Browser["React 19 SPA (Paper + Poster · PWA SW · LazyFeature)"]
+  Browser["React 19 SPA (InteractUp Editorial · PWA SW · LazyFeature)"]
   Browser -->|"POST /api/coach"| Coach["api/coach.ts<br/>Zod · 8 KB cap · rate limit"]
   Browser -->|"POST /api/enquiry"| Enquiry["api/enquiry.ts<br/>Zod · honeypot · rate limit"]
   Browser -->|"GET /api/content"| Content["api/content.ts<br/>5m edge cache"]

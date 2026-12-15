@@ -7,6 +7,8 @@ import { useEffect, useRef, type ReactElement, type RefObject } from 'react';
 import type { Audience } from '../content/programs';
 import { ComfortButton } from './ComfortPanel';
 import { FindPalette, FindTriggerButton } from './FindPalette';
+import { BrandBadge, MenuToggleButton } from './NavBrandToggle';
+import { SlidingIndicator } from './SlidingIndicator';
 import { useActiveSection, useNavModals, useScrollProgress } from './useNavState';
 import { LangToggle, useUiLang } from './useUiLang';
 
@@ -78,15 +80,6 @@ function useDrawerTrap(
   }, [open, drawerRef, onClose]);
 }
 
-function BrandBadge(): ReactElement {
-  return (
-    <>
-      <span className="brand-mark" aria-hidden="true">IU</span>
-      <span>InteractUp</span>
-    </>
-  );
-}
-
 interface MobileDrawerProps {
   readonly open: boolean;
   readonly onClose: () => void;
@@ -155,36 +148,6 @@ interface NavActionsProps {
   readonly onOpenMenu: () => void;
 }
 
-function MenuToggleButton({
-  toggleRef,
-  menuOpen,
-  onOpenMenu,
-}: {
-  readonly toggleRef: RefObject<HTMLButtonElement | null>;
-  readonly menuOpen: boolean;
-  readonly onOpenMenu: () => void;
-}): ReactElement {
-  return (
-    <button
-      ref={toggleRef}
-      type="button"
-      className="menu-toggle"
-      aria-label="Open navigation menu"
-      aria-expanded={menuOpen}
-      onClick={onOpenMenu}
-    >
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path
-          d="M3 5h14M3 10h14M3 15h14"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-    </button>
-  );
-}
-
 function NavActions({
   audience,
   menuOpen,
@@ -221,23 +184,25 @@ const NAV_SECTION_IDS: readonly string[] = NAV_ITEMS.map((item) => item.href.sli
 
 function DesktopNavLinks({ activeId }: { readonly activeId: string }): ReactElement {
   const { t } = useUiLang();
+  const listRef = useRef<HTMLUListElement>(null);
   return (
-    <ul className="nav-links">
-      {NAV_ITEMS.map((item) => {
-        const current = activeId === item.href.slice(1);
-        const isJoin = item.href === '#join';
-        return (
-          <li key={item.href}>
-            <a
-              href={item.href}
-              className={isJoin ? 'btn btn-ink nav-join-pill' : undefined}
-              aria-current={current ? 'true' : undefined}
-            >
-              {t.nav[item.href] ?? item.label}
-            </a>
-          </li>
-        );
-      })}
+    <ul ref={listRef} className="nav-links sliding-indicator-host">
+      {NAV_ITEMS.map((item) => (
+        <li key={item.href}>
+          <a
+            href={item.href}
+            className={item.href === '#join' ? 'btn btn-ink nav-join-pill' : undefined}
+            aria-current={activeId === item.href.slice(1) ? 'true' : undefined}
+          >
+            {t.nav[item.href] ?? item.label}
+          </a>
+        </li>
+      ))}
+      <SlidingIndicator
+        containerRef={listRef}
+        activeSelector="a[aria-current='true']:not(.nav-join-pill)"
+        dep={activeId}
+      />
     </ul>
   );
 }

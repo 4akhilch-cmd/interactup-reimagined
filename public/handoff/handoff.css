@@ -11,7 +11,7 @@
 body {
   margin: 0;
   padding: clamp(1.25rem, 4vw, 3rem) 1rem 4rem;
-  background: #f3eee4;
+  background: #FFFFFF;
   color: #141414;
   font-family: system-ui, -apple-system, sans-serif;
   line-height: 1.55;
@@ -25,8 +25,8 @@ body {
 }
 
 .ho-hero {
-  background: #0f3b2c;
-  color: #f6efe0;
+  background: #0F172A;
+  color: #FFFFFF;
   border: 2px solid #141414;
   border-radius: 4px;
   padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -40,7 +40,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #f2a900;
+  color: #FFFFFF;
 }
 
 .ho-title {
@@ -53,7 +53,7 @@ body {
   margin: 0 0 1.25rem;
   max-width: 44rem;
   font-size: 1rem;
-  color: #f6efe0;
+  color: #FFFFFF;
 }
 
 .ho-actions {
@@ -75,17 +75,17 @@ body {
 }
 
 .ho-btn-primary {
-  background: #f2a900;
+  background: #FFFFFF;
   color: #141414;
 }
 
 .ho-btn-secondary {
-  background: #fffdf8;
+  background: #FFFFFF;
   color: #141414;
 }
 
 .ho-card {
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 2px solid #141414;
   border-radius: 4px;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -96,7 +96,7 @@ body {
   margin: 0 0 0.75rem;
   font-size: 1.4rem;
   line-height: 1.15;
-  color: #0f3b2c;
+  color: #0F172A;
 }
 
 .ho-card p {
@@ -136,23 +136,23 @@ body {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: #f3eee4;
+  background: #FFFFFF;
 }
 
 code {
   font-family: ui-monospace, SFMono-Regular, monospace;
   font-size: 0.86em;
-  background: #f3eee4;
+  background: #FFFFFF;
   padding: 0.1rem 0.3rem;
   border-radius: 3px;
 }
 
 a {
-  color: #0f3b2c;
+  color: #0F172A;
 }
 
 a:focus-visible {
-  outline: 3px solid #e0480f;
+  outline: 3px solid #5B21B6;
   outline-offset: 2px;
 }
 

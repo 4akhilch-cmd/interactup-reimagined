@@ -1,0 +1,44 @@
+/* Effect 1: Hero headline outline-to-ink fill (no gradients, clip-path only) */
+.hero-headline.htf-ready {
+  position: relative;
+  -webkit-text-stroke: 1.5px var(--ink);
+  color: transparent;
+}
+
+.hero-headline.htf-ready .hero-italic {
+  -webkit-text-stroke: 1.5px var(--brand-crimson);
+  color: transparent;
+}
+
+.htf-fill-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: var(--ink);
+  -webkit-text-stroke: 0 transparent;
+  clip-path: inset(0 calc(100% - var(--htf-fill, 100%)) 0 0);
+  transition: clip-path 90ms linear;
+}
+
+.htf-fill-layer .htf-accent {
+  font-style: normal;
+  color: var(--brand-crimson);
+  -webkit-text-stroke: 0 transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-headline.htf-ready {
+    -webkit-text-stroke: 0 transparent;
+    color: var(--ink);
+  }
+
+  .hero-headline.htf-ready .hero-italic {
+    -webkit-text-stroke: 0 transparent;
+    color: var(--brand-crimson);
+  }
+
+  .htf-fill-layer {
+    display: none;
+  }
+}

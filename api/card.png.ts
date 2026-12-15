@@ -1,6 +1,6 @@
 /**
  * @module api/card.png
- * GET `/api/card.png` — renders the 1200×630 Paper + Poster Speak Booth score card
+ * GET `/api/card.png` — renders the 1200×630 InteractUp Editorial Speak Booth score card
  * to a real PNG server-side using `@resvg/resvg-js` and a bundled Inter Tight TTF
  * so WhatsApp, LinkedIn, X, and Instagram previews render reliably on Vercel.
  */

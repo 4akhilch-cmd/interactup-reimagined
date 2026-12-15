@@ -8,14 +8,14 @@ body {
   display: grid;
   place-items: center;
   padding: 1.5rem;
-  background: #f3eee4;
+  background: #FFFFFF;
   color: #141414;
   font-family: system-ui, -apple-system, sans-serif;
 }
 
 .off-card {
   max-width: 30rem;
-  background: #fffdf8;
+  background: #FFFFFF;
   border: 2px solid #141414;
   border-radius: 4px;
   padding: 2rem;
@@ -29,7 +29,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #0f3b2c;
+  color: #0F172A;
 }
 
 .off-title {
@@ -47,8 +47,8 @@ body {
 .off-btn {
   display: inline-block;
   padding: 0.7rem 1.2rem;
-  background: #0f3b2c;
-  color: #f6efe0;
+  background: #0F172A;
+  color: #FFFFFF;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 700;

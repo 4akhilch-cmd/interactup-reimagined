@@ -69,6 +69,30 @@
   color: var(--paper);
 }
 
+.pe-chip[data-track='stage'][aria-pressed='true'] {
+  background: #5b21b6;
+  border-color: #5b21b6;
+  color: #ffffff;
+}
+
+.pe-chip[data-track='careers'][aria-pressed='true'] {
+  background: #065f46;
+  border-color: #065f46;
+  color: #ffffff;
+}
+
+.pe-chip[data-track='startups'][aria-pressed='true'] {
+  background: #be123c;
+  border-color: #be123c;
+  color: #ffffff;
+}
+
+.pe-chip[data-track='wellness'][aria-pressed='true'] {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
 .pe-chip:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -112,6 +136,22 @@
   display: flex;
   flex-direction: column;
   transition: border-color 160ms var(--ease-out);
+}
+
+.pe-card[data-track='stage'] {
+  border-top: 4px solid #5b21b6;
+}
+
+.pe-card[data-track='careers'] {
+  border-top: 4px solid #065f46;
+}
+
+.pe-card[data-track='startups'] {
+  border-top: 4px solid #be123c;
+}
+
+.pe-card[data-track='wellness'] {
+  border-top: 4px solid #b45309;
 }
 
 @media (max-width: 767px) {

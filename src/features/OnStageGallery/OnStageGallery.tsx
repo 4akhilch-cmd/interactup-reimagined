@@ -5,6 +5,7 @@
  */
 import type { ReactElement } from 'react';
 import { ON_STAGE_POSTERS } from '../../core/on-stage-data';
+import { DraggableGallery } from '../../effects/DraggableGallery';
 import './on-stage-gallery.css';
 
 /** Renders the horizontal "On stage — real InteractUp events" poster strip. */
@@ -15,6 +16,7 @@ export function OnStageGallery(): ReactElement {
         <h3 className="osg-title">On stage — real InteractUp events</h3>
         <p className="osg-source">Source: interactup.in/assets/gallery, 15 Dec 2026</p>
       </div>
+      <DraggableGallery total={ON_STAGE_POSTERS.length} />
       <div className="osg-track" role="region" aria-label="InteractUp event posters" tabIndex={0}>
         {ON_STAGE_POSTERS.map((poster) => (
           <figure key={poster.id} className="osg-card">

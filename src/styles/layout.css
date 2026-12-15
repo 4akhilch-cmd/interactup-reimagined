@@ -3,7 +3,7 @@
   top: 0;
   z-index: 100;
   min-height: var(--nav-height);
-  background: var(--paper);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -23,7 +23,22 @@
   background: var(--accent);
   transform-origin: left center;
   transform: scaleX(var(--scroll-p, 0));
-  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes nav-scroll-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .nav-progress-bar {
+    animation: nav-scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
 }
 
 .nav-bar {
@@ -154,6 +169,33 @@
   cursor: pointer;
 }
 
+.menu-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 180ms ease-out,
+    opacity 180ms ease-out;
+}
+
+.menu-toggle[aria-expanded='true'] .menu-bar-top {
+  transform: translateY(5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-bar-mid {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-bar-bot {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-bar {
+    transition: none;
+  }
+}
+
 .mobile-drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -163,7 +205,7 @@
   justify-content: flex-end;
 }
 
-/* Full-screen Paper sheet on phone with large Instrument Serif links */
+/* Full-screen Paper sheet on phone with large Montserrat links */
 .mobile-drawer {
   width: 100%;
   height: 100%;
@@ -239,12 +281,12 @@
 }
 
 .poster-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
-  color: var(--cream);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--bg-white);
   margin-bottom: var(--space-3);
 }
 
@@ -340,6 +382,37 @@
 
 .footer-link-list a:hover {
   color: var(--accent-text);
+}
+
+.footer-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-5);
+}
+
+.footer-col-clean {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-wordmark-wrap {
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+  padding-top: var(--space-4);
+  background: var(--bg-white);
+}
+
+.footer-wordmark {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(3rem, 15vw, 14rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--text-ink);
+  transform: translateY(15%);
+  user-select: none;
 }
 
 .footer-judges {

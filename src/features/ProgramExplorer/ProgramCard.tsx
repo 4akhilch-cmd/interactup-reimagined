@@ -39,6 +39,36 @@ function CardMedia({ program }: { readonly program: Program }): ReactElement {
   );
 }
 
+const CARD_TRANSITION = { duration: 0.22, ease: 'easeOut' } as const;
+const INSTANT_TRANSITION = { duration: 0 } as const;
+const ENTER_INITIAL = { opacity: 0, scale: 0.98 } as const;
+const REST_STATE = { opacity: 1, scale: 1 } as const;
+const EXIT_ANIMATED = { opacity: 0, scale: 0.96 } as const;
+const EXIT_INSTANT = { opacity: 0 } as const;
+
+function CardFoot({ program }: { readonly program: Program }): ReactElement {
+  return (
+    <div className="pe-card-foot">
+      <div className="pe-audiences">
+        {program.audiences.map((aud) => (
+          <span key={aud} className="pe-tag">
+            {AUDIENCE_LABELS[aud]}
+          </span>
+        ))}
+      </div>
+      <a
+        className="pe-cta"
+        href={program.cta.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${program.cta.label} for ${program.name}`}
+      >
+        {program.cta.label}
+      </a>
+    </div>
+  );
+}
+
 /**
  * Renders one InteractUp programme card with visual header, audience tags and external apply CTA.
  * @param props - Programme data and layout animation flag.
@@ -46,7 +76,15 @@ function CardMedia({ program }: { readonly program: Program }): ReactElement {
  */
 export function ProgramCard({ program, animateLayout }: ProgramCardProps): ReactElement {
   return (
-    <motion.article layout={animateLayout} className="pe-card">
+    <motion.article
+      layout={animateLayout}
+      initial={animateLayout ? ENTER_INITIAL : false}
+      animate={REST_STATE}
+      exit={animateLayout ? EXIT_ANIMATED : EXIT_INSTANT}
+      transition={animateLayout ? CARD_TRANSITION : INSTANT_TRANSITION}
+      className="pe-card"
+      data-track={program.track}
+    >
       <CardMedia program={program} />
       <div className="pe-card-body">
         <span className="pe-card-track">{getTrackLabel(program.track)}</span>
@@ -59,24 +97,7 @@ export function ProgramCard({ program, animateLayout }: ProgramCardProps): React
           <p className="pe-card-kicker">{program.kicker}</p>
         </div>
         <p className="pe-card-summary">{program.summary}</p>
-        <div className="pe-card-foot">
-          <div className="pe-audiences">
-            {program.audiences.map((aud) => (
-              <span key={aud} className="pe-tag">
-                {AUDIENCE_LABELS[aud]}
-              </span>
-            ))}
-          </div>
-          <a
-            className="pe-cta"
-            href={program.cta.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${program.cta.label} for ${program.name}`}
-          >
-            {program.cta.label}
-          </a>
-        </div>
+        <CardFoot program={program} />
       </div>
     </motion.article>
   );

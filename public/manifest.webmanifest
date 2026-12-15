@@ -4,8 +4,8 @@
   "description": "A 100% free global public speaking and leadership community for students, colleges, companies and founders.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3eee4",
-  "theme_color": "#f3eee4",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F172A",
   "icons": [
     {
       "src": "/favicon.svg",

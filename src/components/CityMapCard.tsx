@@ -8,6 +8,8 @@ import { useEffect, useRef, type ReactElement, type RefObject } from 'react';
 import { LINKS } from '../content/links';
 import { COMPETITIONS, PROGRAMS } from '../content/programs';
 import type { SvgCityPoint } from '../scene/indiaOutline';
+import { getHubDisplayName } from './india-map-arcs';
+import { useUiLang } from './useUiLang';
 
 const FEATURED_PROGRAM_IDS = new Set(['core', 'fluency', 'live-projects', 'blueprint']);
 const PAN_INDIA_PROGRAMS = PROGRAMS.filter((p) => FEATURED_PROGRAM_IDS.has(p.id));
@@ -31,11 +33,11 @@ function useEscapeClose(onClose: () => void): void {
   }, [onClose]);
 }
 
-function CitySheetLists(): ReactElement {
+function CitySheetLists({ hi }: { readonly hi: boolean }): ReactElement {
   return (
     <div className="city-sheet-lists">
       <div>
-        <p className="city-sheet-subhead">Pan-India programmes</p>
+        <p className="city-sheet-subhead">{hi ? 'अखिल भारतीय प्रोग्राम्स' : 'Pan-India programmes'}</p>
         <ul className="city-sheet-list">
           {PAN_INDIA_PROGRAMS.map((p) => (
             <li key={p.id}>{p.name}</li>
@@ -43,7 +45,7 @@ function CitySheetLists(): ReactElement {
         </ul>
       </div>
       <div>
-        <p className="city-sheet-subhead">Open on Unstop</p>
+        <p className="city-sheet-subhead">{hi ? 'Unstop पर खुला' : 'Open on Unstop'}</p>
         <ul className="city-sheet-list">
           {OPEN_COMPETITIONS.map((c) => (
             <li key={c.name}>{c.name}</li>
@@ -56,17 +58,21 @@ function CitySheetLists(): ReactElement {
 
 function CitySheetHeader({
   cityName,
+  hi,
   closeRef,
   onClose,
 }: {
   readonly cityName: string;
+  readonly hi: boolean;
   readonly closeRef: RefObject<HTMLButtonElement | null>;
   readonly onClose: () => void;
 }): ReactElement {
   return (
     <div className="city-sheet-head">
       <div>
-        <p className="card-index">Open to members across India</p>
+        <p className="card-index">
+          {hi ? 'पूरे भारत के सदस्यों के लिए खुला' : 'Open to members across India'}
+        </p>
         <h3 id="city-sheet-title" className="city-sheet-title">
           {cityName}
         </h3>
@@ -75,7 +81,7 @@ function CitySheetHeader({
         ref={closeRef}
         type="button"
         className="city-sheet-close"
-        aria-label={`Close ${cityName} details`}
+        aria-label={hi ? `${cityName} विवरण बंद करें` : `Close ${cityName} details`}
         onClick={onClose}
       >
         ✕
@@ -90,6 +96,9 @@ function CitySheetHeader({
  * @returns The city dialog backdrop and paper card.
  */
 export function CityMapCard({ hub, onClose }: CityMapCardProps): ReactElement {
+  const { lang } = useUiLang();
+  const hi = lang === 'hi';
+  const cityName = getHubDisplayName(hub.name, lang);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEscapeClose(onClose);
 
@@ -108,19 +117,20 @@ export function CityMapCard({ hub, onClose }: CityMapCardProps): ReactElement {
       }}
     >
       <div className="paper-card city-sheet-card">
-        <CitySheetHeader cityName={hub.name} closeRef={closeRef} onClose={onClose} />
+        <CitySheetHeader cityName={cityName} hi={hi} closeRef={closeRef} onClose={onClose} />
         <p className="city-sheet-note">
-          Every InteractUp programme and Unstop competition is open to members across India,
-          including {hub.name}.
+          {hi
+            ? `हर InteractUp प्रोग्राम और Unstop प्रतियोगिता ${cityName} सहित पूरे भारत के सदस्यों के लिए खुली है।`
+            : `Every InteractUp programme and Unstop competition is open to members across India, including ${hub.name}.`}
         </p>
-        <CitySheetLists />
+        <CitySheetLists hi={hi} />
         <a
           className="btn btn-ink city-sheet-cta"
           href={LINKS.whatsappCommunity}
           target="_blank"
           rel="noopener noreferrer"
         >
-          Join the community
+          {hi ? 'कम्युनिटी से जुड़ें' : 'Join the community'}
         </a>
       </div>
     </div>
