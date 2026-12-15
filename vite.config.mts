@@ -82,6 +82,7 @@ function localApiPlugin(mode: string): Plugin {
 
 const HERO_PRELOAD_FONTS = [
   'anton-latin-400-normal',
+  'instrument-serif-latin-400-normal',
   'instrument-serif-latin-400-italic',
   'inter-tight-latin-400-normal',
 ] as const;

@@ -4,7 +4,7 @@
  * compact Audience Lens pill strip, dynamically ordered inline sections,
  * FAQ, and Footer (Poster Band #3).
  */
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { LazyFaqSection, LensBand, OrderedSections } from './components/AppSections';
 import { AUDIENCE_SECTION_ORDER, DEFAULT_SECTION_ORDER } from './components/AudienceLens';
 import { Footer } from './components/Footer';
@@ -84,9 +84,42 @@ function MainContent({
   );
 }
 
+const HASH_PARENT_SECTION: Readonly<Record<string, string>> = {
+  'campus-enquiry': 'colleges',
+  'starter-kit': 'colleges',
+  brief: 'partners',
+  'brief-builder-anchor': 'partners',
+  quiz: 'programmes',
+  circle: 'programmes',
+  founders: 'competitions',
+  ladder: 'competitions',
+  'booth-sample': 'booth',
+};
+
+function useDeepLinkScroll(): void {
+  useEffect(() => {
+    const jump = (): void => {
+      const hash = window.location.hash.replace(/^#/, '');
+      const parentId = HASH_PARENT_SECTION[hash];
+      if (!parentId) return;
+      const parent = document.getElementById(parentId);
+      if (parent && typeof parent.scrollIntoView === 'function') {
+        parent.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+      window.dispatchEvent(new CustomEvent('iu:open-disclosure', { detail: hash }));
+    };
+    jump();
+    window.addEventListener('hashchange', jump);
+    return () => {
+      window.removeEventListener('hashchange', jump);
+    };
+  }, []);
+}
+
 function AppShell(): ReactElement {
   const { audience, setAudience } = useAudience();
   const { tour, start, next, prev, close } = useTourControls();
+  useDeepLinkScroll();
   const order = audience ? AUDIENCE_SECTION_ORDER[audience] : DEFAULT_SECTION_ORDER;
   const reset = (): void => {
     setAudience(null);

@@ -159,6 +159,8 @@ export function LensBand({
   readonly audience: ReturnType<typeof useAudience>['audience'];
   readonly setAudience: ReturnType<typeof useAudience>['setAudience'];
 }): ReactElement {
+  const { lang } = useUiLang();
+  const hi = lang === 'hi';
   return (
     <section id="lens" className="lens-band" aria-labelledby="lens-heading">
       <div className="container lens-band-inner">
@@ -166,10 +168,14 @@ export function LensBand({
         {audience === null || audience === 'student' ? (
           <DisclosureDrawer
             id="member-benefits"
-            kicker="For students & members · 100% Free"
-            title="What you get as a member"
-            teaser="Weekly speaking practice, competitions, live projects, internships & 4 more free perks."
-            openLabel="See all 8 perks →"
+            kicker={hi ? 'छात्रों और सदस्यों के लिए · 100% फ्री' : 'For students & members · 100% Free'}
+            title={hi ? 'सदस्य बनने पर आपको क्या मिलता है' : 'What you get as a member'}
+            teaser={
+              hi
+                ? 'साप्ताहिक बोलने का अभ्यास, प्रतियोगिताएं, लाइव प्रोजेक्ट्स, इंटर्नशिप और 4 अन्य लाभ।'
+                : 'Weekly speaking practice, competitions, live projects, internships & 4 more free perks.'
+            }
+            openLabel={hi ? 'सभी 8 लाभ देखें →' : 'See all 8 perks →'}
           >
             <MemberBenefits />
           </DisclosureDrawer>

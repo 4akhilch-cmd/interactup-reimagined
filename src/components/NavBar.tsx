@@ -16,15 +16,12 @@ export interface NavItem {
   readonly label: string;
 }
 
-/** Primary section navigation items in default page order. */
+/** Primary 5-link navigation items (For You, Competitions & Founders live in ⌘K and footer). */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { href: '#lens', label: 'For You' },
   { href: '#booth', label: 'Speak Booth' },
   { href: '#programmes', label: 'Programmes' },
-  { href: '#competitions', label: 'Competitions' },
   { href: '#colleges', label: 'Colleges' },
   { href: '#partners', label: 'Partners' },
-  { href: '#founders', label: 'Founders' },
   { href: '#join', label: 'Join' },
 ];
 
@@ -84,9 +81,7 @@ function useDrawerTrap(
 function BrandBadge(): ReactElement {
   return (
     <>
-      <span className="brand-mark" aria-hidden="true">
-        IU
-      </span>
+      <span className="brand-mark" aria-hidden="true">IU</span>
       <span>InteractUp</span>
     </>
   );
@@ -120,7 +115,6 @@ function MobileDrawer({ open, onClose }: MobileDrawerProps): ReactElement | null
   const drawerRef = useRef<HTMLDivElement>(null);
   useDrawerTrap(open, drawerRef, onClose);
   if (!open) return null;
-
   return (
     <div
       className="mobile-drawer-backdrop"
@@ -231,9 +225,14 @@ function DesktopNavLinks({ activeId }: { readonly activeId: string }): ReactElem
     <ul className="nav-links">
       {NAV_ITEMS.map((item) => {
         const current = activeId === item.href.slice(1);
+        const isJoin = item.href === '#join';
         return (
           <li key={item.href}>
-            <a href={item.href} aria-current={current ? 'true' : undefined}>
+            <a
+              href={item.href}
+              className={isJoin ? 'btn btn-ink nav-join-pill' : undefined}
+              aria-current={current ? 'true' : undefined}
+            >
               {t.nav[item.href] ?? item.label}
             </a>
           </li>

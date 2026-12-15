@@ -8,6 +8,7 @@ import { useUiLang } from '../../components/useUiLang';
 import { BOOTH_CHROME } from '../../content/i18n-extra';
 import { resolveBoothLanguage } from '../../core/booth-lang';
 import { useSpeechSession, type SpeechSessionState } from '../../hooks/useSpeechSession';
+import { createLazyFeature } from '../LazyFeature';
 import { DebateDuo } from './DebateDuo';
 import { LanguagePicker } from './LanguagePicker';
 import { MockInterview } from './MockInterview';
@@ -205,6 +206,12 @@ function renderModeBody(mode: BoothMode, session: SpeechSessionState): ReactElem
   return <BoothWorkspace session={session} />;
 }
 
+const LazyOnStageGallery = createLazyFeature(
+  async () => ({ default: (await import('../OnStageGallery/OnStageGallery')).OnStageGallery }),
+  'lf-skel-brief',
+  'Loading event posters…',
+);
+
 /**
  * Interactive Speak Booth feature with zero required props.
  * @returns The Speak Booth experience.
@@ -235,6 +242,7 @@ export function SpeakBooth(): ReactElement {
         {renderModeBody(mode, session)}
       </div>
       <p className="sb-privacy">{chrome.privacy}</p>
+      <LazyOnStageGallery />
     </div>
   );
 }

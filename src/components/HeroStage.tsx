@@ -1,15 +1,15 @@
 /**
  * @module components/HeroStage
- * Editorial "Paper" hero: official Survey of India ink-line map on the right
- * (top on phone), full-quote sub-line, Instrument Serif "Start to be great."
- * headline with vermilion italic emphasis, ink pill CTA + underlined booth
- * link, followed by Poster Band #1 (StatsTicker).
+ * Executive "Paper + Poster" hero: mono quote eyebrow, monumental Instrument Serif
+ * "Start to be great." headline, exactly 2 CTAs (ink pill + outline pill), verified
+ * mono trust line, quiet mono utility row (60-s tour + /judge), and an offset 3-photo
+ * poster collage of real InteractUp speakers (2-photo horizontal strip on phone),
+ * followed by Poster Band #1 (StatsTicker + interactive "Where we meet" India map).
  */
 import type { ReactElement } from 'react';
 import { HERO_SUBLINES_HI } from '../content/i18n-extra';
 import { LINKS } from '../content/links';
 import type { Audience } from '../content/programs';
-import { IndiaLineMap } from './IndiaLineMap';
 import { StatsTicker } from './StatsTicker';
 import { useUiLang } from './useUiLang';
 
@@ -25,36 +25,100 @@ export const AUDIENCE_SUBLINES: Readonly<Record<Audience, string>> = {
     'Prototype in Blueprint Syndicate, pitch in Start-Up Group and find peers in Connect Circle.',
 };
 
+interface StagePhoto {
+  readonly src: string;
+  readonly alt: string;
+  readonly caption: string;
+  readonly className: string;
+  readonly priority?: boolean;
+}
+
+const STAGE_PHOTOS: readonly StagePhoto[] = [
+  {
+    src: '/moments/moment-01-640.webp',
+    alt: 'InteractUp student speaking into a microphone at a podium before an audience and panel',
+    caption: 'Live Stage · Core',
+    className: 'hero-frame hero-frame-1',
+    priority: true,
+  },
+  {
+    src: '/moments/moment-02-640.webp',
+    alt: 'InteractUp speaker leading an interactive campus circle session with a clip-on mic',
+    caption: 'Fluency Circle',
+    className: 'hero-frame hero-frame-2',
+  },
+  {
+    src: '/moments/moment-03-640.webp',
+    alt: 'InteractUp Theatre Group members performing live on a lit auditorium stage',
+    caption: 'Theatre Stage',
+    className: 'hero-frame hero-frame-3',
+  },
+];
+
 /** Props for {@link HeroStage}. */
 export interface HeroStageProps {
   readonly audience?: Audience | null;
   readonly onStartTour?: () => void;
 }
 
-function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): ReactElement {
-  const { t } = useUiLang();
+function HeroCollage(): ReactElement {
   return (
-    <div className="hero-actions">
-      <a
-        className="btn btn-ink hero-primary-cta"
-        href={LINKS.whatsappCommunity}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {t.heroCtaJoin}
-      </a>
-      <a className="link-underlined hero-secondary-link" href="#booth">
-        {t.heroCtaBooth}
-      </a>
-      {onStartTour ? (
-        <button type="button" className="btn btn-secondary hero-tour-btn" onClick={onStartTour}>
-          {t.heroCtaTour}
-        </button>
-      ) : null}
-      <a className="btn btn-outline hero-judge-pill" href="/judge">
-        Judging? Start here →
-      </a>
+    <div className="hero-collage" aria-label="InteractUp speakers on real stages">
+      {STAGE_PHOTOS.map((photo) => (
+        <figure key={photo.src} className={photo.className}>
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={640}
+            height={361}
+            decoding="async"
+            fetchPriority={photo.priority ? 'high' : undefined}
+            loading={photo.priority ? 'eager' : 'lazy'}
+          />
+          <figcaption className="hero-frame-cap">{photo.caption}</figcaption>
+        </figure>
+      ))}
     </div>
+  );
+}
+
+function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): ReactElement {
+  const { lang, t } = useUiLang();
+  const hi = lang === 'hi';
+  return (
+    <>
+      <div className="hero-actions">
+        <a
+          className="btn btn-ink hero-primary-cta"
+          href={LINKS.whatsappCommunity}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t.heroCtaJoin}
+        </a>
+        <a className="btn btn-outline hero-secondary-cta" href="#booth">
+          {hi ? 'स्पीक बूथ आज़माएं · 30 सेकंड' : 'Try the Speak Booth · 30 s'}
+        </a>
+      </div>
+      <p className="hero-trust">
+        {hi
+          ? '6,000+ सदस्य · 45+ कैंपस चैप्टर्स · 13 प्रोग्राम्स · 100% फ्री'
+          : '6,000+ members · 45+ campus chapters · 13 programmes · 100% free'}
+      </p>
+      <div className="hero-utility">
+        {onStartTour ? (
+          <>
+            <button type="button" className="hero-utility-link" onClick={onStartTour}>
+              {t.heroCtaTour}
+            </button>
+            <span aria-hidden="true">·</span>
+          </>
+        ) : null}
+        <a className="hero-utility-link" href="/judge">
+          {hi ? 'जज कर रहे हैं? यहाँ शुरू करें →' : 'Judging? Start here →'}
+        </a>
+      </div>
+    </>
   );
 }
 
@@ -64,7 +128,7 @@ function resolveHeroLede(audience: Audience | null, lang: 'en' | 'hi', fallback:
 }
 
 /**
- * Renders the `#stage` Paper hero and the first green/marigold Poster stats band.
+ * Renders the `#stage` executive poster hero and Poster Band #1 (Stats + India map).
  * @param props Optional active audience to tailor the lede copy and tour trigger.
  * @returns The hero section and stats poster band.
  */
@@ -77,11 +141,7 @@ export function HeroStage({ audience = null, onStartTour }: HeroStageProps = {})
       <section id="stage" className="hero-stage" aria-labelledby="stage-heading">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="kicker hero-kicker">
-              <span>{t.heroKickerMain}</span>
-              <span className="hero-kicker-break">{t.heroKickerSub}</span>
-            </p>
-            <p className="hero-quote">{t.heroQuote}</p>
+            <p className="kicker hero-quote-eyebrow">{t.heroQuote}</p>
             <h1 id="stage-heading" className="hero-headline">
               {t.heroTitleLead} <em className="hero-italic">{t.heroTitleAccent}</em>
             </h1>
@@ -89,7 +149,7 @@ export function HeroStage({ audience = null, onStartTour }: HeroStageProps = {})
             <HeroActions onStartTour={onStartTour} />
           </div>
           <div className="hero-art">
-            <IndiaLineMap interactive />
+            <HeroCollage />
           </div>
         </div>
       </section>

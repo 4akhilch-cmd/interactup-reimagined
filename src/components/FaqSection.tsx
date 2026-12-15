@@ -47,6 +47,13 @@ function FaqRow({ item, idx, expanded, question, answer, onToggle }: FaqRowProps
   );
 }
 
+function faqMoreLabel(showAll: boolean, lang: 'en' | 'hi'): string {
+  if (showAll) return lang === 'hi' ? 'कम सवाल दिखाएं' : 'Show fewer questions';
+  return lang === 'hi'
+    ? `सभी ${String(FAQ_ITEMS.length)} सवाल देखें →`
+    : `See all ${String(FAQ_ITEMS.length)} questions →`;
+}
+
 /**
  * Renders the accessible `#faq` accordion list (top 4 shown initially, expandable to all).
  * @returns The FAQ accordion list element.
@@ -81,7 +88,7 @@ export function FaqSection(): ReactElement {
             setShowAll((prev) => !prev);
           }}
         >
-          {showAll ? 'Show fewer questions' : `See all ${String(FAQ_ITEMS.length)} questions →`}
+          {faqMoreLabel(showAll, lang)}
         </button>
       ) : null}
     </div>

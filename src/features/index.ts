@@ -50,3 +50,10 @@ export const BulletinStrip = createLazyFeature(
   'lf-skel-none',
   'Loading bulletin…',
 );
+
+/** Lazy-loaded horizontal proof strip of real InteractUp event posters. */
+export const OnStageGallery = createLazyFeature(
+  async () => ({ default: (await import('./OnStageGallery/OnStageGallery')).OnStageGallery }),
+  SKEL_BRIEF,
+  'Loading event posters…',
+);

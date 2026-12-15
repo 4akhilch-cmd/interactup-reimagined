@@ -282,11 +282,13 @@ test('/judge at 390px passes WCAG 2.2 AA, loads all 6 targets with 200 & 0 error
     const link = page.locator(`[data-step-link="${String(step)}"]`);
     const href = await link.getAttribute('href');
     expect(href).toBeTruthy();
-    const [res] = await Promise.all([
-      page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-      link.click(),
-    ]);
-    expect(res?.status(), `step ${String(step)} status (${href ?? ''})`).toBe(200);
+    const resPromise = page.waitForResponse(
+      (r) => r.request().isNavigationRequest() && r.status() < 400,
+    );
+    await link.click();
+    const res = await resPromise;
+    await page.waitForLoadState('domcontentloaded');
+    expect(res.status(), `step ${String(step)} status (${href ?? ''})`).toBe(200);
     expect(errors, `step ${String(step)} console errors`).toEqual([]);
 
     page.off('pageerror', onError);
@@ -296,4 +298,32 @@ test('/judge at 390px passes WCAG 2.2 AA, loads all 6 targets with 200 & 0 error
   }
 
   await expect(page.locator('#jg-progress-text')).toHaveText('6 of 6 checked');
+});
+
+test('phone hero at 375x812 fits h1, both CTAs, and trust line above the fold', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.waitForSelector('#stage-heading');
+
+  const boxes = await page.evaluate(() => {
+    const bottomOf = (sel: string): number => {
+      const el = document.querySelector(sel);
+      return el ? Math.round(el.getBoundingClientRect().bottom) : 9999;
+    };
+    return {
+      h1: bottomOf('#stage-heading'),
+      cta1: bottomOf('.hero-primary-cta'),
+      cta2: bottomOf('.hero-secondary-cta'),
+      trust: bottomOf('.hero-trust'),
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  });
+
+  expect(boxes.overflow).toBeLessThanOrEqual(1);
+  expect(boxes.h1).toBeLessThanOrEqual(812);
+  expect(boxes.cta1).toBeLessThanOrEqual(812);
+  expect(boxes.cta2).toBeLessThanOrEqual(812);
+  expect(boxes.trust).toBeLessThanOrEqual(812);
 });

@@ -143,18 +143,22 @@ function JoinPosterBanner(): ReactElement {
 }
 
 function FooterJudgeRow(): ReactElement {
+  const { lang } = useUiLang();
+  const hi = lang === 'hi';
   return (
     <div className="footer-judges" aria-label="For judges and InteractUp staff">
-      <span className="footer-judges-label">For judges &amp; InteractUp staff:</span>
-      <a href="/judge">60s judge guide</a>
+      <span className="footer-judges-label">
+        {hi ? 'जजों और InteractUp टीम के लिए:' : 'For judges & InteractUp staff:'}
+      </span>
+      <a href="/judge">{hi ? '60-सेकंड जज गाइड' : '60s judge guide'}</a>
       <span aria-hidden="true">·</span>
-      <a href="/case-study">Case study</a>
+      <a href="/case-study">{hi ? 'केस स्टडी' : 'Case study'}</a>
       <span aria-hidden="true">·</span>
-      <a href="/ops">Ops console</a>
+      <a href="/ops">{hi ? 'ऑप्स कंसोल' : 'Ops console'}</a>
       <span aria-hidden="true">·</span>
-      <a href="/verify">Verify a scorecard</a>
+      <a href="/verify">{hi ? 'स्कोरकार्ड सत्यापित करें' : 'Verify a scorecard'}</a>
       <span aria-hidden="true">·</span>
-      <a href="/api/health">System health</a>
+      <a href="/api/health">{hi ? 'सिस्टम स्थिति' : 'System health'}</a>
     </div>
   );
 }
@@ -164,16 +168,22 @@ function FooterJudgeRow(): ReactElement {
  * @returns The footer landmark element.
  */
 export function Footer(): ReactElement {
+  const { lang } = useUiLang();
+  const hi = lang === 'hi';
   return (
     <footer id="join" className="site-footer" aria-labelledby="join-heading">
       <JoinPosterBanner />
       <div className="container footer-portal">
         <DisclosureDrawer
           id="portal"
-          kicker="All 14 Official Forms & Socials"
-          title="Application & Community Portal"
-          teaser="Direct links to WhatsApp communities, speaking forms, theatre, careers & founder tracks."
-          openLabel="Open all 14 links →"
+          kicker={hi ? 'सभी 14 आधिकारिक फ़ॉर्म और सोशल' : 'All 14 Official Forms & Socials'}
+          title={hi ? 'आवेदन और कम्युनिटी पोर्टल' : 'Application & Community Portal'}
+          teaser={
+            hi
+              ? 'WhatsApp कम्युनिटी, स्पीकिंग फ़ॉर्म, थिएटर, करियर और फाउंडर लिंक।'
+              : 'Direct links to WhatsApp communities, speaking forms, theatre, careers & founder tracks.'
+          }
+          openLabel={hi ? 'सभी 14 लिंक खोलें →' : 'Open all 14 links →'}
         >
           <div className="footer-grid">
             {PORTAL_GROUPS.map((group) => (

@@ -273,7 +273,7 @@ describe('<HeroStage />', () => {
       LINKS.whatsappCommunity,
     );
     expect(
-      screen.getByRole('link', { name: /Test your speaking in 30 s/i }).getAttribute('href'),
+      screen.getByRole('link', { name: /Try the Speak Booth · 30 s/i }).getAttribute('href'),
     ).toBe('#booth');
 
     rerender(<HeroStage audience="company" />);

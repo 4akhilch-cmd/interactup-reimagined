@@ -130,6 +130,7 @@ export function FindTriggerButton({
       ref={btnRef}
       type="button"
       className="find-trigger"
+      title="Find anything (⌘K)"
       aria-label="Find anything (Command K)"
       onClick={onClick}
     >
@@ -137,8 +138,6 @@ export function FindTriggerButton({
         <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="2" />
         <path d="M13.5 13.5L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="find-trigger-label">Find</span>
-      <kbd className="find-trigger-kbd">⌘K</kbd>
     </button>
   );
 }

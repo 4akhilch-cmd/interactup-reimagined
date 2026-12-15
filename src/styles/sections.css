@@ -812,44 +812,8 @@
   padding: 0;
 }
 
-/* Mobile vertical-rhythm diet (<= 6,500 px at 375x812 after full scroll) */
+/* Mobile layout polish (preserves unified section rhythm & type scale) */
 @media (max-width: 47.99rem) {
-  .hero-stage {
-    padding-block: var(--space-2) var(--space-3);
-  }
-
-  .india-map-wrap {
-    max-width: min(220px, 26svh);
-  }
-
-  .stats-band {
-    padding-block: var(--space-4);
-  }
-
-  .section {
-    padding-block: var(--space-3);
-  }
-
-  .kicker,
-  .poster-kicker {
-    padding-top: 0.3rem;
-    margin-bottom: var(--space-1);
-  }
-
-  .section-header {
-    margin-bottom: var(--space-2);
-  }
-
-  .section-title {
-    font-size: clamp(1.7rem, 5.8vw, 2.1rem);
-    margin-bottom: var(--space-1);
-  }
-
-  .section-intro {
-    font-size: var(--text-sm);
-    margin: 0;
-  }
-
   .lens-band {
     padding-block: var(--space-2);
   }

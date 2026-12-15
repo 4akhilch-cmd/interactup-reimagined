@@ -99,7 +99,7 @@ async function installHindiSpeechMock(page: Page): Promise<void> {
   });
 }
 
-async function glideTo(page: Page, selector: string, pauseMs = 1300): Promise<void> {
+async function glideTo(page: Page, selector: string, pauseMs = 1200): Promise<void> {
   const loc = page.locator(selector).first();
   if ((await loc.count()) === 0) return;
   await loc.evaluate((el) => {
@@ -108,7 +108,7 @@ async function glideTo(page: Page, selector: string, pauseMs = 1300): Promise<vo
   await page.waitForTimeout(pauseMs);
 }
 
-async function tapAndPause(page: Page, locator: Locator, pauseMs = 1200): Promise<void> {
+async function tapAndPause(page: Page, locator: Locator, pauseMs = 1100): Promise<void> {
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (box) {
@@ -118,11 +118,19 @@ async function tapAndPause(page: Page, locator: Locator, pauseMs = 1200): Promis
   await page.waitForTimeout(pauseMs);
 }
 
-async function playOpeningSampleAndTour(page: Page, mark: MarkFn): Promise<void> {
-  // Beat 1: Mic-free 25-second sample speech on phone/desktop (so any judge sees the booth work)
-  mark(1, '1 · Mic-free 25s sample in Speak Booth');
-  await page.waitForTimeout(900);
-  await glideTo(page, '#booth', 1200);
+async function playJudgeAndSampleBeats(page: Page, mark: MarkFn): Promise<void> {
+  // Beat 1: /judge checklist ("0 of 6")
+  mark(1, '1 · Judge checklist (/judge · 0 of 6)');
+  await page.goto(`${LIVE_URL}/judge`, { waitUntil: 'load' });
+  await installCursorHighlight(page);
+  await page.waitForTimeout(2600);
+
+  // Beat 2: Step 2 — Mic-free 25-second sample in Speak Booth
+  mark(2, '2 · Mic-free 25s Speak Booth sample');
+  await page.goto(LIVE_URL, { waitUntil: 'load' });
+  await page.waitForSelector('#stage-heading');
+  await installCursorHighlight(page);
+  await glideTo(page, '#booth', 1100);
   const booth = page.locator('#booth');
   const sampleBtn = booth.getByRole('button', { name: /No mic\? Try a 25-second sample/i }).first();
   await expect(sampleBtn).toBeVisible({ timeout: 12_000 });
@@ -130,8 +138,8 @@ async function playOpeningSampleAndTour(page: Page, mark: MarkFn): Promise<void>
   await expect(booth.getByText('out of 100', { exact: true })).toBeVisible({ timeout: 12_000 });
   await page.waitForTimeout(1800);
 
-  // Beat 2: Practice Scorecard + /verify
-  mark(2, '2 · Practice Scorecard & /verify');
+  // Beat 3: Step 3 — Practice Scorecard + /verify + multilingual Hindi PNG share card
+  mark(3, '3 · Practice Scorecard, /verify & हिन्दी PNG');
   const certInput = booth.locator('#sb-cert-name');
   if ((await certInput.count()) > 0) {
     await certInput.scrollIntoViewIfNeeded();
@@ -151,139 +159,119 @@ async function playOpeningSampleAndTour(page: Page, mark: MarkFn): Promise<void>
       }
     }
   }
-
-  // Beat 3: WhatsApp preview (multilingual Hindi PNG with Week 51 stage)
-  mark(3, '3 · Share card PNG (हिन्दी)');
   await page.goto(
     `${LIVE_URL}/api/card.png?topicId=stage-2&score=88&wpm=132&fillers=0&week=51&lang=hi-IN`,
     { waitUntil: 'load' },
   );
-  await page.waitForTimeout(2200);
+  await page.waitForTimeout(2100);
+}
 
+async function playHindiAndEcosystemBeats(page: Page, mark: MarkFn): Promise<void> {
   await page.goto(LIVE_URL, { waitUntil: 'load' });
   await page.waitForSelector('#stage-heading');
   await installCursorHighlight(page);
 
-  // Beat 4: Guided tour + official India map + Hindi toggle
-  mark(4, '4 · Tour, India map & Hindi UI');
-  const tourBtn = page.getByRole('button', { name: /60-s tour|Take the 60-s tour/i }).first();
-  if ((await tourBtn.count()) > 0) {
-    await tapAndPause(page, tourBtn, 1300);
-    const skipBtn = page.getByRole('button', { name: /Skip/i }).first();
-    if ((await skipBtn.count()) > 0) await tapAndPause(page, skipBtn, 700);
-  }
-  const delhiHub = page.getByRole('button', { name: /Delhi NCR/i }).first();
-  if ((await delhiHub.count()) > 0) {
-    await tapAndPause(page, delhiHub, 1500);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(600);
-  }
+  // Beat 4: Step 4 — Hindi UI toggle + India map + हिन्दी Speak Booth
+  mark(4, '4 · Hindi UI toggle & हिन्दी Booth');
   const hiBtn = page
     .locator('.site-header')
     .getByRole('button', { name: /हिन्दी \(Hindi\)/i })
     .first();
   if ((await hiBtn.count()) > 0) {
-    await tapAndPause(page, hiBtn, 1600);
-    const enBtn = page.locator('.site-header').getByRole('button', { name: 'English' }).first();
-    if ((await enBtn.count()) > 0) await tapAndPause(page, enBtn, 700);
+    await tapAndPause(page, hiBtn, 1700);
   }
-}
+  const delhiHub = page.getByRole('button', { name: /Delhi NCR/i }).first();
+  if ((await delhiHub.count()) > 0) {
+    await tapAndPause(page, delhiHub, 1400);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(600);
+  }
+  const enBtn = page.locator('.site-header').getByRole('button', { name: 'English' }).first();
+  if ((await enBtn.count()) > 0) await tapAndPause(page, enBtn, 700);
 
-async function playBoothModesBeats(page: Page, mark: MarkFn): Promise<void> {
-  // Beat 5: This week's stage + हिन्दी Speak Booth with waveform + insights & ladder
-  mark(5, "5 · This week's stage & हिन्दी Booth");
-  await glideTo(page, '#booth', 1200);
+  await glideTo(page, '#booth', 1100);
   const booth = page.locator('#booth');
   const weeklyBtn = booth.getByRole('button', { name: /Take this week's stage/i }).first();
-  if ((await weeklyBtn.count()) > 0) await tapAndPause(page, weeklyBtn, 1100);
+  if ((await weeklyBtn.count()) > 0) await tapAndPause(page, weeklyBtn, 1000);
   const hindiRadio = booth.getByRole('radio', { name: /Hindi/i });
   await expect(hindiRadio).toBeVisible({ timeout: 10_000 });
-  await tapAndPause(page, hindiRadio, 900);
+  await tapAndPause(page, hindiRadio, 800);
   await tapAndPause(page, booth.getByRole('button', { name: /Start 30s mic challenge/i }), 800);
   await expect(booth.getByRole('timer')).toBeVisible({ timeout: 8000 });
-  await page.waitForTimeout(2100);
-  await tapAndPause(page, booth.getByRole('button', { name: /Finish & score now/i }), 1300);
+  await page.waitForTimeout(2000);
+  await tapAndPause(page, booth.getByRole('button', { name: /Finish & score now/i }), 1200);
   await expect(booth.getByText('out of 100', { exact: true })).toBeVisible({ timeout: 10_000 });
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(1300);
 
-  // Beat 6: Debate Duo + Mock Interview
-  mark(6, '6 · Debate Duo & Mock Interview');
-  const debateTab = booth.getByRole('tab', { name: /Debate Duo/i });
-  await tapAndPause(page, debateTab, 1100);
+  // Beat 5: Debate Duo + Mock Interview + Programmes + ⌘K
+  mark(5, '5 · Debate Duo, Mock Interview & ⌘K');
+  await tapAndPause(page, booth.getByRole('tab', { name: /Debate Duo/i }), 900);
   const sampleDebate = booth.getByRole('button', { name: /No mic\? Try a sample debate/i }).first();
-  if ((await sampleDebate.count()) > 0) await tapAndPause(page, sampleDebate, 1400);
+  if ((await sampleDebate.count()) > 0) await tapAndPause(page, sampleDebate, 1300);
 
-  const interviewTab = booth.getByRole('tab', { name: /Mock Interview/i });
-  await tapAndPause(page, interviewTab, 1100);
+  await tapAndPause(page, booth.getByRole('tab', { name: /Mock Interview/i }), 900);
   const sampleIv = booth.getByRole('button', { name: /No mic\? Try a sample interview/i }).first();
-  if ((await sampleIv.count()) > 0) await tapAndPause(page, sampleIv, 1400);
-}
+  if ((await sampleIv.count()) > 0) await tapAndPause(page, sampleIv, 1300);
 
-async function playEcosystemAndOpsBeats(page: Page, isPhone: boolean, mark: MarkFn): Promise<void> {
-  // Beat 7: Programmes + ⌘K
-  mark(7, '7 · Programmes & ⌘K Find');
-  await glideTo(page, '#programmes', 1200);
-  const explorer = page.locator('#programmes');
-  await expect(explorer.getByRole('button', { name: 'Soft Skills & Stage' })).toBeVisible({
-    timeout: 12_000,
-  });
-  await tapAndPause(page, explorer.getByRole('button', { name: 'Soft Skills & Stage' }), 1100);
+  await glideTo(page, '#programmes', 1100);
   await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: /Find anything/i });
   if ((await dialog.count()) > 0) {
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(600);
     await dialog.getByRole('combobox').fill('Debate');
-    await page.waitForTimeout(1100);
+    await page.waitForTimeout(1000);
     await page.keyboard.press('Escape');
   }
+}
 
-  // Beat 8: Campus enquiry -> /ops.html ("This device" or Sheet) -> /handoff.html
-  mark(8, '8 · Campus enquiry → /ops → /handoff');
+async function playOpsAndHandoffBeats(page: Page, isPhone: boolean, mark: MarkFn): Promise<void> {
+  // Beat 6: Step 5 — Campus enquiry ("QA test – delete") -> /ops ("Connected — rows go to your Sheet")
+  mark(6, '6 · Campus enquiry → /ops live Sheet');
   await glideTo(page, '#colleges', 1100);
   const colleges = page.locator('#colleges');
   const campusName = colleges.getByLabel('Your name');
-  if ((await campusName.count()) > 0) {
-    await campusName.scrollIntoViewIfNeeded();
-    await campusName.fill('Dr. Meera Nair');
-    await colleges.getByLabel('Campus email').fill('meera@college.edu.in');
-    await colleges.getByLabel('College / institution').fill("St. Xavier's College");
-    await colleges.getByLabel('City').fill('Pune');
-    await colleges.getByLabel('What would you like to launch?').fill('Campus chapter & debates.');
-    await tapAndPause(
-      page,
-      colleges.getByRole('button', { name: /Request a campus chapter/i }),
-      1400,
-    );
-  }
+  await expect(campusName).toBeVisible({ timeout: 12_000 });
+  await campusName.scrollIntoViewIfNeeded();
+  await campusName.fill('QA test – delete');
+  await colleges.getByLabel('Campus email').fill('qa-test@interactup.in');
+  await colleges.getByLabel('College / institution').fill('QA Test College');
+  await colleges.getByLabel('City').fill('Pune');
+  await colleges.getByLabel('What would you like to launch?').fill('QA test – delete');
+  await tapAndPause(
+    page,
+    colleges.getByRole('button', { name: /Request a campus chapter/i }),
+    1800,
+  );
+
   await page.goto(`${LIVE_URL}/ops.html`, { waitUntil: 'load' });
-  await page.waitForTimeout(2400);
-  await page.goto(`${LIVE_URL}/handoff.html`, { waitUntil: 'load' });
-  await page.waitForTimeout(2400);
+  await page.waitForTimeout(2600);
 
-  // Beat 9: Partners + one-pager + chapter kit + case study
-  mark(9, '9 · Partners, Chapter Kit & Case Study');
+  // Beat 7: Phone app bar + Partner one-pager + Chapter Kit + Case Study
+  mark(7, '7 · Partners, Chapter Kit & Case Study');
   await page.goto(`${LIVE_URL}/partners.html`, { waitUntil: 'load' });
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(1500);
   await page.goto(`${LIVE_URL}/chapter-kit.html`, { waitUntil: 'load' });
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(1500);
   await page.goto(`${LIVE_URL}/case-study.html`, { waitUntil: 'load' });
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(1500);
 
-  // Beat 10: Phone app bar & Join
-  mark(10, '10 · Phone app bar & Join free');
-  await page.goto(LIVE_URL, { waitUntil: 'load' });
-  await installCursorHighlight(page);
   if (isPhone) {
+    await page.goto(LIVE_URL, { waitUntil: 'load' });
+    await installCursorHighlight(page);
     await page.evaluate(() => {
       window.scrollTo(0, 500);
     });
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(600);
     await page.evaluate(() => {
       window.scrollTo(0, 320);
     });
     await page.waitForTimeout(1400);
   }
-  await glideTo(page, '#join', 2200);
+
+  // Beat 8: End on /handoff
+  mark(8, '8 · Founder Handoff Kit (/handoff)');
+  await page.goto(`${LIVE_URL}/handoff.html`, { waitUntil: 'load' });
+  await page.waitForTimeout(2800);
 }
 
 async function runWalkthrough(page: Page, isPhone: boolean, marks: BeatMark[]): Promise<void> {
@@ -293,13 +281,9 @@ async function runWalkthrough(page: Page, isPhone: boolean, marks: BeatMark[]): 
   };
 
   await installHindiSpeechMock(page);
-  await page.goto(LIVE_URL, { waitUntil: 'load' });
-  await page.waitForSelector('#stage-heading');
-  await installCursorHighlight(page);
-
-  await playOpeningSampleAndTour(page, mark);
-  await playBoothModesBeats(page, mark);
-  await playEcosystemAndOpsBeats(page, isPhone, mark);
+  await playJudgeAndSampleBeats(page, mark);
+  await playHindiAndEcosystemBeats(page, mark);
+  await playOpsAndHandoffBeats(page, isPhone, mark);
 }
 
 async function recordVariant(
@@ -330,6 +314,31 @@ async function recordVariant(
     }
   }
 }
+
+test('record 3-second desktop hero opener (1440x900)', async ({ browser }) => {
+  test.setTimeout(60_000);
+  mkdirSync(VIDEO_DIR, { recursive: true });
+  const viewport = { width: 1440, height: 900 };
+  const context = await browser.newContext({
+    viewport,
+    recordVideo: { dir: VIDEO_DIR, size: viewport },
+  });
+  const page = await context.newPage();
+  const video = page.video();
+  await page.goto(LIVE_URL, { waitUntil: 'load' });
+  await page.waitForSelector('#stage-heading');
+  await page.waitForTimeout(3200);
+  await context.close();
+  if (video) {
+    const rawPath = await video.path();
+    await video.saveAs(`${VIDEO_DIR}/hero-opener-desktop.webm`);
+    try {
+      unlinkSync(rawPath);
+    } catch {
+      // Ignore if already removed
+    }
+  }
+});
 
 test('record phone walkthrough (412x915)', async ({ browser }) => {
   test.setTimeout(300_000);

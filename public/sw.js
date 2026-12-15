@@ -1,5 +1,5 @@
 /* Hand-written service worker for InteractUp (Paper + Poster PWA, no Workbox). */
-const CACHE_NAME = 'interactup-shell-v2';
+const CACHE_NAME = 'interactup-shell-v3';
 const PRECACHE_URLS = [
   '/',
   '/offline',
@@ -11,11 +11,22 @@ const PRECACHE_URLS = [
   '/favicon.svg',
 ];
 
+async function precacheClean(cache) {
+  await Promise.allSettled(
+    PRECACHE_URLS.map(async (u) => {
+      const res = await fetch(u, { redirect: 'follow' });
+      if (res.ok && !res.redirected) {
+        await cache.put(u, res);
+      }
+    }),
+  );
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u))))
+      .then((cache) => precacheClean(cache))
       .then(() => self.skipWaiting()),
   );
 });
@@ -43,11 +54,12 @@ self.addEventListener('fetch', (event) => {
   // Network-first for /api/*
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
-      fetch(request).catch(() =>
-        new Response(JSON.stringify({ ok: false, error: 'Offline' }), {
-          status: 503,
-          headers: { 'Content-Type': 'application/json; charset=utf-8' },
-        }),
+      fetch(request).catch(
+        () =>
+          new Response(JSON.stringify({ ok: false, error: 'Offline' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          }),
       ),
     );
     return;

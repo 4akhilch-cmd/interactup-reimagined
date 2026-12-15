@@ -5,6 +5,7 @@
  * while remaining 1-click reachable from ⌘K, anchors, and CTAs.
  */
 import { useEffect, useState, type ReactElement, type ReactNode } from 'react';
+import { useUiLang } from './useUiLang';
 
 /** Props for {@link DisclosureDrawer}. */
 export interface DisclosureDrawerProps {
@@ -109,12 +110,14 @@ export function DisclosureDrawer({
   title,
   teaser,
   openLabel,
-  closeLabel = 'Close',
+  closeLabel,
   defaultOpen = false,
   children,
 }: DisclosureDrawerProps): ReactElement {
+  const { lang } = useUiLang();
   const [open, toggle] = useDisclosureOpen(id, aliasIds, defaultOpen);
   const panelId = `${id}-panel`;
+  const resolvedClose = closeLabel ?? (lang === 'hi' ? 'बंद करें' : 'Close');
   return (
     <div id={id} className="paper-card disclosure-drawer">
       {aliasIds.map((alias) => (
@@ -126,7 +129,7 @@ export function DisclosureDrawer({
         teaser={teaser}
         open={open}
         panelId={panelId}
-        label={open ? closeLabel : openLabel}
+        label={open ? resolvedClose : openLabel}
         onToggle={toggle}
       />
       {open ? (

@@ -395,3 +395,35 @@ test('Founder Handoff Kit (/handoff/) returns 200, passes axe WCAG 2.2 AA, and h
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
   expect(axe.violations).toEqual([]);
 });
+
+test('Service worker activates cleanly with zero console errors across /, /judge, /ops, /handoff, /case-study', async ({
+  browser,
+  baseURL,
+}) => {
+  const origin = baseURL ?? 'http://127.0.0.1:4173';
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text());
+  });
+  page.on('pageerror', (err) => {
+    errors.push(err.message);
+  });
+
+  await page.goto(`${origin}/`, { waitUntil: 'load' });
+  const swReady = await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return false;
+    const reg = await navigator.serviceWorker.ready;
+    return Boolean(reg.active);
+  });
+  expect(swReady).toBe(true);
+
+  for (const route of ['/judge', '/ops', '/handoff', '/case-study']) {
+    const res = await page.goto(`${origin}${route}`, { waitUntil: 'load' });
+    expect(res?.status()).toBe(200);
+  }
+
+  expect(errors).toEqual([]);
+  await context.close();
+});
