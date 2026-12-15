@@ -11,6 +11,7 @@ export const CertificatePayloadSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD.'),
   score: z.number().int().min(0).max(100),
   streak: z.number().int().min(0).max(365),
+  week: z.number().int().min(1).max(53).optional(),
 });
 
 /** Validated certificate payload. */
@@ -35,6 +36,7 @@ export function canonicalCertMessage(p: CertificatePayload): string {
     date: p.date,
     score: p.score,
     streak: p.streak,
+    ...(p.week !== undefined ? { week: p.week } : {}),
   });
 }
 
@@ -73,10 +75,11 @@ export function buildLinkedInCertUrl(
   verifyUrl: string,
 ): string {
   const [year = '2026', month = '12'] = payload.date.split('-');
+  const weekSuffix = payload.week ? ` (Week ${String(payload.week)} stage)` : '';
   const title =
     payload.streak >= 3
-      ? `InteractUp Speak Booth — ${String(payload.streak)}-Day Practice Streak`
-      : 'InteractUp Speak Booth — Practice Record';
+      ? `InteractUp Speak Booth — ${String(payload.streak)}-Day Practice Streak${weekSuffix}`
+      : `InteractUp Speak Booth — Practice Record${weekSuffix}`;
   const qs = new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: title,
@@ -113,9 +116,10 @@ export function renderVerifyHtml(
   certId: string,
 ): string {
   const meta = verdictMeta(verdict);
+  const weekLine = payload?.week ? ` · Week ${String(payload.week)} stage` : '';
   const body = payload
     ? [
-        `<p class="vc-kicker">InteractUp Speak Booth · Practice Record</p>`,
+        `<p class="vc-kicker">InteractUp Speak Booth${weekLine} · Practice Record</p>`,
         `<h1 class="vc-name">${escapeHtml(payload.name)}</h1>`,
         `<p class="vc-stat">Best score: <strong>${String(payload.score)}/100</strong> · Streak: <strong>${String(payload.streak)} days</strong> · Recorded: <strong>${escapeHtml(payload.date)}</strong></p>`,
         `<p class="vc-id">Record ID: <code>${escapeHtml(certId)}</code></p>`,

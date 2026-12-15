@@ -12,6 +12,7 @@ const CardQuerySchema = z.object({
   wpm: z.coerce.number().optional(),
   fillers: z.coerce.number().optional(),
   streak: z.coerce.number().optional(),
+  week: z.coerce.number().optional(),
 });
 
 /** Validated, clamped score-card parameters. */
@@ -22,6 +23,7 @@ export interface CardParams {
   readonly wpm: number;
   readonly fillers: number;
   readonly streak?: number;
+  readonly week?: number;
 }
 
 const TOPIC_MAP = new Map(SPEAK_TOPICS.map((t) => [t.id, t]));
@@ -51,10 +53,12 @@ export function parseCardParams(searchParams: URLSearchParams): CardParams {
     wpm: searchParams.get('wpm') ?? undefined,
     fillers: searchParams.get('fillers') ?? undefined,
     streak: searchParams.get('streak') ?? undefined,
+    week: searchParams.get('week') ?? undefined,
   });
   const data = raw.success ? raw.data : {};
   const topic = resolveTopic(data.topicId);
   const streak = clampInt(data.streak, 0, 365, 0);
+  const week = clampInt(data.week, 0, 53, 0);
   return {
     topicId: topic.id,
     topicPrompt: topic.prompt,
@@ -62,6 +66,7 @@ export function parseCardParams(searchParams: URLSearchParams): CardParams {
     wpm: clampInt(data.wpm, 0, 350, 130),
     fillers: clampInt(data.fillers, 0, 100, 1),
     ...(streak >= 2 ? { streak } : {}),
+    ...(week >= 1 ? { week } : {}),
   };
 }
 
@@ -75,6 +80,9 @@ export function encodeCardToken(params: Omit<CardParams, 'topicPrompt'>): string
   };
   if (params.streak !== undefined && params.streak >= 2) {
     fields['streak'] = String(Math.min(365, Math.round(params.streak)));
+  }
+  if (params.week !== undefined && params.week >= 1) {
+    fields['week'] = String(Math.min(53, Math.round(params.week)));
   }
   return new URLSearchParams(fields).toString();
 }
@@ -113,7 +121,10 @@ export function renderSharePreviewHtml(params: CardParams, origin: string): stri
   const tokenQs = encodeCardToken(params);
   const pngUrl = `${cleanOrigin}/api/card.png?${tokenQs}`;
   const targetUrl = `${cleanOrigin}/?card=${encodeURIComponent(tokenQs)}`;
-  const title = `I scored ${String(params.score)} at the InteractUp Speak Booth`;
+  const weekLabel = params.week ? `Week ${String(params.week)} stage` : null;
+  const title = weekLabel
+    ? `I scored ${String(params.score)} on ${weekLabel} — InteractUp Speak Booth`
+    : `I scored ${String(params.score)} at the InteractUp Speak Booth`;
   const desc = `${String(params.wpm)} WPM · ${params.topicPrompt}`;
   return [
     '<!doctype html>',
@@ -180,7 +191,9 @@ function wrapLines(text: string, maxChars = 32, maxLines = 3): readonly string[]
 export function renderCardSvg(params: CardParams): string {
   const lines = wrapLines(params.topicPrompt);
   const last = lines.length - 1;
-  const subtitle = 'I took the 30-second InteractUp Speak Booth';
+  const subtitle = params.week
+    ? `Week ${String(params.week)} stage · InteractUp Speak Booth`
+    : 'I took the 30-second InteractUp Speak Booth';
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">',
     '<rect width="1200" height="630" fill="#f5efe6"/>',
@@ -193,7 +206,7 @@ export function renderCardSvg(params: CardParams): string {
       ? `<text x="226" y="454" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" letter-spacing="2" fill="#f5efe6">${String(params.streak)}-DAY STREAK</text>`
       : '',
     `<text x="226" y="510" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#f2a922">${String(params.wpm)} WPM  ·  ${String(params.fillers)} FILLERS</text>`,
-    `<text x="464" y="136" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#184a33">${escapeXml(subtitle.toUpperCase())}</text>`,
+    `<text x="464" y="136" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="1.5" fill="#184a33">${escapeXml(subtitle)}</text>`,
     ...lines.map(
       (line, i) =>
         `<text x="464" y="${String(230 + i * 48)}" font-family="system-ui,sans-serif" font-size="36" font-weight="800" fill="#141414">${i === 0 ? '&#8220;' : ''}${escapeXml(line)}${i === last ? '&#8221;' : ''}</text>`,

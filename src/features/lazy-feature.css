@@ -3,10 +3,39 @@
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   background-color: var(--bg-card);
-  display: grid;
-  place-items: center;
-  color: var(--fg-muted);
-  font-size: var(--text-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-8);
+}
+
+.lf-line {
+  display: block;
+  height: 0.75rem;
+  width: 70%;
+  border-radius: var(--radius-full);
+  background: var(--hairline-strong, rgb(20 20 20 / 12%));
+  opacity: 0.5;
+}
+
+.lf-line-mid {
+  width: 52%;
+}
+
+.lf-line-short {
+  width: 34%;
+}
+
+.lf-skel-none {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.lf-skel-none .lf-line {
+  display: none;
 }
 
 .lf-skel-booth {

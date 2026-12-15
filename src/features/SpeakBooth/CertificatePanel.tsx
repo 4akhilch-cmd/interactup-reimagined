@@ -16,6 +16,7 @@ import { requestPracticeCertificate } from '../../lib/api-client';
 export interface CertificatePanelProps {
   readonly bestScore: number;
   readonly streak: number;
+  readonly week?: number | null;
 }
 
 function IssuedCertLinks({
@@ -82,7 +83,11 @@ function CertNameForm({
 }
 
 /** Renders the practice certificate generator and LinkedIn Add-to-Profile link. */
-export function CertificatePanel({ bestScore, streak }: CertificatePanelProps): ReactElement {
+export function CertificatePanel({
+  bestScore,
+  streak,
+  week = null,
+}: CertificatePanelProps): ReactElement {
   const [name, setName] = useState('');
   const [issued, setIssued] = useState<{
     payload: CertificatePayload;
@@ -99,6 +104,7 @@ export function CertificatePanel({ bestScore, streak }: CertificatePanelProps): 
       date: toLocalDateKey(),
       score: bestScore,
       streak,
+      ...(week ? { week } : {}),
     };
     setBusy(true);
     void requestPracticeCertificate(payload).then((cert) => {

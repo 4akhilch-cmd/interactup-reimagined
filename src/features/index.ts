@@ -47,6 +47,6 @@ export const CampusEnquiry = createLazyFeature(
 /** Lazy-loaded bulletin strip backed by `GET /api/content` (hides when empty). */
 export const BulletinStrip = createLazyFeature(
   async () => ({ default: (await import('./BulletinStrip/BulletinStrip')).BulletinStrip }),
-  SKEL_BRIEF,
+  'lf-skel-none',
   'Loading bulletin…',
 );

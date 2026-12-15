@@ -102,6 +102,26 @@ function renderProgramHead(program: Program): string {
   </head>`;
 }
 
+function renderProgramHero(program: Program): string {
+  const trackLabel = getTrackLabel(program.track);
+  const audienceTags = program.audiences
+    .map((a) => `<li class="pg-tag">${escapeHtml(AUDIENCE_LABELS[a])}</li>`)
+    .join('');
+  return `<article class="pg-hero">
+          <p class="pg-kicker">${escapeHtml(trackLabel)} · ${escapeHtml(program.kicker)}</p>
+          <h1>${escapeHtml(program.name)}</h1>
+          <p class="pg-summary">${escapeHtml(program.summary)}</p>
+          <div class="pg-meta">
+            <span class="pg-meta-label">Who it is for:</span>
+            <ul class="pg-tags">${audienceTags}</ul>
+          </div>
+          <div class="pg-actions">
+            <a class="pg-btn-ink" href="${escapeHtml(program.cta.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(program.cta.label)} for ${escapeHtml(program.name)} ↗</a>
+            <a class="pg-btn-outline" href="/#booth">Try the Speak Booth</a>
+          </div>
+        </article>`;
+}
+
 /**
  * Renders the full CSP-compliant Paper + Poster HTML document for one programme.
  * @param program Target programme.
@@ -109,12 +129,7 @@ function renderProgramHead(program: Program): string {
  * @returns Static HTML string.
  */
 export function renderProgramHtml(program: Program, all: readonly Program[]): string {
-  const trackLabel = getTrackLabel(program.track);
-  const audienceTags = program.audiences
-    .map((a) => `<li class="pg-tag">${escapeHtml(AUDIENCE_LABELS[a])}</li>`)
-    .join('');
   const relatedHtml = renderRelatedCards(pickRelatedPrograms(program, all));
-
   return `<!doctype html>
 <html lang="en">
   ${renderProgramHead(program)}
@@ -135,19 +150,7 @@ export function renderProgramHtml(program: Program, all: readonly Program[]): st
             <li aria-current="page">${escapeHtml(program.name)}</li>
           </ol>
         </nav>
-        <article class="pg-hero">
-          <p class="pg-kicker">${escapeHtml(trackLabel)} · ${escapeHtml(program.kicker)}</p>
-          <h1>${escapeHtml(program.name)}</h1>
-          <p class="pg-summary">${escapeHtml(program.summary)}</p>
-          <div class="pg-meta">
-            <span class="pg-meta-label">Who it is for:</span>
-            <ul class="pg-tags">${audienceTags}</ul>
-          </div>
-          <div class="pg-actions">
-            <a class="pg-btn-ink" href="${escapeHtml(program.cta.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(program.cta.label)} for ${escapeHtml(program.name)} ↗</a>
-            <a class="pg-btn-outline" href="/#booth">Try the Speak Booth</a>
-          </div>
-        </article>
+        ${renderProgramHero(program)}
         <section class="pg-related" aria-labelledby="related-heading">
           <h2 id="related-heading">Related InteractUp programmes</h2>
           <div class="pg-rel-grid">

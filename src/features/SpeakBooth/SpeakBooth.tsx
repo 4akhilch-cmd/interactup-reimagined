@@ -15,6 +15,7 @@ import { ResultCard } from './ResultCard';
 import { SharedCardBanner } from './SharedCardBanner';
 import { TimerRing } from './TimerRing';
 import { TypedFallback } from './TypedFallback';
+import { WeeklyStageCard } from './WeeklyStageCard';
 import './speak-booth.css';
 
 /** Microphone icon rendered inside the thumb-reachable start button. */
@@ -127,7 +128,11 @@ function BoothWorkspace({ session }: { readonly session: SpeechSessionState }): 
         <LanguagePicker value={session.lang} disabled={busy} onChange={session.setLang} />
         <div className="sb-topic-card">
           <div className="sb-topic-meta">
-            <span className="sb-category">{session.topic.category}</span>
+            <span className="sb-category">
+              {session.weeklyStageWeek
+                ? `Week ${String(session.weeklyStageWeek)} stage · ${session.topic.category}`
+                : session.topic.category}
+            </span>
             <button type="button" className="sb-btn sb-btn-ghost" onClick={session.shuffleTopic}>
               {chrome.newTopic}
             </button>
@@ -189,6 +194,7 @@ function renderModeBody(mode: BoothMode, session: SpeechSessionState): ReactElem
       <ResultCard
         lang={session.lang}
         topic={session.topic}
+        weeklyStageWeek={session.weeklyStageWeek}
         transcript={session.transcript}
         score={session.score}
         onRetry={session.shuffleTopic}
@@ -211,6 +217,13 @@ export function SpeakBooth(): ReactElement {
   return (
     <div className="sb-shell">
       <SharedCardBanner />
+      <WeeklyStageCard
+        activeWeek={mode === 'solo' ? session.weeklyStageWeek : null}
+        onTakeStage={(topic, weekNumber) => {
+          setMode('solo');
+          session.selectWeeklyStage(topic, weekNumber);
+        }}
+      />
       <ModeTabs mode={mode} onChange={setMode} />
       {session.notice && (
         <p className="sb-notice" role="status">

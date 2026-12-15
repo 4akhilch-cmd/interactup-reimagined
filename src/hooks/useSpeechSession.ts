@@ -18,6 +18,7 @@ export interface SpeechSessionState {
   readonly phase: BoothPhase;
   readonly lang: BoothLangCode;
   readonly topic: SpeakTopic;
+  readonly weeklyStageWeek: number | null;
   readonly countdown: number;
   readonly secondsLeft: number;
   readonly totalSeconds: number;
@@ -28,6 +29,7 @@ export interface SpeechSessionState {
   readonly speechSupported: boolean;
   readonly setLang: (code: BoothLangCode) => void;
   readonly shuffleTopic: () => void;
+  readonly selectWeeklyStage: (topic: SpeakTopic, weekNumber: number) => void;
   readonly startVoice: () => void;
   readonly stopRecording: () => void;
   readonly openTypedMode: () => void;
@@ -43,6 +45,7 @@ interface BoothData {
   readonly phase: BoothPhase;
   readonly lang: BoothLangCode;
   readonly topic: SpeakTopic;
+  readonly weeklyStageWeek: number | null;
   readonly countdown: number;
   readonly secondsLeft: number;
   readonly transcript: string;
@@ -55,13 +58,15 @@ type BoothAction =
   | { readonly type: 'patch'; readonly data: Partial<BoothData> }
   | { readonly type: 'tick_countdown' }
   | { readonly type: 'tick_recording' }
-  | { readonly type: 'shuffle' };
+  | { readonly type: 'shuffle' }
+  | { readonly type: 'weekly'; readonly topic: SpeakTopic; readonly weekNumber: number };
 
 function createInitialState(): BoothData {
   return {
     phase: 'idle',
     lang: detectDefaultBoothLang(),
     topic: pickRandomTopic(),
+    weeklyStageWeek: null,
     countdown: COUNTDOWN_START,
     secondsLeft: SPEAK_DURATION_SECONDS,
     transcript: '',
@@ -83,6 +88,17 @@ function boothReducer(state: BoothData, action: BoothAction): BoothData {
       return {
         ...state,
         topic: pickRandomTopic(state.topic.id),
+        weeklyStageWeek: null,
+        phase: 'idle',
+        transcript: '',
+        notice: null,
+        score: null,
+      };
+    case 'weekly':
+      return {
+        ...state,
+        topic: action.topic,
+        weeklyStageWeek: action.weekNumber,
         phase: 'idle',
         transcript: '',
         notice: null,
@@ -160,6 +176,31 @@ function startVoiceAction(patch: (data: Partial<BoothData>) => void): void {
   patch({ score: null, notice: null, countdown: COUNTDOWN_START, phase: 'countdown' });
 }
 
+function buildResetActions(
+  dispatch: Dispatch<BoothAction>,
+  stop: () => void,
+  patch: (data: Partial<BoothData>) => void,
+) {
+  return {
+    shuffleTopic: (): void => {
+      stop();
+      dispatch({ type: 'shuffle' });
+    },
+    selectWeeklyStage: (topic: SpeakTopic, weekNumber: number): void => {
+      stop();
+      dispatch({ type: 'weekly', topic, weekNumber });
+    },
+    openTypedMode: (): void => {
+      stop();
+      patch({ phase: 'typing', score: null, transcript: '' });
+    },
+    reset: (): void => {
+      stop();
+      patch({ phase: 'idle', score: null, transcript: '', notice: null });
+    },
+  };
+}
+
 function buildSessionActions(
   dispatch: Dispatch<BoothAction>,
   capture: CaptureControl,
@@ -169,27 +210,19 @@ function buildSessionActions(
     dispatch({ type: 'patch', data });
   };
   const { setLevels, stopRecording, beginRecording } = buildCaptureActions(patch, capture, lang);
+  const stop = (): void => {
+    capture.stop(setLevels);
+  };
   return {
     stopRecording,
     beginRecording,
+    ...buildResetActions(dispatch, stop, patch),
     startVoice: (): void => {
       startVoiceAction(patch);
     },
     setLang: (code: BoothLangCode): void => {
       persistBoothLang(code);
       patch({ lang: code });
-    },
-    shuffleTopic: (): void => {
-      capture.stop(setLevels);
-      dispatch({ type: 'shuffle' });
-    },
-    openTypedMode: (): void => {
-      capture.stop(setLevels);
-      patch({ phase: 'typing', score: null, transcript: '' });
-    },
-    reset: (): void => {
-      capture.stop(setLevels);
-      patch({ phase: 'idle', score: null, transcript: '', notice: null });
     },
     submitTyped: (text: string, elapsed: number): void => {
       const score = scoreSpeech({ transcript: text, durationSeconds: Math.max(1, elapsed), lang });
@@ -226,6 +259,7 @@ export function useSpeechSession(): SpeechSessionState {
     speechSupported: getSpeechRecognitionCtor() !== null,
     setLang: actions.setLang,
     shuffleTopic: actions.shuffleTopic,
+    selectWeeklyStage: actions.selectWeeklyStage,
     startVoice: actions.startVoice,
     stopRecording: actions.stopRecording,
     openTypedMode: actions.openTypedMode,
