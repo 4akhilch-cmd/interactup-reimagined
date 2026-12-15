@@ -102,35 +102,9 @@ describe('<IndiaLineMap />', () => {
 });
 
 describe('motionPrefs & <StatsTicker /> poster band', () => {
-  it('checks reduced motion safely and counts up poster numerals once when visible', () => {
+  it('checks reduced motion safely and renders final poster numerals statically', () => {
     expect(isReducedMotion()).toBe(false);
-    let ioCb: IntersectionObserverCallback | undefined;
-    const disconnect = vi.fn();
-    class FakeIO {
-      constructor(cb: IntersectionObserverCallback) {
-        ioCb = cb;
-      }
-      observe = vi.fn();
-      disconnect = disconnect;
-    }
-    Object.defineProperty(window, 'IntersectionObserver', {
-      writable: true,
-      configurable: true,
-      value: FakeIO,
-    });
-    let rafCb: FrameRequestCallback | undefined;
-    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((fn) => {
-      rafCb = fn;
-      return 1;
-    });
-    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => undefined);
-
     render(<StatsTicker />);
-    act(() => {
-      ioCb?.([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
-      rafCb?.(performance.now() + 2000);
-    });
-    expect(disconnect).toHaveBeenCalled();
     expect(screen.getByText('6,000+')).toBeTruthy();
     for (const stat of STATS) {
       expect(screen.getByText(stat.label)).toBeTruthy();

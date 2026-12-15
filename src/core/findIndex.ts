@@ -153,8 +153,7 @@ const QUICK_LINK_ITEMS: readonly FindItem[] = [
     title: 'Partner One-Pager (Printable A4)',
     category: CAT_QUICK,
     subtitle: 'One-page printable brief for brands and sponsors',
-    href: '/partners.html',
-    external: true,
+    href: '/partners',
     tags: ['pdf', 'one-pager', 'print', 'partners', 'brands'],
   },
   {
@@ -162,9 +161,33 @@ const QUICK_LINK_ITEMS: readonly FindItem[] = [
     title: 'Case study: old site vs new',
     category: CAT_QUICK,
     subtitle: 'Before/after Lighthouse metrics, slider & architecture',
-    href: '/case-study.html',
+    href: '/case-study',
+    tags: ['case study', 'judge', 'staff', 'lighthouse', 'before', 'after'],
+  },
+  {
+    id: 'ql-ops-console',
+    title: 'Ops console',
+    category: CAT_QUICK,
+    subtitle: 'InteractUp staff operations & live configuration status',
+    href: '/ops',
+    tags: ['ops', 'staff', 'judge', 'console', 'admin'],
+  },
+  {
+    id: 'ql-verify-scorecard',
+    title: 'Verify a scorecard',
+    category: CAT_QUICK,
+    subtitle: 'Verify a signed InteractUp Speak Booth certificate or scorecard',
+    href: '/verify',
+    tags: ['verify', 'scorecard', 'certificate', 'judge', 'staff'],
+  },
+  {
+    id: 'ql-system-health',
+    title: 'System health',
+    category: CAT_QUICK,
+    subtitle: 'Live /api/health JSON status for judges & InteractUp staff',
+    href: '/api/health',
     external: true,
-    tags: ['case study', 'judge', 'lighthouse', 'before', 'after'],
+    tags: ['health', 'status', 'api', 'judge', 'staff', 'uptime'],
   },
 ];
 
@@ -173,8 +196,7 @@ const PROGRAM_ITEMS: readonly FindItem[] = PROGRAMS.map((p) => ({
   title: p.name,
   category: 'Programme',
   subtitle: p.kicker,
-  href: `/programmes/${p.id}.html`,
-  external: true,
+  href: `/programmes/${p.id}`,
   tags: [p.track, ...p.audiences, p.kicker.toLowerCase()],
 }));
 

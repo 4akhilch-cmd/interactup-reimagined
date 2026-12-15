@@ -5,7 +5,7 @@
  * Paper + Poster verification page (`Valid`, `Unverified`, or `Invalid`).
  */
 import { timingSafeEqual } from 'node:crypto';
-import { decodeCertToken, renderVerifyHtml, type VerifyVerdict } from '../src/core/certificate';
+import { decodeCertToken, renderVerifyHtml } from '../src/core/certificate';
 import { createTextGetHandler, type ApiHandler } from '../src/lib/http';
 import type { SlidingWindowRateLimiter } from '../src/lib/ratelimit';
 import { signCertPayload } from './cert';
@@ -21,6 +21,23 @@ function safeEqualHex(a: string, b: string): boolean {
   return timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'));
 }
 
+function verifyTokenHtml(rawToken: string | null, secret: string | undefined): string {
+  if (!rawToken) return renderVerifyHtml('unknown', null, 'UNKNOWN');
+  const decoded = decodeCertToken(rawToken);
+  if (!decoded) return renderVerifyHtml('tampered', null, 'TAMPERED');
+  if (!secret?.trim()) {
+    if (decoded.sig === 'UNVERIFIED') {
+      return renderVerifyHtml('unknown', decoded.payload, 'PRACTICE-UNVERIFIED');
+    }
+    return renderVerifyHtml('tampered', null, 'TAMPERED');
+  }
+  const expected = signCertPayload(decoded.payload, secret);
+  if (safeEqualHex(decoded.sig, expected)) {
+    return renderVerifyHtml('valid', decoded.payload, `IU-SB-${expected.slice(0, 10)}`);
+  }
+  return renderVerifyHtml('tampered', null, 'TAMPERED');
+}
+
 /** Creates the `GET /verify` (`/api/verify`) HTML verification handler. */
 export function createVerifyHandler(deps: VerifyHandlerDeps = {}): ApiHandler {
   return createTextGetHandler({
@@ -29,18 +46,10 @@ export function createVerifyHandler(deps: VerifyHandlerDeps = {}): ApiHandler {
     ...(deps.rateLimiter ? { rateLimiter: deps.rateLimiter } : {}),
     handler: (req) => {
       const parsed = new URL(req.url ?? '/verify', 'https://interactup-woad.vercel.app');
-      const decoded = decodeCertToken(parsed.searchParams.get('c'));
-      if (!decoded) return renderVerifyHtml('invalid', null, 'INVALID');
-
-      const secret = deps.secret ?? process.env['CERT_SECRET'];
-      if (!secret?.trim()) {
-        const verdict: VerifyVerdict = decoded.sig === 'UNVERIFIED' ? 'unverified' : 'invalid';
-        return renderVerifyHtml(verdict, decoded.payload, 'PRACTICE-UNVERIFIED');
-      }
-      const expected = signCertPayload(decoded.payload, secret);
-      const ok = safeEqualHex(decoded.sig, expected);
-      const certId = ok ? `IU-SB-${expected.slice(0, 10)}` : 'INVALID';
-      return renderVerifyHtml(ok ? 'valid' : 'invalid', decoded.payload, certId);
+      return verifyTokenHtml(
+        parsed.searchParams.get('c'),
+        deps.secret ?? process.env['CERT_SECRET'],
+      );
     },
   });
 }

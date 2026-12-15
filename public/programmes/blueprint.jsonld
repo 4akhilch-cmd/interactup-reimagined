@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Blueprint Syndicate",
   "description": "Builders design business models, prototype concepts and test ideas live.",
-  "url": "https://interactup-woad.vercel.app/programmes/blueprint.html",
+  "url": "https://interactup-woad.vercel.app/programmes/blueprint",
   "programType": "Execution & Startups",
   "provider": {
     "@type": "Organization",

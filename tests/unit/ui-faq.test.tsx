@@ -16,6 +16,8 @@ describe('<FaqSection /> & FAQPage JSON-LD', () => {
     const user = userEvent.setup();
     render(<FaqSection />);
     const first = screen.getByRole('button', { name: new RegExp(FAQ_ITEMS[0]!.question, 'i') });
+    expect(first.getAttribute('aria-expanded')).toBe('false');
+    await user.click(first);
     expect(first.getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByText(FAQ_ITEMS[0]!.answer)).toBeTruthy();
 
@@ -26,6 +28,11 @@ describe('<FaqSection /> & FAQPage JSON-LD', () => {
 
     await user.click(second);
     expect(second.getAttribute('aria-expanded')).toBe('false');
+
+    await user.click(screen.getByRole('button', { name: /See all 7 questions/i }));
+    expect(
+      screen.getByRole('button', { name: new RegExp(FAQ_ITEMS[6]!.question, 'i') }),
+    ).toBeTruthy();
   });
 
   it('keeps public/faq.jsonld strictly in sync with src/content/faq.ts', () => {

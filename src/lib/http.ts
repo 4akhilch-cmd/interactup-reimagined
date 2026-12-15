@@ -39,7 +39,7 @@ export interface GetHandlerOptions<TRes> {
 /** Options for {@link createPostHandler}. */
 export interface PostHandlerOptions<TReq, TRes> {
   readonly schema: z.ZodType<TReq>;
-  readonly handler: (input: TReq) => TRes | Promise<TRes>;
+  readonly handler: (input: TReq, req: ApiRequest) => TRes | Promise<TRes>;
   readonly rateLimiter?: SlidingWindowRateLimiter;
   readonly maxBodyBytes?: number;
 }
@@ -240,6 +240,6 @@ export function createPostHandler<TReq, TRes>(options: PostHandlerOptions<TReq, 
   return wrapHandler('POST', options.rateLimiter, async (req, res) => {
     const input = await parsePostPayload(req, res, options.schema, maxBytes);
     if (input === null) return;
-    sendJson(res, 200, await options.handler(input));
+    sendJson(res, 200, await options.handler(input, req));
   });
 }

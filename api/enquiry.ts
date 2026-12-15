@@ -22,18 +22,23 @@ export interface EnquiryHandlerDeps {
   readonly now?: () => string;
 }
 
+function trimUserAgent(raw: string | string[] | undefined): string {
+  const val = Array.isArray(raw) ? (raw[0] ?? '') : (raw ?? '');
+  return val.replace(/\s+/g, ' ').trim().slice(0, 160);
+}
+
 async function forwardToWebhook(
   webhookUrl: string,
   input: EnquiryRequest,
   fetchFn: typeof fetch,
-  submittedAt: string,
+  meta: { readonly submittedAt: string; readonly userAgent: string },
 ): Promise<boolean> {
   try {
     const res = await fetchFn(webhookUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        submittedAt,
+        submittedAt: meta.submittedAt,
         kind: input.kind,
         name: input.name,
         email: input.email,
@@ -41,6 +46,7 @@ async function forwardToWebhook(
         city: input.city ?? '',
         trackId: input.trackId ?? '',
         message: input.message,
+        userAgent: meta.userAgent,
       }),
     });
     return res.ok;
@@ -54,7 +60,7 @@ export function createEnquiryHandler(deps: EnquiryHandlerDeps = {}): ApiHandler 
   return createPostHandler<EnquiryRequest, EnquiryResponse>({
     schema: EnquiryRequestSchema,
     ...(deps.rateLimiter ? { rateLimiter: deps.rateLimiter } : {}),
-    handler: async (input) => {
+    handler: async (input, req) => {
       if (input.website && input.website.trim().length > 0) {
         return { ok: true, delivered: false, whatsapp: LINKS.whatsappTeam };
       }
@@ -64,12 +70,11 @@ export function createEnquiryHandler(deps: EnquiryHandlerDeps = {}): ApiHandler 
         return { ok: true, delivered: false, whatsapp };
       }
       const submittedAt = (deps.now ?? (() => new Date().toISOString()))();
-      const delivered = await forwardToWebhook(
-        webhookUrl,
-        input,
-        deps.fetchFn ?? fetch,
+      const userAgent = trimUserAgent(req.headers['user-agent']);
+      const delivered = await forwardToWebhook(webhookUrl, input, deps.fetchFn ?? fetch, {
         submittedAt,
-      );
+        userAgent,
+      });
       return { ok: true, delivered, whatsapp };
     },
   });

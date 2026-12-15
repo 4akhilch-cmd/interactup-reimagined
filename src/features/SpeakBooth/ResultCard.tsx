@@ -28,6 +28,7 @@ export interface ResultCardProps {
   readonly lang?: BoothLangCode;
   readonly topic: SpeakTopic;
   readonly weeklyStageWeek?: number | null;
+  readonly isSample?: boolean;
   readonly transcript: string;
   readonly score: SpeechScore;
   readonly onRetry: () => void;
@@ -124,16 +125,17 @@ function useShareHandlers(opts: {
   return { shareStatus, cardStatus, onShare, onShareCard };
 }
 
-/** Renders the Speak Booth evaluation card with insights, ladder, certificate and share actions. */
-export function ResultCard(props: ResultCardProps): ReactElement {
-  const { lang = 'en-IN', topic, weeklyStageWeek = null, transcript, score, onRetry } = props;
+/** Renders the Speak Booth evaluation card with insights, ladder, scorecard and share actions. */
+export function ResultCard(p: ResultCardProps): ReactElement {
+  const lang = p.lang ?? 'en-IN';
+  const week = p.weeklyStageWeek ?? null;
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [{ ladder, previous }] = useState(() => initLadder(score, lang));
+  const [{ ladder, previous }] = useState(() => initLadder(p.score, lang));
   const share = useShareHandlers({
-    topic,
-    score,
+    topic: p.topic,
+    score: p.score,
     streak: ladder.streak,
-    week: weeklyStageWeek,
+    week,
     lang,
   });
   useEffect(() => {
@@ -142,19 +144,20 @@ export function ResultCard(props: ResultCardProps): ReactElement {
   return (
     <div className="sb-result">
       <h3 ref={headingRef} tabIndex={-1} className="sr-only" role="status" aria-live="polite">
-        Speak Booth results ready: score {score.overall} out of 100.
+        Speak Booth results ready: score {p.score.overall} out of 100.
       </h3>
-      <ShareCardSummary topic={topic} score={score} weeklyStageWeek={weeklyStageWeek} />
-      <SpeechInsights {...buildInsightsProps(score, previous)} />
-      <StageLadder ladder={ladder} />
-      <CertificatePanel
-        bestScore={ladder.personalBest}
-        streak={ladder.streak}
-        week={weeklyStageWeek}
+      <ShareCardSummary
+        topic={p.topic}
+        score={p.score}
+        weeklyStageWeek={week}
+        isSample={Boolean(p.isSample)}
       />
-      <CoachPanel lang={lang} topic={topic} transcript={transcript} score={score} />
-      <TranscriptPreview segments={score.segments} />
-      <ResultActions {...share} onRetry={onRetry} />
+      <SpeechInsights {...buildInsightsProps(p.score, previous)} />
+      <StageLadder ladder={ladder} />
+      <CertificatePanel bestScore={ladder.personalBest} streak={ladder.streak} week={week} />
+      <CoachPanel lang={lang} topic={p.topic} transcript={p.transcript} score={p.score} />
+      <TranscriptPreview segments={p.score.segments} />
+      <ResultActions {...share} onRetry={p.onRetry} />
     </div>
   );
 }

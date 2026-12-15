@@ -1,11 +1,10 @@
 /* Hand-written service worker for InteractUp (Paper + Poster PWA, no Workbox). */
-const CACHE_NAME = 'interactup-shell-v1';
+const CACHE_NAME = 'interactup-shell-v2';
 const PRECACHE_URLS = [
   '/',
-  '/index.html',
-  '/offline.html',
+  '/offline',
   '/offline.css',
-  '/partners.html',
+  '/partners',
   '/partners.css',
   '/partners.js',
   '/manifest.webmanifest',
@@ -16,7 +15,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -38,6 +37,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Never intercept the service worker script itself.
+  if (url.pathname === '/sw.js') return;
+
   // Network-first for /api/*
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(
@@ -51,12 +53,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation: network-first, fall back to cached shell or /offline.html
+  // Navigation: network-first, fall back to cached shell or /offline
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok) {
+          if (res.ok && !res.redirected) {
             const copy = res.clone();
             void caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
@@ -66,7 +68,7 @@ self.addEventListener('fetch', (event) => {
           const cached = await caches.match(request);
           if (cached) return cached;
           const shell = await caches.match('/');
-          return shell ?? (await caches.match('/offline.html')) ?? Response.error();
+          return shell ?? (await caches.match('/offline')) ?? Response.error();
         }),
     );
     return;
@@ -76,13 +78,15 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((res) => {
-        if (res.ok) {
-          const copy = res.clone();
-          void caches.open(CACHE_NAME).then((c) => c.put(request, copy));
-        }
-        return res;
-      });
+      return fetch(request)
+        .then((res) => {
+          if (res.ok && !res.redirected) {
+            const copy = res.clone();
+            void caches.open(CACHE_NAME).then((c) => c.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => Response.error());
     }),
   );
 });

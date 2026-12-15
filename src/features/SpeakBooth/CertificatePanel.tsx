@@ -6,6 +6,7 @@
 import { useState, type ReactElement, type SyntheticEvent } from 'react';
 import {
   buildLinkedInCertUrl,
+  SCORECARD_DISCLAIMER,
   type CertApiResponse,
   type CertificatePayload,
 } from '../../core/certificate';
@@ -31,7 +32,7 @@ function IssuedCertLinks({
   return (
     <div className="sb-actions" role="status">
       <a className="sb-btn sb-btn-amber" href={verifyUrl} target="_blank" rel="noopener noreferrer">
-        Open A4 certificate ({cert.verified ? 'Verified' : 'Practice record'})
+        Open A4 Practice Scorecard ({cert.verified ? 'Valid' : 'Practice Scorecard'})
       </a>
       <a
         className="sb-btn sb-btn-ghost"
@@ -59,13 +60,13 @@ function CertNameForm({
   return (
     <form className="sb-cert-form" onSubmit={onSubmit}>
       <label className="sr-only" htmlFor="sb-cert-name">
-        Your name for the practice certificate
+        Your name for the Practice Scorecard
       </label>
       <input
         id="sb-cert-name"
         type="text"
         className="sb-cert-input"
-        placeholder="Type your name for A4 practice record"
+        placeholder="Type your name for A4 Practice Scorecard"
         value={name}
         onChange={(e) => {
           onName(e.target.value);
@@ -76,7 +77,7 @@ function CertNameForm({
         className="sb-btn sb-btn-primary"
         disabled={busy || name.trim().length < 2}
       >
-        {busy ? 'Generating…' : 'Create practice record'}
+        {busy ? 'Generating…' : 'Create Practice Scorecard'}
       </button>
     </form>
   );
@@ -115,11 +116,8 @@ export function CertificatePanel({
 
   return (
     <div className="sb-cert-box">
-      <p className="sb-coach-label">Practice record certificate</p>
-      <p className="sb-muted">
-        Certifies your speaking practice in the Speak Booth (not an InteractUp programme). Your name
-        is never stored on any server.
-      </p>
+      <p className="sb-coach-label">Practice Scorecard</p>
+      <p className="sb-muted">{SCORECARD_DISCLAIMER} Your name is never stored on any server.</p>
       <CertNameForm name={name} busy={busy} onName={setName} onSubmit={handleSubmit} />
       {issued && <IssuedCertLinks payload={issued.payload} cert={issued.cert} />}
     </div>

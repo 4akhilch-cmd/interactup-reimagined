@@ -218,7 +218,7 @@ export function ComfortButton(): ReactElement {
           setOpen(true);
         }}
       >
-        Aa
+        <span aria-hidden="true">Aa</span>
       </button>
       {open ? (
         <ComfortDialog

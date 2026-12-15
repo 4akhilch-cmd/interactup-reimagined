@@ -6,6 +6,7 @@
  */
 import {
   lazy,
+  startTransition,
   Suspense,
   useEffect,
   useRef,
@@ -36,7 +37,7 @@ function scheduleWarmUp(): void {
   for (const name of events) window.addEventListener(name, run, { once: true, passive: true });
 }
 
-/** Defers mounting until the element comes within 800 px of the viewport. */
+/** Defers mounting until the element comes within 150 px of the viewport. */
 function useNearViewport(ref: { current: HTMLDivElement | null }): boolean {
   const [ready, setReady] = useState(() => typeof IntersectionObserver === 'undefined');
 
@@ -49,10 +50,12 @@ function useNearViewport(ref: { current: HTMLDivElement | null }): boolean {
       (entries, obs) => {
         if (entries.some((e) => e.isIntersecting)) {
           obs.disconnect();
-          setReady(true);
+          startTransition(() => {
+            setReady(true);
+          });
         }
       },
-      { rootMargin: '800px 0px' },
+      { rootMargin: '150px 0px' },
     );
     observer.observe(node);
     return () => {

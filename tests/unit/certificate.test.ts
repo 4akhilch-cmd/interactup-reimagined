@@ -46,19 +46,30 @@ describe('POST /api/cert, GET /verify & LinkedIn URL', () => {
       { method: 'GET', url: issued.verifyPath },
     );
     expect(verifyOk.status).toBe(200);
-    expect(verifyOk.body).toContain('Valid · Verified Practice Record');
+    expect(verifyOk.body).toContain('Valid · Verified Practice Scorecard');
+    expect(verifyOk.body).toContain(
+      'A verified record of a Speak Booth practice round — not an InteractUp award.',
+    );
     expect(verifyOk.body).toContain('Asha Rao');
 
-    // Tampered token fails HMAC check
+    // Tampered token fails HMAC check and is rejected (does not render tampered score)
     const tampered = encodeCertToken({ ...payload, score: 100 }, '0000000000000000');
     const verifyBad = await runApi(
       createVerifyHandler({ secret, rateLimiter: new SlidingWindowRateLimiter() }),
       { method: 'GET', url: `/verify?c=${encodeURIComponent(tampered)}` },
     );
-    expect(verifyBad.body).toContain('Invalid · Signature Mismatch');
+    expect(verifyBad.body).toContain('Tampered · Signature Mismatch');
+    expect(verifyBad.body).not.toContain('100/100');
+
+    // Missing token returns Unknown
+    const verifyMissing = await runApi(
+      createVerifyHandler({ secret, rateLimiter: new SlidingWindowRateLimiter() }),
+      { method: 'GET', url: '/verify' },
+    );
+    expect(verifyMissing.body).toContain('Unknown · Practice Scorecard');
   });
 
-  it('labels records as unverified practice records when CERT_SECRET is unset and builds official LinkedIn URL', async () => {
+  it('labels records as Unknown when CERT_SECRET is unset and builds official LinkedIn Practice Scorecard URL', async () => {
     const prev = process.env['CERT_SECRET'];
     delete process.env['CERT_SECRET'];
     const res = await runApi(createCertHandler({ rateLimiter: new SlidingWindowRateLimiter() }), {
@@ -77,7 +88,7 @@ describe('POST /api/cert, GET /verify & LinkedIn URL', () => {
       createVerifyHandler({ rateLimiter: new SlidingWindowRateLimiter() }),
       { method: 'GET', url: issued.verifyPath },
     );
-    expect(verifyRes.body).toContain('Unverified');
+    expect(verifyRes.body).toContain('Unknown · Practice Scorecard');
 
     const li = buildLinkedInCertUrl(
       payload,
@@ -86,6 +97,7 @@ describe('POST /api/cert, GET /verify & LinkedIn URL', () => {
     );
     expect(li).toContain('https://www.linkedin.com/profile/add?');
     expect(li).toContain('startTask=CERTIFICATION_NAME');
+    expect(li).toContain('Practice+Scorecard');
     expect(li).toContain('organizationName=InteractUp');
     if (prev !== undefined) process.env['CERT_SECRET'] = prev;
   });

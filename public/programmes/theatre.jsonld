@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Theatre Group",
   "description": "Acting, storytelling and scriptwriting collectives that build vocal projection and stage presence.",
-  "url": "https://interactup-woad.vercel.app/programmes/theatre.html",
+  "url": "https://interactup-woad.vercel.app/programmes/theatre",
   "programType": "Soft Skills & Stage",
   "provider": {
     "@type": "Organization",

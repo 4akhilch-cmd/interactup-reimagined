@@ -1,9 +1,10 @@
 /**
  * @module hooks/useSpeechCapture
- * Manages Web Speech API recognition and Web Audio mic metering handles.
+ * Manages Web Speech API recognition, 8-second silence fallback, and Web Audio mic metering.
  */
 import { useCallback, useEffect, useRef } from 'react';
 import type { BoothLangCode } from '../core/booth-lang';
+import { FALLBACK_REASON } from '../core/sample-speech';
 import {
   extractTranscriptFromEvent,
   getSpeechRecognitionCtor,
@@ -37,6 +38,7 @@ export interface CaptureControl {
 interface CaptureRefs {
   rec: SpeechRecognitionLike | null;
   meter: MicMeterHandle | null;
+  silenceTimer: number | null;
   transcript: string;
   startedAt: number;
   lastWordAt: number;
@@ -44,9 +46,24 @@ interface CaptureRefs {
 }
 
 const MAX_DURATION_SECONDS = 30;
+const SILENCE_TIMEOUT_MS = 8000;
+const FALLBACK_ERRORS = new Set([
+  'not-allowed',
+  'service-not-allowed',
+  'audio-capture',
+  'no-speech',
+]);
 
-/** Releases active recognition and microphone handles safely. */
+function clearSilenceTimer(refs: CaptureRefs): void {
+  if (refs.silenceTimer !== null) {
+    window.clearTimeout(refs.silenceTimer);
+    refs.silenceTimer = null;
+  }
+}
+
+/** Releases active recognition, silence timer, and microphone handles safely. */
 function releaseHandles(refs: CaptureRefs): void {
+  clearSilenceTimer(refs);
   if (refs.rec) {
     refs.rec.onresult = null;
     refs.rec.onerror = null;
@@ -64,11 +81,17 @@ function releaseHandles(refs: CaptureRefs): void {
   }
 }
 
+function triggerFallback(refs: CaptureRefs, callbacks: CaptureCallbacks): void {
+  releaseHandles(refs);
+  callbacks.onLevels(IDLE_MIC_LEVELS);
+  callbacks.onFallback(FALLBACK_REASON);
+}
+
 /** Launches browser SpeechRecognition and Web Audio mic metering into `refs`. */
 function launchCapture(refs: CaptureRefs, callbacks: CaptureCallbacks): boolean {
   const Ctor = getSpeechRecognitionCtor();
   if (!Ctor) {
-    callbacks.onFallback('Voice capture is unavailable in this browser. Type your response below.');
+    callbacks.onFallback(FALLBACK_REASON);
     return false;
   }
   const now = Date.now();
@@ -78,6 +101,7 @@ function launchCapture(refs: CaptureRefs, callbacks: CaptureCallbacks): boolean 
   rec.continuous = true;
   rec.interimResults = true;
   rec.onresult = (event) => {
+    clearSilenceTimer(refs);
     const ts = Date.now();
     refs.pause = Math.max(refs.pause, (ts - refs.lastWordAt) / 1000);
     refs.lastWordAt = ts;
@@ -85,19 +109,18 @@ function launchCapture(refs: CaptureRefs, callbacks: CaptureCallbacks): boolean 
     callbacks.onTranscript(refs.transcript);
   };
   rec.onerror = (event) => {
-    if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-      releaseHandles(refs);
-      callbacks.onLevels(IDLE_MIC_LEVELS);
-      callbacks.onFallback('Microphone permission was denied — switch to typed mode below.');
-    }
+    if (FALLBACK_ERRORS.has(event.error)) triggerFallback(refs, callbacks);
   };
   refs.rec = rec;
   try {
     rec.start();
   } catch {
-    callbacks.onFallback('Could not start voice capture — switch to typed mode below.');
+    triggerFallback(refs, callbacks);
     return false;
   }
+  refs.silenceTimer = window.setTimeout(() => {
+    if (!refs.transcript.trim()) triggerFallback(refs, callbacks);
+  }, SILENCE_TIMEOUT_MS);
   void startMicMeter(callbacks.onLevels).then((handle) => {
     refs.meter = handle;
   });
@@ -112,6 +135,7 @@ export function useSpeechCapture(): CaptureControl {
   const refs = useRef<CaptureRefs>({
     rec: null,
     meter: null,
+    silenceTimer: null,
     transcript: '',
     startedAt: 0,
     lastWordAt: 0,

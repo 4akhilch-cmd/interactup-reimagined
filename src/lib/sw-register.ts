@@ -11,7 +11,9 @@ export function registerServiceWorker(): void {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
   if (detectLiteMode()) return;
   const register = (): void => {
-    void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    void navigator.serviceWorker
+      .register('/sw.js', { updateViaCache: 'none' })
+      .catch(() => undefined);
   };
   if (document.readyState === 'complete') {
     register();

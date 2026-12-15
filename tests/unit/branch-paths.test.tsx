@@ -102,7 +102,7 @@ describe('api/share & api/verify & api/content branch paths', () => {
     const withSecret = createVerifyHandler({ secret });
 
     const missing = await callApi(noSecret, { method: 'GET', url: '/verify', headers: {} });
-    expect(missing.text).toContain('vc-invalid');
+    expect(missing.text).toContain('Unknown · Practice Scorecard');
 
     const unverified = await callApi(noSecret, {
       method: 'GET',
@@ -245,11 +245,11 @@ describe('lib/api-client fallbacks & CertificatePanel UI', () => {
       ),
     );
     render(<CertificatePanel bestScore={90} streak={4} />);
-    const submitBtn = screen.getByRole('button', { name: /Create practice record/i });
+    const submitBtn = screen.getByRole('button', { name: /Create Practice Scorecard/i });
     expect((submitBtn as HTMLButtonElement).disabled).toBe(true);
-    await user.type(screen.getByLabelText(/Your name for the practice certificate/i), 'Aarav');
+    await user.type(screen.getByLabelText(/Your name for the Practice Scorecard/i), 'Aarav');
     await user.click(submitBtn);
-    expect(await screen.findByRole('link', { name: /Open A4 certificate/i })).toBeTruthy();
+    expect(await screen.findByRole('link', { name: /Open A4 Practice Scorecard/i })).toBeTruthy();
     expect(screen.getByRole('link', { name: /Add to LinkedIn/i })).toBeTruthy();
   });
 });

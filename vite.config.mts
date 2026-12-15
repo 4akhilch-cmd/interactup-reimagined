@@ -3,6 +3,8 @@
  * In `npm run dev`, mounts the Vercel serverless handlers in `api/` at
  * `/api/*` and hydrates optional server-only env vars from `.env`.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import type { ApiHandler } from './src/lib/http';
@@ -110,8 +112,43 @@ function preloadDisplayFontPlugin(): Plugin {
   };
 }
 
+/** Resolves Vercel-style clean URLs (`/case-study` -> `/case-study.html`) in dev & preview. */
+function cleanUrlsPlugin(): Plugin {
+  const rewrite = (rootDir: string) => (req: { url?: string }, _res: unknown, next: () => void) => {
+    const raw = req.url ?? '';
+    const [pathname = '', query = ''] = raw.split('?');
+    if (pathname === '/verify') {
+      req.url = query ? `/api/verify?${query}` : '/api/verify';
+      next();
+      return;
+    }
+    if (
+      pathname.length > 1 &&
+      !pathname.startsWith('/api/') &&
+      !pathname.startsWith('/@') &&
+      !pathname.includes('.')
+    ) {
+      const candidate = `${pathname.replace(/\/+$/, '')}.html`;
+      if (existsSync(join(rootDir, candidate.slice(1)))) {
+        req.url = query ? `${candidate}?${query}` : candidate;
+      }
+    }
+    next();
+  };
+  return {
+    name: 'clean-urls',
+    configureServer(server) {
+      server.middlewares.use(rewrite(join(process.cwd(), 'public')));
+      server.middlewares.use(rewrite(process.cwd()));
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewrite(join(process.cwd(), 'dist')));
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), localApiPlugin(mode), preloadDisplayFontPlugin()],
+  plugins: [react(), cleanUrlsPlugin(), localApiPlugin(mode), preloadDisplayFontPlugin()],
   build: {
     target: 'es2022',
     sourcemap: false,

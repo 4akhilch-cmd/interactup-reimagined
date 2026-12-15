@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Fluency & Weekend Sessions",
   "description": "Weekly certified fluency batches, impromptu debates and Shweta Shukla's 4-person coaching. 100% free.",
-  "url": "https://interactup-woad.vercel.app/programmes/fluency.html",
+  "url": "https://interactup-woad.vercel.app/programmes/fluency",
   "programType": "Soft Skills & Stage",
   "provider": {
     "@type": "Organization",

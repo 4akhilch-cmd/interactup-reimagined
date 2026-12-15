@@ -110,10 +110,12 @@ export function ShareCardSummary({
   topic,
   score,
   weeklyStageWeek,
+  isSample = false,
 }: {
   readonly topic: SpeakTopic;
   readonly score: SpeechScore;
   readonly weeklyStageWeek?: number | null;
+  readonly isSample?: boolean;
 }): ReactElement {
   const brand = weeklyStageWeek
     ? `Week ${String(weeklyStageWeek)} stage · InteractUp Speak Booth`
@@ -122,7 +124,7 @@ export function ShareCardSummary({
     <div className="sb-share-card">
       <div className="sb-share-brand">
         <span>{brand}</span>
-        <span>{topic.category}</span>
+        <span>{isSample ? 'Sample speech · Not a real member' : topic.category}</span>
       </div>
       <ScoreHeader score={score} />
       <p className="sb-share-topic">&ldquo;{topic.prompt}&rdquo;</p>

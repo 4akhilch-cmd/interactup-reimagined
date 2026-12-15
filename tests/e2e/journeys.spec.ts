@@ -28,7 +28,7 @@ test('Speak Booth typed fallback scores a response and highlights fillers', asyn
 test('Find Your Circle quiz recommends 3 programmes with apply and community links', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('/#quiz');
   const circle = page.locator('#circle');
   await circle.scrollIntoViewIfNeeded();
 
@@ -44,9 +44,9 @@ test('Find Your Circle quiz recommends 3 programmes with apply and community lin
 test('Project Brief Builder validates input and generates an encoded wa.me link', async ({
   page,
 }) => {
-  await page.goto('/?for=company');
+  await page.goto('/?for=company#brief');
   const companies = page.locator('#companies, #partners').first();
-  await companies.locator('.lf-skeleton, .pbb-shell').first().scrollIntoViewIfNeeded();
+  await companies.locator('#brief').scrollIntoViewIfNeeded();
   await expect(companies.getByLabel('Company or brand name')).toBeVisible({ timeout: 10_000 });
 
   await companies.getByLabel('Company or brand name').fill('Apex Retail India');
@@ -346,4 +346,52 @@ test('Phone app bar at 390x844 has 44px+ tabs, hides on scroll down, opens Find,
   await expect(hiBar).toBeVisible();
   await expect(hiBar.getByRole('link', { name: 'होम' })).toBeVisible();
   await expect(hiBar.getByRole('button', { name: 'खोजें' })).toBeVisible();
+});
+
+test('Speak Booth runs the 25-second mic-free sample end to end with mic APIs removed', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'SpeechRecognition', { configurable: true, value: undefined });
+    Object.defineProperty(window, 'webkitSpeechRecognition', {
+      configurable: true,
+      value: undefined,
+    });
+  });
+
+  await page.goto('/');
+  const booth = page.locator('#booth');
+  await booth.scrollIntoViewIfNeeded();
+
+  const sampleBtn = booth.getByRole('button', { name: 'No mic? Try a 25-second sample' });
+  await expect(sampleBtn).toBeVisible({ timeout: 12_000 });
+  await sampleBtn.click();
+
+  await expect(booth.getByText('out of 100', { exact: true })).toBeVisible({ timeout: 10_000 });
+  await expect(booth.getByText(/Sample speech · Not a real member/i)).toBeVisible();
+  await expect(booth.getByRole('button', { name: 'Share my card' })).toBeVisible();
+});
+
+test('Founder Handoff Kit (/handoff/) returns 200, passes axe WCAG 2.2 AA, and has well-formed external links', async ({
+  page,
+}) => {
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  const res = await page.goto('/handoff.html', { waitUntil: 'load' });
+  expect(res?.status()).toBe(200);
+  await expect(
+    page.getByRole('heading', { level: 1, name: /Own and run this site tomorrow/i }),
+  ).toBeVisible();
+
+  const extHrefs = await page
+    .locator('a[href^="http"]')
+    .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
+  expect(extHrefs.length).toBeGreaterThanOrEqual(3);
+  for (const href of extHrefs) {
+    const parsed = new URL(href);
+    expect(parsed.protocol).toBe('https:');
+    expect(parsed.hostname.length).toBeGreaterThan(3);
+  }
+
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+  expect(axe.violations).toEqual([]);
 });

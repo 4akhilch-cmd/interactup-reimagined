@@ -58,7 +58,7 @@
 main > section:not(#stage),
 footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
+  contain-intrinsic-size: auto 360px;
 }
 
 .lf-skeleton {

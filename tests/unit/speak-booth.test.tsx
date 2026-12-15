@@ -244,7 +244,7 @@ describe('<SpeakBooth />', () => {
     const user = userEvent.setup();
     render(<SpeakBooth />);
     await user.click(screen.getByRole('button', { name: 'Start speaking challenge' }));
-    expect(screen.getByRole('status').textContent).toContain('Web Speech API');
+    expect(screen.getByRole('status').textContent).toContain("can't listen here");
     expect(screen.getByLabelText(/Type what you would say/i)).toBeTruthy();
   });
 
@@ -298,7 +298,7 @@ describe('<SpeakBooth />', () => {
     act(() => {
       MockSpeechRecognition.lastInstance?.emitError('not-allowed');
     });
-    expect(screen.getByRole('status').textContent).toContain('Microphone permission was denied');
+    expect(screen.getByRole('status').textContent).toContain("can't listen here");
     expect(screen.getByLabelText(/Type what you would say/i)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
@@ -317,7 +317,7 @@ describe('<SpeakBooth />', () => {
         vi.advanceTimersByTime(1000);
       });
     }
-    expect(screen.getByRole('status').textContent).toContain('Could not start voice capture');
+    expect(screen.getByRole('status').textContent).toContain("can't listen here");
 
     MockSpeechRecognition.shouldThrowOnStart = false;
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
@@ -325,6 +325,7 @@ describe('<SpeakBooth />', () => {
     for (let i = 0; i < 35; i += 1) {
       act(() => {
         vi.advanceTimersByTime(1000);
+        if (i === 4) MockSpeechRecognition.lastInstance?.emitResult('Speaking clearly on stage.');
       });
     }
     expect(screen.getByText('out of 100')).toBeTruthy();

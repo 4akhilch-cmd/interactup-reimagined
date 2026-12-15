@@ -104,7 +104,9 @@ describe('<ProjectBriefBuilder />', () => {
 
     await user.click(screen.getByRole('button', { name: 'Generate WhatsApp brief' }));
 
-    const waLink = screen.getByRole('link', { name: 'Send brief on WhatsApp' });
+    const waLink = screen.getByRole('link', {
+      name: /Chat now on WhatsApp|Send brief on WhatsApp/i,
+    });
     const href = waLink.getAttribute('href') ?? '';
     expect(href.startsWith(`${LINKS.whatsappTeam}?text=`)).toBe(true);
     expect(decodeURIComponent(href)).toContain('Nova Consumer');

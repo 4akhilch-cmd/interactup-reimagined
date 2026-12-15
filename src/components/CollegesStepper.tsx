@@ -7,6 +7,7 @@ import { useRef, useState, type KeyboardEvent, type ReactElement, type RefObject
 import { CAMPUS_BENEFITS, type CampusBenefit } from '../content/impact';
 import { LINKS } from '../content/links';
 import { CampusEnquiry } from '../features';
+import { DisclosureDrawer } from './DisclosureDrawer';
 import { Reveal } from './Reveal';
 
 function buildChapterKitHref(kit: {
@@ -19,7 +20,7 @@ function buildChapterKitHref(kit: {
   if (kit.city.trim()) params.set('city', kit.city.trim());
   if (kit.lead.trim()) params.set('lead', kit.lead.trim());
   const qs = params.toString();
-  return qs ? `/chapter-kit.html?${qs}` : '/chapter-kit.html';
+  return qs ? `/chapter-kit?${qs}` : '/chapter-kit';
 }
 
 const EXTERNAL_TARGET = '_blank';
@@ -175,28 +176,36 @@ function StarterKitLauncher(): ReactElement {
   );
 }
 
+function CollegeDrawers(): ReactElement {
+  return (
+    <DisclosureDrawer
+      id="starter-kit"
+      aliasIds={['campus-enquiry']}
+      kicker="Printable A4 Poster + Direct Enquiry"
+      title="Chapter Starter Kit &amp; Campus Enquiry"
+      teaser="Print an A4 noticeboard poster with QR or send an enquiry for your faculty advisor."
+      openLabel="Open chapter kit & enquiry →"
+    >
+      <div className="section-stack">
+        <StarterKitLauncher />
+        <CampusEnquiry />
+      </div>
+    </DisclosureDrawer>
+  );
+}
+
 function CollegeCtas(): ReactElement {
   return (
     <>
       <div className="college-ctas">
-        <a
-          className="btn btn-ink"
-          href={LINKS.whatsappTeam}
-          target={EXTERNAL_TARGET}
-          rel={EXTERNAL_REL}
-        >
+        <a className="btn btn-ink" href={LINKS.whatsappTeam} target={EXTERNAL_TARGET} rel={EXTERNAL_REL}>
           Start a chapter on your campus
         </a>
-        <a
-          className="link-underlined"
-          href={LINKS.immersionNewDelhi}
-          target={EXTERNAL_TARGET}
-          rel={EXTERNAL_REL}
-        >
+        <a className="link-underlined" href={LINKS.immersionNewDelhi} target={EXTERNAL_TARGET} rel={EXTERNAL_REL}>
           New Delhi Immersion Edition →
         </a>
       </div>
-      <StarterKitLauncher />
+      <CollegeDrawers />
     </>
   );
 }
@@ -243,7 +252,6 @@ export function CollegesStepper(): ReactElement {
         ) : null}
       </div>
       <CollegeCtas />
-      <CampusEnquiry />
     </Reveal>
   );
 }

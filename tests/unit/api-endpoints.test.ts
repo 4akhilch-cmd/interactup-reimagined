@@ -62,13 +62,23 @@ const VALID_COACH_BODY = {
 };
 
 describe('POST /api/coach & core/coach-prompt', () => {
-  it('sanitises plain text, wraps prompt in <user_input>, and builds deterministic rules fallback', () => {
+  it('sanitises plain text, enforces real-coach prompt rules, and quotes a real phrase in rules fallback', () => {
     expect(stripToPlainText('<b>Hi</b> <script>x</script>')).toBe('Hi x');
     const prompt = buildCoachPrompt(VALID_COACH_BODY);
     expect(prompt).toContain('<user_input>');
+    expect(prompt).toContain('Great job');
+    expect(prompt).toContain('solid attempt');
+    expect(prompt).toContain('next 60 seconds');
+    expect(prompt).toContain('Quote at least 1 exact short phrase');
+
+    const hiPrompt = buildCoachPrompt({ ...VALID_COACH_BODY, lang: 'hi-IN' });
+    expect(hiPrompt).toContain('Write "rewrite" in Hindi (हिन्दी)');
+
     const rules = buildRulesCoachFallback(VALID_COACH_BODY);
     expect(rules.strengths).toHaveLength(2);
+    expect(rules.strengths[0]).toContain('"Confidence grows only when you step"');
     expect(rules.fixes).toHaveLength(2);
+    expect(rules.nextDrill).toContain('next 60 seconds');
     expect(rules.rewrite.length).toBeGreaterThan(5);
   });
 

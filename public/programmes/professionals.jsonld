@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "InteractUp Professionals",
   "description": "Cross-industry meetups with job openings, referrals and career transitions.",
-  "url": "https://interactup-woad.vercel.app/programmes/professionals.html",
+  "url": "https://interactup-woad.vercel.app/programmes/professionals",
   "programType": "Hard Skills & Careers",
   "provider": {
     "@type": "Organization",

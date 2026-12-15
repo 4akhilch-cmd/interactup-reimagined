@@ -24,10 +24,10 @@ afterEach(() => {
   cleanup();
   window.localStorage.clear();
   vi.restoreAllMocks();
-  delete document.documentElement.dataset.textSize;
-  delete document.documentElement.dataset.contrast;
-  delete document.documentElement.dataset.motion;
-  delete document.documentElement.dataset.spacing;
+  delete document.documentElement.dataset['textSize'];
+  delete document.documentElement.dataset['contrast'];
+  delete document.documentElement.dataset['motion'];
+  delete document.documentElement.dataset['spacing'];
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     configurable: true,
@@ -142,7 +142,7 @@ describe('component branch paths (backdrop, keyboard, IO, storage errors)', () =
   it('covers ComfortPanel invalid storage, 115% load, backdrop click, and storage throw', () => {
     window.localStorage.setItem('iu-comfort-prefs', '{broken-json');
     const { unmount } = render(<ComfortButton />);
-    expect(document.documentElement.dataset.textSize).toBe('100');
+    expect(document.documentElement.dataset['textSize']).toBe('100');
     unmount();
 
     window.localStorage.setItem(
@@ -150,7 +150,7 @@ describe('component branch paths (backdrop, keyboard, IO, storage errors)', () =
       JSON.stringify({ textSize: '115', highContrast: true }),
     );
     render(<ComfortButton />);
-    expect(document.documentElement.dataset.textSize).toBe('115');
+    expect(document.documentElement.dataset['textSize']).toBe('115');
     fireEvent.click(screen.getByRole('button', { name: /Accessibility and reading comfort/i }));
     fireEvent.click(screen.getByRole('dialog'));
     expect(screen.queryByRole('dialog')).toBeNull();

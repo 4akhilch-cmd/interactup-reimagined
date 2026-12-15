@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "LinkedIn Personal Branding",
   "description": "Profile optimisation, organic reach growth and CV reviews.",
-  "url": "https://interactup-woad.vercel.app/programmes/branding.html",
+  "url": "https://interactup-woad.vercel.app/programmes/branding",
   "programType": "Hard Skills & Careers",
   "provider": {
     "@type": "Organization",

@@ -103,8 +103,10 @@ describe('<Section />', () => {
 });
 
 describe('<Footer />', () => {
-  it('renders every real link from LINKS in the application portal', () => {
+  it('renders every real link from LINKS in the application portal once opened', async () => {
+    const user = userEvent.setup();
     render(<Footer />);
+    await user.click(screen.getByRole('button', { name: /Open all 14 links/i }));
     const hrefs = screen.getAllByRole('link').map((el) => el.getAttribute('href'));
     for (const url of Object.values(LINKS)) {
       expect(hrefs).toContain(url);

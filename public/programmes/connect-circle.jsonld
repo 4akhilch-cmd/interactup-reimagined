@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Connect Circle",
   "description": "Curated circles of 10-12 peers where strangers become real friends.",
-  "url": "https://interactup-woad.vercel.app/programmes/connect-circle.html",
+  "url": "https://interactup-woad.vercel.app/programmes/connect-circle",
   "programType": "Wellness & Global",
   "provider": {
     "@type": "Organization",

@@ -26,7 +26,13 @@ function navigateItem(item: FindItem, onClose: () => void): void {
     window.open(item.href, '_blank', 'noopener,noreferrer');
     return;
   }
-  const target = document.getElementById(item.href.slice(1));
+  if (item.href.startsWith('/')) {
+    window.location.assign(item.href);
+    return;
+  }
+  const targetId = item.href.replace(/^#/, '');
+  window.dispatchEvent(new CustomEvent('iu:open-disclosure', { detail: targetId }));
+  const target = document.getElementById(targetId);
   if (target && typeof target.scrollIntoView === 'function') {
     target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   }

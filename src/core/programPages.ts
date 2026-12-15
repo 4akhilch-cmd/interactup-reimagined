@@ -49,7 +49,7 @@ export function pickRelatedPrograms(program: Program, all: readonly Program[]): 
  * @returns Serializable JSON-LD object.
  */
 export function buildProgramJsonLd(program: Program): Record<string, unknown> {
-  const canonical = `${SITE_ORIGIN}/programmes/${program.id}.html`;
+  const canonical = `${SITE_ORIGIN}/programmes/${program.id}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'EducationalOccupationalProgram',
@@ -73,7 +73,7 @@ export function buildProgramJsonLd(program: Program): Record<string, unknown> {
 function renderRelatedCards(related: readonly Program[]): string {
   return related
     .map(
-      (r) => `<a class="pg-rel-card" href="/programmes/${escapeHtml(r.id)}.html">
+      (r) => `<a class="pg-rel-card" href="/programmes/${escapeHtml(r.id)}">
             <span class="pg-kicker">${escapeHtml(getTrackLabel(r.track))}</span>
             <h3>${escapeHtml(r.name)}</h3>
             <p>${escapeHtml(r.summary)}</p>
@@ -84,7 +84,7 @@ function renderRelatedCards(related: readonly Program[]): string {
 
 function renderProgramHead(program: Program): string {
   const title = `${program.name} — InteractUp`;
-  const canonical = `${SITE_ORIGIN}/programmes/${program.id}.html`;
+  const canonical = `${SITE_ORIGIN}/programmes/${program.id}`;
   return `<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -173,11 +173,12 @@ export function renderProgramHtml(program: Program, all: readonly Program[]): st
 export function buildSitemapXml(programs: readonly Program[], lastmod = '2026-12-15'): string {
   const staticEntries = [
     { loc: `${SITE_ORIGIN}/`, priority: '1.0' },
-    { loc: `${SITE_ORIGIN}/partners.html`, priority: '0.8' },
-    { loc: `${SITE_ORIGIN}/case-study.html`, priority: '0.8' },
+    { loc: `${SITE_ORIGIN}/partners`, priority: '0.8' },
+    { loc: `${SITE_ORIGIN}/case-study`, priority: '0.8' },
+    { loc: `${SITE_ORIGIN}/ops`, priority: '0.5' },
   ];
   const progEntries = programs.map((p) => ({
-    loc: `${SITE_ORIGIN}/programmes/${p.id}.html`,
+    loc: `${SITE_ORIGIN}/programmes/${p.id}`,
     priority: '0.7',
   }));
   const urls = [...staticEntries, ...progEntries]

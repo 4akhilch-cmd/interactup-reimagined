@@ -98,15 +98,100 @@ body {
 
 .ops-actions {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
 }
 
 .ops-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.6rem 1.1rem;
   border-radius: 999px;
+  border: 2px solid #141414;
   background: #141414;
   color: #f6efe0;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.ops-btn-secondary {
+  background: #fffdf8;
+  color: #141414;
+}
+
+.ops-local {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(20, 20, 20, 0.25);
+  border-radius: 4px;
+  background: #f3eee4;
+}
+
+.ops-local-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.ops-local-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ops-local-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: #3d3a35;
+}
+
+.ops-clear-btn {
+  min-height: 36px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #141414;
+  background: #fffdf8;
+  color: #141414;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ops-local-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ops-local-item {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid rgba(20, 20, 20, 0.2);
+  border-radius: 4px;
+  background: #fffdf8;
+  font-size: 0.85rem;
+}
+
+.ops-local-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.75rem;
+  color: #0f3b2c;
+  margin-bottom: 0.25rem;
+}
+
+.ops-local-msg {
+  margin: 0;
+  color: #2b2926;
 }

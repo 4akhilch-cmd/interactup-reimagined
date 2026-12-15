@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Live Projects",
   "description": "Multi-city stock, mystery and fixed-asset audits, market research and corporate collaborations.",
-  "url": "https://interactup-woad.vercel.app/programmes/live-projects.html",
+  "url": "https://interactup-woad.vercel.app/programmes/live-projects",
   "programType": "Execution & Startups",
   "provider": {
     "@type": "Organization",

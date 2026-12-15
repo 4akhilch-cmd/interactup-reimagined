@@ -140,14 +140,14 @@ describe('AudienceProvider & useAudience', () => {
       value: { register },
     });
     registerServiceWorker();
-    expect(register).toHaveBeenCalledWith('/sw.js');
+    expect(register).toHaveBeenCalledWith('/sw.js', { updateViaCache: 'none' });
 
     Object.defineProperty(document, 'readyState', { configurable: true, value: 'loading' });
     register.mockClear();
     registerServiceWorker();
     expect(register).not.toHaveBeenCalled();
     window.dispatchEvent(new Event('load'));
-    expect(register).toHaveBeenCalledWith('/sw.js');
+    expect(register).toHaveBeenCalledWith('/sw.js', { updateViaCache: 'none' });
     Object.defineProperty(document, 'readyState', { configurable: true, value: 'complete' });
   });
 });

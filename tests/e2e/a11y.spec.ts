@@ -102,7 +102,7 @@ test('case study judge page passes WCAG 2.2 AA and has keyboard before/after sli
   page,
 }) => {
   await page.setViewportSize({ width: 1200, height: 900 });
-  await page.goto('/case-study.html');
+  await page.goto('/case-study');
   await page.waitForSelector('h1');
 
   const results = await new AxeBuilder({ page })
@@ -157,7 +157,7 @@ test('prerendered programme pages pass WCAG 2.2 AA and link to apply + related',
 }) => {
   for (const slug of ['core', 'blueprint']) {
     await page.setViewportSize({ width: 1200, height: 900 });
-    await page.goto(`/programmes/${slug}.html`);
+    await page.goto(`/programmes/${slug}`);
     await page.waitForSelector('h1');
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -183,4 +183,76 @@ test('Speak Booth mode tabs expose proper tablist/tabpanel ARIA semantics', asyn
   await expect(page.getByRole('tabpanel')).toBeVisible();
   await tablist.getByRole('tab', { name: 'Mock Interview' }).click();
   await expect(page.getByRole('tabpanel')).toBeVisible();
+});
+
+test('clean URLs return 200 with zero console errors', async ({ page }) => {
+  const cleanPaths = [
+    '/case-study',
+    '/partners',
+    '/ops',
+    '/verify',
+    '/programmes/core',
+    '/programmes/blueprint',
+  ];
+  for (const path of cleanPaths) {
+    const errors: string[] = [];
+    const onError = (err: Error): void => {
+      errors.push(err.message);
+    };
+    const onConsole = (msg: { type: () => string; text: () => string }): void => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    };
+    page.on('pageerror', onError);
+    page.on('console', onConsole);
+    const res = await page.goto(path, { waitUntil: 'domcontentloaded' });
+    expect(res?.status(), `status for ${path}`).toBe(200);
+    expect(errors, `console errors on ${path}`).toEqual([]);
+    page.off('pageerror', onError);
+    page.off('console', onConsole);
+  }
+});
+
+test('Hindi mode at 360x740 has no button/pill overflow, no Anton, and heading line-height >= 1.35', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await page
+    .locator('.site-header')
+    .getByRole('button', { name: /हिन्दी/i })
+    .click();
+
+  const audit = await page.evaluate(() => {
+    const overflows: string[] = [];
+    document.querySelectorAll('button, a.btn, a.btn-poster, .lens-pill, .pe-pill').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      if (el.scrollWidth > el.clientWidth + 1) {
+        overflows.push(`${el.tagName}.${el.className}:${String(el.scrollWidth)}>${String(el.clientWidth)}`);
+      }
+    });
+    const badHeadings: string[] = [];
+    document.querySelectorAll('h1, h2, h3, .poster-display').forEach((el) => {
+      const cs = getComputedStyle(el);
+      const fs = parseFloat(cs.fontSize);
+      const lh = parseFloat(cs.lineHeight);
+      if (cs.fontFamily.toLowerCase().includes('anton')) {
+        badHeadings.push(`anton:${el.tagName}.${el.className}`);
+      }
+      if (fs > 0 && lh > 0 && lh / fs < 1.34) {
+        badHeadings.push(`lh:${el.tagName}.${el.className}=${(lh / fs).toFixed(2)}`);
+      }
+    });
+    return {
+      lang: document.documentElement.lang,
+      docOverflow: document.documentElement.scrollWidth - window.innerWidth,
+      overflows,
+      badHeadings,
+    };
+  });
+
+  expect(audit.lang).toBe('hi');
+  expect(audit.docOverflow).toBeLessThanOrEqual(1);
+  expect(audit.overflows).toEqual([]);
+  expect(audit.badHeadings).toEqual([]);
 });

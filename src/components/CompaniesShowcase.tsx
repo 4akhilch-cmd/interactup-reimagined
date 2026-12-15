@@ -1,139 +1,98 @@
 /**
  * @module components/CompaniesShowcase
- * Renders `#partners`: reach poster band, 6 real-content partnership models,
- * 3-step workflow, selectable `PROJECT_TRACKS` strip with `"Scope a project ↓"`
- * and `"Download partner one-pager"` CTAs, `IndiaHubMap`, and `<ProjectBriefBuilder />`.
+ * Renders `#partners`: compact row of the 4 core ways to partner, link to `/partners.html`
+ * for full details, and a collapsed disclosure drawer for the Project Brief Builder & map.
  */
-import { useState, type ReactElement } from 'react';
-import { PROJECT_TRACKS, type ProjectTrack } from '../content/impact';
+import { type ReactElement } from 'react';
 import { ProjectBriefBuilder } from '../features';
+import { DisclosureDrawer } from './DisclosureDrawer';
 import { IndiaHubMap } from './IndiaHubMap';
 import { isReducedMotion } from './motionPrefs';
-import { PartnerProcess, PartnerReachBand, PartnerWaysGrid } from './PartnerModels';
+import { PARTNER_WAYS } from './PartnerModels';
 import { Reveal } from './Reveal';
 
-function TrackCard({
-  track,
-  index,
-  selected,
-  onSelect,
-}: {
-  readonly track: ProjectTrack;
-  readonly index: number;
-  readonly selected: boolean;
-  readonly onSelect: () => void;
-}): ReactElement {
-  const isPast = track.status === 'Past live project';
+const CORE_PARTNER_WAYS = PARTNER_WAYS.slice(0, 4);
+
+function openBriefForTrack(trackId: string): void {
+  window.dispatchEvent(new CustomEvent('iu:open-disclosure', { detail: 'brief' }));
+  window.dispatchEvent(new CustomEvent('iu:select-track', { detail: trackId }));
+  requestAnimationFrame(() => {
+    const target = document.getElementById('brief');
+    if (target && typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+  });
+}
+
+function PartnerWaysCompactRow(): ReactElement {
   return (
-    <button
-      type="button"
-      className={selected ? 'paper-card bento-card bento-card-selected' : 'paper-card bento-card'}
-      aria-pressed={selected}
-      onClick={onSelect}
-    >
-      <div className="bento-top">
-        <span className="card-index">{String(index + 1).padStart(2, '0')}</span>
-        <span className={isPast ? 'track-badge track-badge-past' : 'track-badge'}>
-          {track.status}
-        </span>
-      </div>
-      <h4 className="bento-title">{track.name}</h4>
-      <p className="bento-summary">{track.summary}</p>
-    </button>
+    <div className="partner-ways-compact" role="region" aria-label="Ways to partner">
+      {CORE_PARTNER_WAYS.map((way, idx) => (
+        <article key={way.id} className="paper-card partner-way-compact-card">
+          <span className="card-index">{String(idx + 1).padStart(2, '0')}</span>
+          <h3 className="partner-way-title">{way.title}</h3>
+          <p className="partner-way-brief">{way.whatYouGet}</p>
+          <button
+            type="button"
+            className="link-underlined partner-way-btn"
+            onClick={() => {
+              openBriefForTrack(way.trackId);
+            }}
+          >
+            Scope this track →
+          </button>
+        </article>
+      ))}
+    </div>
   );
 }
 
-function dispatchAndScroll(trackId: string): void {
-  window.dispatchEvent(new CustomEvent('iu:select-track', { detail: trackId }));
-  const target = document.getElementById('brief-builder-anchor');
-  if (target && typeof target.scrollIntoView === 'function') {
-    target.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-  }
-}
-
-interface ProjectTracksStripProps {
-  readonly selectedId: string;
-  readonly onSelect: (id: string) => void;
-  readonly onScope: () => void;
-}
-
-function ProjectTracksStrip({
-  selectedId,
-  onSelect,
-  onScope,
-}: ProjectTracksStripProps): ReactElement {
+function PartnerActions(): ReactElement {
   return (
-    <>
-      <h3 className="partner-subhead">Live project tracks</h3>
-      <div className="bento-grid" role="region" aria-label="Live project tracks">
-        {PROJECT_TRACKS.map((track, idx) => (
-          <TrackCard
-            key={track.id}
-            track={track}
-            index={idx}
-            selected={track.id === selectedId}
-            onSelect={() => {
-              onSelect(track.id);
-            }}
-          />
-        ))}
-      </div>
-      <div className="companies-scope-row">
-        <button type="button" className="btn btn-ink" onClick={onScope}>
-          Scope a project ↓
-        </button>
-        <a
-          className="btn btn-secondary"
-          href="/partners.html"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download partner one-pager
-        </a>
-      </div>
-    </>
+    <div className="companies-scope-row">
+      <button
+        type="button"
+        className="btn btn-ink"
+        onClick={() => {
+          openBriefForTrack('mystery');
+        }}
+      >
+        Scope a project
+      </button>
+      <a className="btn btn-outline" href="/partners" target="_blank" rel="noopener noreferrer">
+        Full partner details →
+      </a>
+    </div>
   );
 }
 
 /**
- * Renders the `#partners` showcase, reach poster band, partnership models, workflow,
- * project tracks, printable one-pager CTA, India map, and brief builder.
+ * Renders the compact `#partners` showcase: 4 ways to partner, link to full partner
+ * details, and a collapsed disclosure containing the Project Brief Builder and hub map.
  * @returns The partners showcase layout.
  */
 export function CompaniesShowcase(): ReactElement {
-  const [selectedId, setSelectedId] = useState<string>(PROJECT_TRACKS[0]?.id ?? 'mystery');
-
-  const handleSelectAndScope = (trackId: string): void => {
-    setSelectedId(trackId);
-    dispatchAndScroll(trackId);
-  };
-
   return (
     <div className="companies-stack">
       <Reveal>
-        <PartnerReachBand />
+        <PartnerWaysCompactRow />
+        <PartnerActions />
       </Reveal>
-      <Reveal>
-        <PartnerWaysGrid onSelectTrack={handleSelectAndScope} />
-      </Reveal>
-      <Reveal>
-        <PartnerProcess />
-      </Reveal>
-      <Reveal>
-        <ProjectTracksStrip
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-          onScope={() => {
-            dispatchAndScroll(selectedId);
-          }}
-        />
-      </Reveal>
-      <Reveal className="companies-lower">
-        <IndiaHubMap />
-        <div id="brief-builder-anchor" className="brief-slot">
-          <ProjectBriefBuilder />
+      <DisclosureDrawer
+        id="brief"
+        aliasIds={['brief-builder-anchor']}
+        kicker="Project Brief Builder · 5 Metros + 45+ Chapters"
+        title="Scope a Pan-India Project"
+        teaser="Pick your track, cities and timeline to generate a structured WhatsApp brief."
+        openLabel="Open brief builder →"
+      >
+        <div className="companies-lower">
+          <IndiaHubMap />
+          <div className="brief-slot">
+            <ProjectBriefBuilder />
+          </div>
         </div>
-      </Reveal>
+      </DisclosureDrawer>
     </div>
   );
 }

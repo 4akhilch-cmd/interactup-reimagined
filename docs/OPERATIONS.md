@@ -4,6 +4,25 @@ This 1-page guide lets InteractUp's team update live competitions, announcements
 
 ---
 
+## Connect your Google Sheet in 10 minutes
+
+Use the ready-made script in `ops/google-apps-script.gs` to connect both your live content feed and your enquiry inbox from a single Google Sheet:
+
+1. Create a new Google Sheet in your team's Google Drive and name it **InteractUp Ops**.
+2. Create an **`Enquiries`** tab (Row 1 headers: `submittedAt`, `type`, `name`, `email`, `org`, `city`, `trackId`, `message`, `userAgent`) and a **`Content`** tab (or separate `competitions`, `announcements`, and `events` tabs using the columns listed below).
+3. In the top menu bar of the Sheet, open **Extensions → Apps Script**.
+4. Delete any placeholder `myFunction` code in the editor and paste the full contents of `ops/google-apps-script.gs`, then press **Save**.
+5. In the top-right corner of Apps Script, choose **Deploy → New deployment**, select type **Web app**, set **Execute as** to **Me**, and set **Who has access** to **Anyone**. Click **Deploy** and approve the Google permission prompt.
+6. Copy the generated Web app URL (it ends in `/exec`).
+7. Open your Vercel project → **Settings → Environment Variables** and add these two variables (for **Production** and **Preview**):
+   - **`ENQUIRY_WEBHOOK_URL`** — paste your `/exec` Web app URL (receives `POST /api/enquiry` submissions from campus, partner brief, and member forms and appends rows to `Enquiries`).
+   - **`CONTENT_SHEET_CSV_URL`** — paste the same `/exec` Web app URL (or your Sheet's published CSV link; serves `GET /api/content` as CSV).
+8. Trigger one redeploy in Vercel.
+9. Open **`/ops.html`** on your live site and confirm both rows show **Connected** (backed by boolean-only `GET /api/health`).
+10. Submit one test campus enquiry or partner brief: confirm the row appears in the `Enquiries` tab and that the form still offers **Chat now on WhatsApp** as a secondary option.
+
+---
+
 ## 1. Edit Live Site Content from a Google Sheet (`CONTENT_SHEET_CSV_URL`)
 
 ### Step A — Create one Google Sheet with 3 tabs

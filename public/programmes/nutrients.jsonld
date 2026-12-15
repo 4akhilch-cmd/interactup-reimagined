@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Mind Nutrients",
   "description": "Invite-only peer sessions on financial valuation, the latest AI tools and business strategy.",
-  "url": "https://interactup-woad.vercel.app/programmes/nutrients.html",
+  "url": "https://interactup-woad.vercel.app/programmes/nutrients",
   "programType": "Hard Skills & Careers",
   "provider": {
     "@type": "Organization",

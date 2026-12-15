@@ -11,6 +11,8 @@ export interface TypedFallbackProps {
   readonly lang?: BoothLangCode;
   readonly onSubmit: (text: string, elapsedSeconds: number) => void;
   readonly onCancel: () => void;
+  readonly onTrySample?: () => void;
+  readonly sampleLabel?: string;
 }
 
 /** Computes elapsed typing duration in seconds, clamped to a minimum of 5 s. */
@@ -18,13 +20,50 @@ function elapsedTypingSeconds(startedAt: number): number {
   return Math.max(5, Math.round((Date.now() - startedAt) / 1000));
 }
 
+function TypedFooter({
+  wordCount,
+  onCancel,
+  onTrySample,
+  sampleLabel,
+}: {
+  readonly wordCount: number;
+  readonly onCancel: () => void;
+  readonly onTrySample?: () => void;
+  readonly sampleLabel: string;
+}): ReactElement {
+  return (
+    <div className="sb-typed-footer">
+      <p className="sb-muted">{wordCount} words typed</p>
+      <div className="sb-actions">
+        <button type="button" className="sb-btn sb-btn-ghost" onClick={onCancel}>
+          Back
+        </button>
+        {onTrySample && (
+          <button type="button" className="sb-btn sb-btn-amber" onClick={onTrySample}>
+            {sampleLabel}
+          </button>
+        )}
+        <button type="submit" className="sb-btn sb-btn-primary" disabled={wordCount === 0}>
+          Score my response
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Textarea fallback that scores typed responses using typing duration for WPM.
- * @param props - Submission and cancel handlers.
+ * @param props - Submission, cancel, and optional sample handlers.
  * @returns The typed Speak Booth form.
  */
 export function TypedFallback(props: TypedFallbackProps): ReactElement {
-  const { lang = 'en-IN', onSubmit, onCancel } = props;
+  const {
+    lang = 'en-IN',
+    onSubmit,
+    onCancel,
+    onTrySample,
+    sampleLabel = 'No mic? Try a 25-second sample',
+  } = props;
   const [text, setText] = useState('');
   const startedAtRef = useRef<number>(0);
   const wordCount = tokenizeWords(text, lang).length;
@@ -49,17 +88,12 @@ export function TypedFallback(props: TypedFallbackProps): ReactElement {
           setText(e.target.value);
         }}
       />
-      <div className="sb-typed-footer">
-        <p className="sb-muted">{wordCount} words typed</p>
-        <div className="sb-actions">
-          <button type="button" className="sb-btn sb-btn-ghost" onClick={onCancel}>
-            Back
-          </button>
-          <button type="submit" className="sb-btn sb-btn-primary" disabled={wordCount === 0}>
-            Score my response
-          </button>
-        </div>
-      </div>
+      <TypedFooter
+        wordCount={wordCount}
+        onCancel={onCancel}
+        onTrySample={onTrySample}
+        sampleLabel={sampleLabel}
+      />
     </form>
   );
 }

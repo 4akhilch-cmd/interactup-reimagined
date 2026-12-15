@@ -9,13 +9,12 @@ import { CompaniesShowcase } from '../../src/components/CompaniesShowcase';
 import { CompetitionsStrip } from '../../src/components/CompetitionsStrip';
 import { FoundersJourney } from '../../src/components/FoundersJourney';
 import { MemberBenefits } from '../../src/components/MemberBenefits';
-import { PARTNER_STEPS, PARTNER_WAYS } from '../../src/components/PartnerModels';
+import { PARTNER_WAYS } from '../../src/components/PartnerModels';
 import { Reveal } from '../../src/components/Reveal';
 import {
   CAMPUS_BENEFITS,
   MEMBER_BENEFITS,
   OTHER_HUBS_LABEL,
-  PROJECT_TRACKS,
 } from '../../src/content/impact';
 import { LINKS } from '../../src/content/links';
 import { COMPETITIONS } from '../../src/content/programs';
@@ -76,34 +75,26 @@ describe('<CollegesStepper />', () => {
 });
 
 describe('<CompaniesShowcase />', () => {
-  it('renders reach poster band, ways to partner, workflow, project tracks, one-pager CTA, and dispatches iu:select-track', async () => {
+  it('renders 4 compact ways to partner, partner details link, and opens brief builder on track click', async () => {
     const user = userEvent.setup();
     const handler = vi.fn();
     window.addEventListener('iu:select-track', handler);
 
     render(<CompaniesShowcase />);
-    expect(screen.getByText('6,000+')).toBeTruthy();
-    for (const way of PARTNER_WAYS) {
+    for (const way of PARTNER_WAYS.slice(0, 4)) {
       expect(screen.getAllByText(way.title).length).toBeGreaterThanOrEqual(1);
     }
-    for (const step of PARTNER_STEPS) {
-      expect(screen.getByText(step.title)).toBeTruthy();
-    }
-    for (const track of PROJECT_TRACKS) {
-      expect(screen.getAllByText(track.name).length).toBeGreaterThanOrEqual(1);
-    }
     expect(
-      screen.getByRole('link', { name: /Download partner one-pager/i }).getAttribute('href'),
-    ).toBe('/partners.html');
-
-    await user.click(screen.getByRole('button', { name: /Stock Audit/i }));
-    await user.click(screen.getByRole('button', { name: /Scope a project/i }));
-    expect(handler).toHaveBeenCalledOnce();
-    const evt = handler.mock.calls[0]?.[0] as CustomEvent<string>;
-    expect(evt.detail).toBe('stock');
+      screen.getByRole('link', { name: /Full partner details/i }).getAttribute('href'),
+    ).toBe('/partners');
 
     const wayButtons = screen.getAllByRole('button', { name: /Scope this track/i });
     await user.click(wayButtons[0]!);
+    expect(handler).toHaveBeenCalledOnce();
+    const evt = handler.mock.calls[0]?.[0] as CustomEvent<string>;
+    expect(evt.detail).toBe(PARTNER_WAYS[0]!.trackId);
+
+    await user.click(screen.getByRole('button', { name: /^Scope a project$/i }));
     expect(handler).toHaveBeenCalledTimes(2);
     window.removeEventListener('iu:select-track', handler);
 
@@ -116,8 +107,14 @@ describe('<CompaniesShowcase />', () => {
 });
 
 describe('<MemberBenefits />', () => {
-  it('renders all member benefits, Coming soon pills, and WhatsApp + member form CTAs', () => {
+  it('renders top 3 member benefits by default, expands to all 8, and links WhatsApp + member form', async () => {
+    const user = userEvent.setup();
     render(<MemberBenefits />);
+    expect(screen.getByText(MEMBER_BENEFITS[0]!.text)).toBeTruthy();
+    expect(screen.getByText(MEMBER_BENEFITS[2]!.text)).toBeTruthy();
+    expect(screen.queryByText(MEMBER_BENEFITS[7]!.text)).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: /See all 8/i }));
     for (const item of MEMBER_BENEFITS) {
       expect(screen.getByText(item.text)).toBeTruthy();
     }

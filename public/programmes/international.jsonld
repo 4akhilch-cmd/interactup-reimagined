@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "InteractUp International",
   "description": "Monthly international youth conferences uniting delegates across countries.",
-  "url": "https://interactup-woad.vercel.app/programmes/international.html",
+  "url": "https://interactup-woad.vercel.app/programmes/international",
   "programType": "Wellness & Global",
   "provider": {
     "@type": "Organization",

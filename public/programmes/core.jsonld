@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Core Student Community",
   "description": "Mock interviews, national speaking competitions and peer learning across every academic stream.",
-  "url": "https://interactup-woad.vercel.app/programmes/core.html",
+  "url": "https://interactup-woad.vercel.app/programmes/core",
   "programType": "Soft Skills & Stage",
   "provider": {
     "@type": "Organization",

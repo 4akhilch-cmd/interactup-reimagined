@@ -7,18 +7,18 @@ import { z } from 'zod';
 
 /** Strict payload for a Speak Booth practice certificate (never stored server-side). */
 export const CertificatePayloadSchema = z.object({
-  name: z.string().trim().min(2, 'Enter your name for the certificate.').max(80),
+  name: z.string().trim().min(2, 'Enter your name for the Practice Scorecard.').max(80),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be YYYY-MM-DD.'),
   score: z.number().int().min(0).max(100),
   streak: z.number().int().min(0).max(365),
   week: z.number().int().min(1).max(53).optional(),
 });
 
-/** Validated certificate payload. */
+/** Validated Practice Scorecard payload. */
 export type CertificatePayload = z.infer<typeof CertificatePayloadSchema>;
 
 /** Verification verdict rendered on `/verify?c=...`. */
-export type VerifyVerdict = 'valid' | 'unverified' | 'invalid';
+export type VerifyVerdict = 'valid' | 'tampered' | 'unknown';
 
 /** Response returned by `POST /api/cert`. */
 export interface CertApiResponse {
@@ -78,8 +78,8 @@ export function buildLinkedInCertUrl(
   const weekSuffix = payload.week ? ` (Week ${String(payload.week)} stage)` : '';
   const title =
     payload.streak >= 3
-      ? `InteractUp Speak Booth — ${String(payload.streak)}-Day Practice Streak${weekSuffix}`
-      : `InteractUp Speak Booth — Practice Record${weekSuffix}`;
+      ? `InteractUp Speak Booth — ${String(payload.streak)}-Day Practice Scorecard${weekSuffix}`
+      : `InteractUp Speak Booth — Practice Scorecard${weekSuffix}`;
   const qs = new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: title,
@@ -102,14 +102,18 @@ function escapeHtml(raw: string): string {
 }
 
 function verdictMeta(verdict: VerifyVerdict): { readonly badge: string; readonly cls: string } {
-  if (verdict === 'valid') return { badge: 'Valid · Verified Practice Record', cls: 'vc-valid' };
-  if (verdict === 'unverified') {
-    return { badge: 'Practice Record · Unverified (no signing key set)', cls: 'vc-unverified' };
+  if (verdict === 'valid') return { badge: 'Valid · Verified Practice Scorecard', cls: 'vc-valid' };
+  if (verdict === 'unknown') {
+    return { badge: 'Unknown · Practice Scorecard (unverified)', cls: 'vc-unverified' };
   }
-  return { badge: 'Invalid · Signature Mismatch', cls: 'vc-invalid' };
+  return { badge: 'Tampered · Signature Mismatch', cls: 'vc-invalid' };
 }
 
-/** Renders the CSP-safe Paper + Poster A4 landscape certificate & verification page. */
+/** Honest disclaimer line shown on every Practice Scorecard and `/verify` page. */
+export const SCORECARD_DISCLAIMER =
+  'A verified record of a Speak Booth practice round — not an InteractUp award.';
+
+/** Renders the CSP-safe Paper + Poster A4 landscape Practice Scorecard & verification page. */
 export function renderVerifyHtml(
   verdict: VerifyVerdict,
   payload: CertificatePayload | null,
@@ -117,21 +121,24 @@ export function renderVerifyHtml(
 ): string {
   const meta = verdictMeta(verdict);
   const weekLine = payload?.week ? ` · Week ${String(payload.week)} stage` : '';
-  const body = payload
-    ? [
-        `<p class="vc-kicker">InteractUp Speak Booth${weekLine} · Practice Record</p>`,
-        `<h1 class="vc-name">${escapeHtml(payload.name)}</h1>`,
-        `<p class="vc-stat">Best score: <strong>${String(payload.score)}/100</strong> · Streak: <strong>${String(payload.streak)} days</strong> · Recorded: <strong>${escapeHtml(payload.date)}</strong></p>`,
-        `<p class="vc-id">Record ID: <code>${escapeHtml(certId)}</code></p>`,
-        `<p class="vc-honest">Honest note: this certificate verifies self-guided speaking practice in the InteractUp Speak Booth. It is not an official InteractUp programme or fellowship credential.</p>`,
-      ].join('')
-    : '<h1 class="vc-name">Invalid certificate link</h1><p class="vc-honest">This verification token is missing, malformed, or tampered with.</p>';
+  const rejectedTitle =
+    verdict === 'tampered' ? 'Tampered Practice Scorecard link' : 'Unknown Practice Scorecard link';
+  const body =
+    payload && verdict !== 'tampered'
+      ? [
+          `<p class="vc-kicker">InteractUp Speak Booth${weekLine} · Practice Scorecard</p>`,
+          `<h1 class="vc-name">${escapeHtml(payload.name)}</h1>`,
+          `<p class="vc-stat">Best score: <strong>${String(payload.score)}/100</strong> · Streak: <strong>${String(payload.streak)} days</strong> · Recorded: <strong>${escapeHtml(payload.date)}</strong></p>`,
+          `<p class="vc-id">Scorecard ID: <code>${escapeHtml(certId)}</code></p>`,
+          `<p class="vc-honest">${SCORECARD_DISCLAIMER}</p>`,
+        ].join('')
+      : `<h1 class="vc-name">${rejectedTitle}</h1><p class="vc-honest">This verification token is missing, malformed, or tampered with. ${SCORECARD_DISCLAIMER}</p>`;
 
   return [
     '<!doctype html><html lang="en"><head><meta charset="UTF-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
     '<meta name="robots" content="noindex,nofollow" />',
-    '<title>InteractUp Speak Booth — Verify Practice Record</title>',
+    '<title>InteractUp Speak Booth — Verify Practice Scorecard</title>',
     '<link rel="stylesheet" href="/verify.css" /></head><body>',
     '<main class="vc-sheet">',
     `<p class="vc-badge ${meta.cls}">${escapeHtml(meta.badge)}</p>`,

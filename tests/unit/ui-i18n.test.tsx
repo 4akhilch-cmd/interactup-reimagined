@@ -27,8 +27,15 @@ describe('EN | हिं UI language toggle', () => {
     expect(window.localStorage.getItem('iu-ui-lang')).toBe('hi');
     expect(screen.getByText(UI_STRINGS.hi.heroTitleAccent)).toBeTruthy();
     expect(screen.getByText(UI_STRINGS.hi.faqTitle)).toBeTruthy();
-    expect(screen.getByText(/हाँ। InteractUp से जुड़ना 100% फ्री है/i)).toBeTruthy();
     expect(screen.getByText('स्टूडेंट')).toBeTruthy();
+    const firstQ = Object.values(UI_STRINGS.hi.faqQuestions)[0] ?? '';
+    const firstFaqBtn = await screen.findByRole(
+      'button',
+      { name: new RegExp(firstQ.slice(0, 12), 'i') },
+      { timeout: 6000 },
+    );
+    await user.click(firstFaqBtn);
+    expect(screen.getByText(/हाँ। InteractUp से जुड़ना 100% फ्री है/i)).toBeTruthy();
 
     await user.click(screen.getByRole('button', { name: 'English' }));
     expect(document.documentElement.lang).toBe('en');

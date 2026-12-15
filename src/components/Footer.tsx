@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactElement, type RefObject } from '
 import { MISSION } from '../content/impact';
 import { LINKS, type Cta } from '../content/links';
 import { ComfortButton } from './ComfortPanel';
+import { DisclosureDrawer } from './DisclosureDrawer';
 import { isReducedMotion } from './motionPrefs';
 import { useUiLang } from './useUiLang';
 
@@ -150,16 +151,34 @@ export function Footer(): ReactElement {
     <footer id="join" className="site-footer" aria-labelledby="join-heading">
       <JoinPosterBanner />
       <div className="container footer-portal">
-        <div className="footer-grid">
-          {PORTAL_GROUPS.map((group) => (
-            <PortalColumn key={group.title} group={group} />
-          ))}
+        <DisclosureDrawer
+          id="portal"
+          kicker="All 14 Official Forms & Socials"
+          title="Application & Community Portal"
+          teaser="Direct links to WhatsApp communities, speaking forms, theatre, careers & founder tracks."
+          openLabel="Open all 14 links →"
+        >
+          <div className="footer-grid">
+            {PORTAL_GROUPS.map((group) => (
+              <PortalColumn key={group.title} group={group} />
+            ))}
+          </div>
+        </DisclosureDrawer>
+        <div className="footer-judges" aria-label="For judges and InteractUp staff">
+          <span className="footer-judges-label">For judges &amp; InteractUp staff:</span>
+          <a href="/case-study">Case study</a>
+          <span aria-hidden="true">·</span>
+          <a href="/ops">Ops console</a>
+          <span aria-hidden="true">·</span>
+          <a href="/verify">Verify a scorecard</a>
+          <span aria-hidden="true">·</span>
+          <a href="/api/health">System health</a>
         </div>
         <div className="footer-bottom">
           <span>InteractUp — Global Public Speaking &amp; Leadership Community</span>
           <span className="footer-bottom-links">
-            <a href="/case-study.html">Case study: old site vs new</a>
-            <a href="/partners.html">Partner One-Pager (A4)</a>
+            <a href="/case-study">Case study: old site vs new</a>
+            <a href="/partners">Partner One-Pager (A4)</a>
             <ComfortButton />
           </span>
         </div>

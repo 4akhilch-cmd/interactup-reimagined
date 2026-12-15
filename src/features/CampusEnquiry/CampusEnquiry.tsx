@@ -5,6 +5,7 @@
  */
 import { useState, type ReactElement, type SyntheticEvent } from 'react';
 import { buildEnquiryWhatsAppUrl, EnquiryRequestSchema } from '../../core/enquiry';
+import { recordLocalEnquiry } from '../../core/local-enquiries';
 import { submitEnquiry } from '../../lib/api-client';
 import './campus-enquiry.css';
 
@@ -29,6 +30,7 @@ const INITIAL: CampusFormValues = {
 interface SubmitStatus {
   readonly kind: 'idle' | 'submitting' | 'done' | 'error';
   readonly text: string;
+  readonly delivered?: boolean;
   readonly whatsapp?: string;
 }
 
@@ -73,13 +75,21 @@ async function sendCampusForm(values: CampusFormValues): Promise<SubmitStatus> {
       text: checked.error.issues[0]?.message ?? 'Please fill all required fields.',
     };
   }
+  recordLocalEnquiry({
+    type: 'college',
+    name: checked.data.name,
+    org: checked.data.org ?? '',
+    city: checked.data.city ?? '',
+    trackId: '',
+    message: checked.data.message,
+  });
   const res = await submitEnquiry(checked.data);
   const whatsapp = res.whatsapp ?? buildEnquiryWhatsAppUrl(checked.data);
-  const text =
-    res.ok && res.delivered
-      ? 'Campus chapter enquiry received! Our partnerships team will reach out shortly.'
-      : 'Your brief is ready — send on WhatsApp to finish instantly.';
-  return { kind: 'done', text, whatsapp };
+  const delivered = Boolean(res.ok && res.delivered);
+  const text = delivered
+    ? 'Campus chapter enquiry received! Our partnerships team will reach out shortly.'
+    : 'Your brief is ready — send on WhatsApp to finish instantly.';
+  return { kind: 'done', text, delivered, whatsapp };
 }
 
 function CampusGridInputs({
@@ -164,7 +174,7 @@ function CampusStatusBox({ status }: { readonly status: SubmitStatus }): ReactEl
           target="_blank"
           rel="noopener noreferrer"
         >
-          Send on WhatsApp to finish
+          {status.delivered ? 'Chat now on WhatsApp' : 'Send on WhatsApp to finish'}
         </a>
       )}
     </div>

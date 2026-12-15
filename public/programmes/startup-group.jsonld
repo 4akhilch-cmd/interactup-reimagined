@@ -3,7 +3,7 @@
   "@type": "EducationalOccupationalProgram",
   "name": "Start-Up Group",
   "description": "Early-stage startups meet funding expos, VC pathways and pitch arenas.",
-  "url": "https://interactup-woad.vercel.app/programmes/startup-group.html",
+  "url": "https://interactup-woad.vercel.app/programmes/startup-group",
   "programType": "Execution & Startups",
   "provider": {
     "@type": "Organization",

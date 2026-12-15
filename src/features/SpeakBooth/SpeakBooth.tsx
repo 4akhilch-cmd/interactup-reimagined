@@ -11,6 +11,7 @@ import { useSpeechSession, type SpeechSessionState } from '../../hooks/useSpeech
 import { DebateDuo } from './DebateDuo';
 import { LanguagePicker } from './LanguagePicker';
 import { MockInterview } from './MockInterview';
+import { ModeTabs, type BoothMode } from './ModeTabs';
 import { ResultCard } from './ResultCard';
 import { SharedCardBanner } from './SharedCardBanner';
 import { TimerRing } from './TimerRing';
@@ -23,8 +24,12 @@ function MicIcon(): ReactElement {
   return (
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="2" />
-      <path d="M5 11a7 7 0 0 0 14 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M12 18v3M9 21h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path
+        d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -44,9 +49,14 @@ function LiveTranscriptPanel({ session }: { readonly session: SpeechSessionState
       ? `Listening in ${langMeta.nativeLabel} (${langMeta.code}) — start speaking...`
       : chrome.transcriptPlaceholder;
 
+  const title =
+    session.phase === 'sampling'
+      ? `${chrome.liveTranscript} · Sample speech`
+      : chrome.liveTranscript;
+
   return (
     <div className="sb-col-right">
-      <p className="sb-transcript-title">{chrome.liveTranscript}</p>
+      <p className="sb-transcript-title">{title}</p>
       <p ref={boxRef} className="sb-live-transcript" aria-live="polite">
         {session.transcript || placeholder}
       </p>
@@ -75,15 +85,19 @@ function IdleControls({ session }: { readonly session: SpeechSessionState }): Re
           ? 'Your browser will ask for microphone permission first — all audio stays locally in your browser.'
           : 'Voice works best in Chrome / Edge / Android. Typed mode works in every browser and language.'}
       </p>
-      <button type="button" className="sb-btn sb-btn-ghost" onClick={session.openTypedMode}>
-        {chrome.typeInstead}
-      </button>
+      <div className="sb-actions">
+        <button type="button" className="sb-btn sb-btn-amber" onClick={session.runSample}>
+          No mic? Try a 25-second sample
+        </button>
+        <button type="button" className="sb-btn sb-btn-ghost" onClick={session.openTypedMode}>
+          {chrome.typeInstead}
+        </button>
+      </div>
     </div>
   );
 }
 
-/** Renders the active left-column controls for idle, countdown, recording or typing. */
-function BoothControls({ session }: { readonly session: SpeechSessionState }): ReactElement {
+function ActiveStageView({ session }: { readonly session: SpeechSessionState }): ReactElement {
   const { lang } = useUiLang();
   const chrome = BOOTH_CHROME[lang];
   if (session.phase === 'countdown') {
@@ -94,23 +108,43 @@ function BoothControls({ session }: { readonly session: SpeechSessionState }): R
       </div>
     );
   }
-  if (session.phase === 'recording') {
-    return (
-      <div className="sb-recording-stage">
-        <TimerRing
-          secondsLeft={session.secondsLeft}
-          totalSeconds={session.totalSeconds}
-          micLevels={session.micLevels}
-        />
+  const isSample = session.phase === 'sampling';
+  return (
+    <div className="sb-recording-stage" role={isSample ? 'status' : undefined}>
+      {isSample && <span className="sb-category">Sample speech</span>}
+      <TimerRing
+        secondsLeft={session.secondsLeft}
+        totalSeconds={isSample ? 25 : session.totalSeconds}
+        micLevels={session.micLevels}
+      />
+      {isSample ? (
+        <p className="sb-muted">Playing 25-second sample speech — scoring next…</p>
+      ) : (
         <button type="button" className="sb-btn sb-btn-amber" onClick={session.stopRecording}>
           {chrome.finishScore}
         </button>
-      </div>
-    );
+      )}
+    </div>
+  );
+}
+
+/** Renders the active left-column controls for idle, countdown, recording, sampling or typing. */
+function BoothControls({ session }: { readonly session: SpeechSessionState }): ReactElement {
+  if (
+    session.phase === 'countdown' ||
+    session.phase === 'recording' ||
+    session.phase === 'sampling'
+  ) {
+    return <ActiveStageView session={session} />;
   }
   if (session.phase === 'typing') {
     return (
-      <TypedFallback lang={session.lang} onSubmit={session.submitTyped} onCancel={session.reset} />
+      <TypedFallback
+        lang={session.lang}
+        onSubmit={session.submitTyped}
+        onCancel={session.reset}
+        onTrySample={session.runSample}
+      />
     );
   }
   return <IdleControls session={session} />;
@@ -121,7 +155,8 @@ function BoothWorkspace({ session }: { readonly session: SpeechSessionState }): 
   const { lang } = useUiLang();
   const chrome = BOOTH_CHROME[lang];
   const langMeta = resolveBoothLanguage(session.lang);
-  const busy = session.phase === 'countdown' || session.phase === 'recording';
+  const busy =
+    session.phase === 'countdown' || session.phase === 'recording' || session.phase === 'sampling';
   return (
     <div className="sb-workspace">
       <div className="sb-col-left">
@@ -151,53 +186,6 @@ function BoothWorkspace({ session }: { readonly session: SpeechSessionState }): 
   );
 }
 
-type BoothMode = 'solo' | 'debate' | 'interview';
-
-const BOOTH_MODES: readonly { readonly id: BoothMode; readonly label: string }[] = [
-  { id: 'solo', label: 'Solo 30 s' },
-  { id: 'debate', label: 'Debate Duo' },
-  { id: 'interview', label: 'Mock Interview' },
-];
-
-function ModeTabs({
-  mode,
-  onChange,
-}: {
-  readonly mode: BoothMode;
-  readonly onChange: (next: BoothMode) => void;
-}): ReactElement {
-  const onKey = (idx: number, key: string): void => {
-    if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
-    const step = key === 'ArrowRight' ? 1 : -1;
-    const next = BOOTH_MODES[(idx + step + BOOTH_MODES.length) % BOOTH_MODES.length];
-    if (next) onChange(next.id);
-  };
-  return (
-    <div className="sb-mode-tabs" role="tablist" aria-label="Speak Booth practice modes">
-      {BOOTH_MODES.map((m, idx) => (
-        <button
-          key={m.id}
-          id={`sb-tab-${m.id}`}
-          type="button"
-          role="tab"
-          aria-selected={mode === m.id}
-          aria-controls="sb-tabpanel"
-          tabIndex={mode === m.id ? 0 : -1}
-          className={mode === m.id ? 'sb-lang-btn sb-lang-btn-active' : 'sb-lang-btn'}
-          onClick={() => {
-            onChange(m.id);
-          }}
-          onKeyDown={(e) => {
-            onKey(idx, e.key);
-          }}
-        >
-          {m.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function renderModeBody(mode: BoothMode, session: SpeechSessionState): ReactElement {
   if (mode === 'debate') return <DebateDuo lang={session.lang} onLang={session.setLang} />;
   if (mode === 'interview') return <MockInterview lang={session.lang} />;
@@ -207,6 +195,7 @@ function renderModeBody(mode: BoothMode, session: SpeechSessionState): ReactElem
         lang={session.lang}
         topic={session.topic}
         weeklyStageWeek={session.weeklyStageWeek}
+        isSample={session.isSample}
         transcript={session.transcript}
         score={session.score}
         onRetry={session.shuffleTopic}

@@ -56,15 +56,15 @@ describe('core edge branches (booth-lang, csv, insights, debate, ladder, card-pa
     expect(parseCsv('')).toEqual([]);
     expect(parseCsv('a,b\r\n"hello, ""world""",2\r\n')).toEqual([{ a: 'hello, "world"', b: '2' }]);
 
-    const slow = scoreSpeech({ transcript: 'one two three', durationSec: 30, lang: 'en-IN' });
+    const slow = scoreSpeech({ transcript: 'one two three', durationSeconds: 30, lang: 'en-IN' });
     const fast = scoreSpeech({
       transcript: Array.from({ length: 120 }, () => 'word').join(' '),
-      durationSec: 30,
+      durationSeconds: 30,
       lang: 'en-IN',
     });
     const ideal = scoreSpeech({
       transcript: Array.from({ length: 65 }, () => 'clear').join(' '),
-      durationSec: 30,
+      durationSeconds: 30,
       lang: 'en-IN',
     });
     expect(slow.overall).toBeGreaterThanOrEqual(0);
@@ -106,10 +106,10 @@ describe('feature UI edge branches (DebateDuo, MockInterview, CertificatePanel, 
   it('covers CertificatePanel fetch fallback and BriefPreview clipboard rejection', async () => {
     const user = userEvent.setup();
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('offline'));
-    render(<CertificatePanel score={84} lang="en-IN" />);
-    await user.type(screen.getByLabelText(/Your name for the practice certificate/i), 'Asha');
-    await user.click(screen.getByRole('button', { name: /Create practice record/i }));
-    expect(screen.getByRole('button', { name: /Create practice record/i })).toBeTruthy();
+    render(<CertificatePanel bestScore={84} streak={2} />);
+    await user.type(screen.getByLabelText(/Your name for the Practice Scorecard/i), 'Asha');
+    await user.click(screen.getByRole('button', { name: /Create Practice Scorecard/i }));
+    expect(screen.getByRole('button', { name: /Create Practice Scorecard/i })).toBeTruthy();
     cleanup();
 
     Object.defineProperty(navigator, 'clipboard', {
@@ -119,15 +119,13 @@ describe('feature UI edge branches (DebateDuo, MockInterview, CertificatePanel, 
     render(
       <BriefPreview
         brief={{
-          company: 'Acme',
-          contact: 'Asha',
-          trackId: 'mystery',
+          companyName: 'Acme',
+          contactName: 'Asha',
+          projectTrackId: 'mystery',
           cities: ['Delhi NCR'],
           locations: 1,
           timeline: 'This month',
-          goal: 'Audit 1 store',
         }}
-        waUrl="https://wa.me/918383848516?text=hi"
       />,
     );
     await user.click(screen.getByRole('button', { name: /Copy brief/i }));

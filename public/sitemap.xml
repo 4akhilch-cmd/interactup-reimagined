@@ -7,91 +7,97 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/partners.html</loc>
+    <loc>https://interactup-woad.vercel.app/partners</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/case-study.html</loc>
+    <loc>https://interactup-woad.vercel.app/case-study</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/core.html</loc>
+    <loc>https://interactup-woad.vercel.app/ops</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://interactup-woad.vercel.app/programmes/core</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/fluency.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/fluency</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/theatre.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/theatre</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/inspiretalk.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/inspiretalk</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/professionals.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/professionals</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/nutrients.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/nutrients</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/branding.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/branding</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/live-projects.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/live-projects</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/blueprint.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/blueprint</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/startup-group.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/startup-group</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/connect-circle.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/connect-circle</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/social.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/social</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://interactup-woad.vercel.app/programmes/international.html</loc>
+    <loc>https://interactup-woad.vercel.app/programmes/international</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
