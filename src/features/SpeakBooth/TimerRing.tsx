@@ -62,14 +62,24 @@ function MicMeter({ micLevels }: { readonly micLevels: readonly number[] }): Rea
   );
 }
 
+function timerAnnouncement(secondsLeft: number, totalSeconds: number): string {
+  if (secondsLeft === totalSeconds && totalSeconds > 0) {
+    return `Recording started. ${String(totalSeconds)} seconds remaining.`;
+  }
+  if (secondsLeft === 10) return '10 seconds remaining.';
+  if (secondsLeft === 0) return 'Time is up.';
+  return '';
+}
+
 /**
- * Renders an SVG progress ring and 24-bar marigold live audio waveform.
+ * Renders an SVG progress ring, polite milestone announcer, and 24-bar marigold waveform.
  * @param props Remaining seconds, total duration and normalised bar levels.
  * @returns The timer ring and mic visualiser.
  */
 export function TimerRing({ secondsLeft, totalSeconds, micLevels }: TimerRingProps): ReactElement {
   const ratio = Math.max(0, Math.min(1, secondsLeft / Math.max(1, totalSeconds)));
   const dashOffset = CIRCUMFERENCE * (1 - ratio);
+  const milestone = timerAnnouncement(secondsLeft, totalSeconds);
 
   return (
     <>
@@ -95,6 +105,9 @@ export function TimerRing({ secondsLeft, totalSeconds, micLevels }: TimerRingPro
           <span className="sb-timer-unit">sec left</span>
         </div>
       </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        {milestone}
+      </p>
       <MicMeter micLevels={micLevels} />
     </>
   );

@@ -4,7 +4,7 @@
  * 60 s answer each), using the shared Speak Booth scorer, SpeechInsights,
  * and optional `/api/coach` feedback (with instant rules fallback).
  */
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import { pickInterviewSet, type InterviewQuestion } from '../../content/interview';
 import type { BoothLangCode } from '../../core/booth-lang';
 import type { CoachApiResponse } from '../../core/coach-prompt';
@@ -44,6 +44,30 @@ function useThinkCountdown(active: boolean, onDone: () => void): number {
   return secs;
 }
 
+function InterviewAnswerCard({
+  ans,
+  idx,
+}: {
+  readonly ans: InterviewAnswer;
+  readonly idx: number;
+}): ReactElement {
+  return (
+    <article className="sb-iv-item">
+      <p className="sb-coach-label">
+        Q{idx + 1} · {ans.question.tag} · {ans.score.overall}/100 ({ans.score.wpm} WPM)
+      </p>
+      <p className="sb-muted">{ans.question.prompt}</p>
+      <SpeechInsights {...buildInsightsProps(ans.score, null)} />
+      {ans.coach && (
+        <p className="sb-muted">
+          <strong>{ans.coach.source === 'ai' ? 'AI coach' : 'Quick feedback'}:</strong>{' '}
+          {ans.coach.nextDrill}
+        </p>
+      )}
+    </article>
+  );
+}
+
 function InterviewSummary({
   answers,
   onRestart,
@@ -51,28 +75,28 @@ function InterviewSummary({
   readonly answers: readonly InterviewAnswer[];
   readonly onRestart: () => void;
 }): ReactElement {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
   const avg = Math.round(
     answers.reduce((sum, a) => sum + a.score.overall, 0) / Math.max(1, answers.length),
   );
   return (
-    <div className="sb-mode-card" role="status" aria-live="polite">
-      <p className="sb-coach-label">Mock interview summary · 3 answers</p>
+    <div className="sb-mode-card">
+      <h3
+        ref={headingRef}
+        tabIndex={-1}
+        className="sb-coach-label"
+        role="status"
+        aria-live="polite"
+      >
+        Mock interview summary · 3 answers
+      </h3>
       <p className="sb-duo-score">{avg}/100 average</p>
       <div className="sb-iv-list">
         {answers.map((ans, idx) => (
-          <article key={ans.question.id} className="sb-iv-item">
-            <p className="sb-coach-label">
-              Q{idx + 1} · {ans.question.tag} · {ans.score.overall}/100 ({ans.score.wpm} WPM)
-            </p>
-            <p className="sb-muted">{ans.question.prompt}</p>
-            <SpeechInsights {...buildInsightsProps(ans.score, null)} />
-            {ans.coach && (
-              <p className="sb-muted">
-                <strong>{ans.coach.source === 'ai' ? 'AI coach' : 'Quick feedback'}:</strong>{' '}
-                {ans.coach.nextDrill}
-              </p>
-            )}
-          </article>
+          <InterviewAnswerCard key={ans.question.id} ans={ans} idx={idx} />
         ))}
       </div>
       <button type="button" className="sb-btn sb-btn-primary" onClick={onRestart}>
@@ -80,6 +104,12 @@ function InterviewSummary({
       </button>
     </div>
   );
+}
+
+function thinkMilestone(secs: number): string {
+  if (secs === THINK_SECONDS) return '10 seconds think time started.';
+  if (secs === 0) return 'Think time over.';
+  return '';
 }
 
 function InterviewThinkStep({
@@ -93,7 +123,10 @@ function InterviewThinkStep({
 }): ReactElement {
   const secs = useThinkCountdown(true, onBegin);
   return (
-    <div className="sb-mode-card" role="status" aria-live="polite">
+    <div className="sb-mode-card">
+      <p className="sr-only" role="status" aria-live="polite">
+        {thinkMilestone(secs)}
+      </p>
       <p className="sb-coach-label">
         Question {index + 1} of 3 · {question.tag} · Think time ({secs}s)
       </p>

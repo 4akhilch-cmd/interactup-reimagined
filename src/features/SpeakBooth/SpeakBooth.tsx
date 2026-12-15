@@ -88,7 +88,7 @@ function BoothControls({ session }: { readonly session: SpeechSessionState }): R
   const chrome = BOOTH_CHROME[lang];
   if (session.phase === 'countdown') {
     return (
-      <div className="sb-countdown-stage" role="status" aria-live="assertive">
+      <div className="sb-countdown-stage" role="status" aria-live="polite">
         <span className="sb-countdown-num">{session.countdown}</span>
         <p className="sb-muted">{chrome.countdownHint}</p>
       </div>
@@ -166,17 +166,29 @@ function ModeTabs({
   readonly mode: BoothMode;
   readonly onChange: (next: BoothMode) => void;
 }): ReactElement {
+  const onKey = (idx: number, key: string): void => {
+    if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
+    const step = key === 'ArrowRight' ? 1 : -1;
+    const next = BOOTH_MODES[(idx + step + BOOTH_MODES.length) % BOOTH_MODES.length];
+    if (next) onChange(next.id);
+  };
   return (
     <div className="sb-mode-tabs" role="tablist" aria-label="Speak Booth practice modes">
-      {BOOTH_MODES.map((m) => (
+      {BOOTH_MODES.map((m, idx) => (
         <button
           key={m.id}
+          id={`sb-tab-${m.id}`}
           type="button"
           role="tab"
           aria-selected={mode === m.id}
+          aria-controls="sb-tabpanel"
+          tabIndex={mode === m.id ? 0 : -1}
           className={mode === m.id ? 'sb-lang-btn sb-lang-btn-active' : 'sb-lang-btn'}
           onClick={() => {
             onChange(m.id);
+          }}
+          onKeyDown={(e) => {
+            onKey(idx, e.key);
           }}
         >
           {m.label}
@@ -230,7 +242,9 @@ export function SpeakBooth(): ReactElement {
           {session.notice}
         </p>
       )}
-      {renderModeBody(mode, session)}
+      <div id="sb-tabpanel" role="tabpanel" aria-labelledby={`sb-tab-${mode}`}>
+        {renderModeBody(mode, session)}
+      </div>
       <p className="sb-privacy">{chrome.privacy}</p>
     </div>
   );

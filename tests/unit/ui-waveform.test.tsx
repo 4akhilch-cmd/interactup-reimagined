@@ -29,6 +29,19 @@ describe('<TimerRing /> live 24-bar marigold waveform', () => {
     expect((bars[0] as HTMLElement).style.getPropertyValue('--level')).toBe('0.20');
   });
 
+  it('announces timer milestones politely only at start, 10 s left, and end', () => {
+    const { getByRole, rerender } = render(
+      <TimerRing secondsLeft={30} totalSeconds={30} micLevels={[0.2]} />,
+    );
+    expect(getByRole('status').textContent).toContain('Recording started');
+    rerender(<TimerRing secondsLeft={22} totalSeconds={30} micLevels={[0.2]} />);
+    expect(getByRole('status').textContent).toBe('');
+    rerender(<TimerRing secondsLeft={10} totalSeconds={30} micLevels={[0.2]} />);
+    expect(getByRole('status').textContent).toBe('10 seconds remaining.');
+    rerender(<TimerRing secondsLeft={0} totalSeconds={30} micLevels={[0.2]} />);
+    expect(getByRole('status').textContent).toBe('Time is up.');
+  });
+
   it('renders a single level bar when prefers-reduced-motion is active', () => {
     Object.defineProperty(window, 'matchMedia', {
       writable: true,

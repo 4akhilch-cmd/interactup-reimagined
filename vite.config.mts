@@ -121,6 +121,20 @@ export default defineConfig(({ mode }) => ({
         main: 'index.html',
         chapterKit: 'chapter-kit.html',
       },
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+            },
+            {
+              name: 'zod-vendor',
+              test: /node_modules[\\/]zod[\\/]/,
+            },
+          ],
+        },
+      },
     },
   },
 }));

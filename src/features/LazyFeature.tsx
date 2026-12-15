@@ -1,7 +1,7 @@
 /**
  * @module features/LazyFeature
  * Code-splits interactive feature chunks with `React.lazy`, mounting each chunk
- * ONLY when its container comes within 1200 px of the viewport via
+ * ONLY when its container comes within 800 px of the viewport via
  * `IntersectionObserver` so below-the-fold JS never blocks first-screen TBT or CLS.
  */
 import {
@@ -21,27 +21,22 @@ const warmLoaders: LazyLoader[] = [];
 let warmScheduled = false;
 
 /**
- * Once the page has loaded and the main thread is idle, fetches every feature chunk
- * in the background so a fast scroll never lands on an empty placeholder.
+ * On the visitor's first scroll, touch or key press, fetches every feature chunk in
+ * the background so a fast scroll never lands on a placeholder. Waiting for real
+ * intent keeps the first load's main thread free (no extra blocking time).
  */
 function scheduleWarmUp(): void {
   if (warmScheduled || typeof window === 'undefined') return;
   warmScheduled = true;
+  const events = ['scroll', 'pointerdown', 'keydown'] as const;
   const run = (): void => {
+    for (const name of events) window.removeEventListener(name, run);
     for (const load of warmLoaders) void load().catch(() => undefined);
   };
-  const whenIdle = (): void => {
-    if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 4000 });
-    else setTimeout(run, 0);
-  };
-  const afterLoad = (): void => {
-    setTimeout(whenIdle, 2500);
-  };
-  if (document.readyState === 'complete') afterLoad();
-  else window.addEventListener('load', afterLoad, { once: true });
+  for (const name of events) window.addEventListener(name, run, { once: true, passive: true });
 }
 
-/** Defers mounting until the element comes within 1200 px of the viewport. */
+/** Defers mounting until the element comes within 800 px of the viewport. */
 function useNearViewport(ref: { current: HTMLDivElement | null }): boolean {
   const [ready, setReady] = useState(() => typeof IntersectionObserver === 'undefined');
 
@@ -57,7 +52,7 @@ function useNearViewport(ref: { current: HTMLDivElement | null }): boolean {
           setReady(true);
         }
       },
-      { rootMargin: '1200px 0px' },
+      { rootMargin: '800px 0px' },
     );
     observer.observe(node);
     return () => {

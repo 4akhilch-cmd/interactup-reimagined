@@ -4,7 +4,7 @@
  * Audience Lens, dynamically ordered sections (with Speak Booth as
  * Poster Band #2), and Footer (with Join CTA as Poster Band #3).
  */
-import { useState, type ReactElement, type ReactNode } from 'react';
+import { lazy, Suspense, useState, type ReactElement, type ReactNode } from 'react';
 import {
   AUDIENCE_SECTION_ORDER,
   AudienceLens,
@@ -12,7 +12,6 @@ import {
 } from './components/AudienceLens';
 import { CollegesStepper } from './components/CollegesStepper';
 import { CompaniesShowcase } from './components/CompaniesShowcase';
-import { CompetitionsStrip } from './components/CompetitionsStrip';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FoundersJourney } from './components/FoundersJourney';
@@ -24,6 +23,10 @@ import { NavBar } from './components/NavBar';
 import { Section, type SectionVariant } from './components/Section';
 import { StageCurtain } from './components/StageCurtain';
 import { UiLangProvider, useUiLang } from './components/useUiLang';
+
+const LazyCompetitionsStrip = lazy(() =>
+  import('./components/CompetitionsStrip').then((m) => ({ default: m.CompetitionsStrip })),
+);
 import {
   closeTour,
   createTourState,
@@ -75,7 +78,11 @@ const SECTION_MAP: Readonly<Record<string, SectionDef>> = {
     title: 'Live Competitions',
     intro:
       'National hackathons, debates, valuation challenges and co-founder tracks open right now.',
-    body: <CompetitionsStrip />,
+    body: (
+      <Suspense fallback={null}>
+        <LazyCompetitionsStrip />
+      </Suspense>
+    ),
   },
   colleges: {
     id: 'colleges',

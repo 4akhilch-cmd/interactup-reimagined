@@ -6,9 +6,21 @@
 import { useRef, useState, type KeyboardEvent, type ReactElement, type RefObject } from 'react';
 import { CAMPUS_BENEFITS, type CampusBenefit } from '../content/impact';
 import { LINKS } from '../content/links';
-import { buildChapterKitUrl } from '../core/chapter-kit';
 import { CampusEnquiry } from '../features';
 import { Reveal } from './Reveal';
+
+function buildChapterKitHref(kit: {
+  readonly college: string;
+  readonly city: string;
+  readonly lead: string;
+}): string {
+  const params = new URLSearchParams();
+  if (kit.college.trim()) params.set('college', kit.college.trim());
+  if (kit.city.trim()) params.set('city', kit.city.trim());
+  if (kit.lead.trim()) params.set('lead', kit.lead.trim());
+  const qs = params.toString();
+  return qs ? `/chapter-kit.html?${qs}` : '/chapter-kit.html';
+}
 
 const EXTERNAL_TARGET = '_blank';
 const EXTERNAL_REL = 'noopener noreferrer';
@@ -155,7 +167,7 @@ function StarterKitLauncher(): ReactElement {
             }}
           />
         ))}
-        <a className="btn btn-ink" href={buildChapterKitUrl(kit)}>
+        <a className="btn btn-ink" href={buildChapterKitHref(kit)}>
           Get the starter kit →
         </a>
       </div>

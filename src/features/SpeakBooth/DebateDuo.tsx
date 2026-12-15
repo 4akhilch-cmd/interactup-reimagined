@@ -4,7 +4,7 @@
  * 45 s openings + 20 s rebuttals in any of the 7 booth languages, and an
  * honest rules-based side-by-side verdict card (never a fake AI judge).
  */
-import { useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import type { BoothLangCode } from '../../core/booth-lang';
 import {
   beginDebateTurn,
@@ -27,12 +27,7 @@ function winnerText(w: MetricWinner): string {
   return 'Tie';
 }
 
-function DebateNameFields({
-  nameA,
-  nameB,
-  onNameA,
-  onNameB,
-}: {
+function DebateNameFields(p: {
   readonly nameA: string;
   readonly nameB: string;
   readonly onNameA: (v: string) => void;
@@ -45,9 +40,9 @@ function DebateNameFields({
         <input
           type="text"
           className="sb-cert-input"
-          value={nameA}
+          value={p.nameA}
           onChange={(e) => {
-            onNameA(e.target.value);
+            p.onNameA(e.target.value);
           }}
         />
       </label>
@@ -56,9 +51,9 @@ function DebateNameFields({
         <input
           type="text"
           className="sb-cert-input"
-          value={nameB}
+          value={p.nameB}
           onChange={(e) => {
-            onNameB(e.target.value);
+            p.onNameB(e.target.value);
           }}
         />
       </label>
@@ -157,41 +152,53 @@ function DebateHandoff({
   );
 }
 
-function DebateVerdictCard({
-  state,
-  onRestart,
-}: {
+function DebateSideBox(p: {
+  readonly label: string;
+  readonly score: number;
+  readonly stats: string;
+}): ReactElement {
+  return (
+    <div className="sb-duo-side">
+      <h4>{p.label}</h4>
+      <p className="sb-duo-score">{p.score}/100</p>
+      <p className="sb-muted">{p.stats}</p>
+    </div>
+  );
+}
+
+function DebateVerdictCard(p: {
   readonly state: DebateState;
   readonly onRestart: () => void;
 }): ReactElement {
-  const verdict = buildDebateVerdict(state.records);
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    ref.current?.focus();
+  }, []);
+  const v = buildDebateVerdict(p.state.records);
   return (
-    <div className="sb-mode-card" role="status" aria-live="polite">
-      <p className="sb-coach-label">Debate Duo verdict</p>
+    <div className="sb-mode-card">
+      <h3 ref={ref} tabIndex={-1} className="sb-coach-label" role="status" aria-live="polite">
+        Debate Duo verdict
+      </h3>
       <p className="sb-muted">Based on pace, fillers and length — never a fake AI judge.</p>
       <div className="sb-duo-verdict-grid">
-        <div className="sb-duo-side">
-          <h4>FOR · {state.forSpeaker}</h4>
-          <p className="sb-duo-score">{verdict.forAvgScore}/100</p>
-          <p className="sb-muted">
-            {verdict.forWpm} WPM · {verdict.forFillers} fillers · {verdict.forWords} words
-          </p>
-        </div>
-        <div className="sb-duo-side">
-          <h4>AGAINST · {state.againstSpeaker}</h4>
-          <p className="sb-duo-score">{verdict.againstAvgScore}/100</p>
-          <p className="sb-muted">
-            {verdict.againstWpm} WPM · {verdict.againstFillers} fillers · {verdict.againstWords}{' '}
-            words
-          </p>
-        </div>
+        <DebateSideBox
+          label={`FOR · ${p.state.forSpeaker}`}
+          score={v.forAvgScore}
+          stats={`${String(v.forWpm)} WPM · ${String(v.forFillers)} fillers · ${String(v.forWords)} words`}
+        />
+        <DebateSideBox
+          label={`AGAINST · ${p.state.againstSpeaker}`}
+          score={v.againstAvgScore}
+          stats={`${String(v.againstWpm)} WPM · ${String(v.againstFillers)} fillers · ${String(v.againstWords)} words`}
+        />
       </div>
       <ul className="sb-duo-callouts">
-        <li>Clearer pace: {winnerText(verdict.clearerPace)}</li>
-        <li>Fewer fillers: {winnerText(verdict.fewerFillers)}</li>
-        <li>Higher clarity: {winnerText(verdict.higherClarity)}</li>
+        <li>Clearer pace: {winnerText(v.clearerPace)}</li>
+        <li>Fewer fillers: {winnerText(v.fewerFillers)}</li>
+        <li>Higher clarity: {winnerText(v.higherClarity)}</li>
       </ul>
-      <button type="button" className="sb-btn sb-btn-primary" onClick={onRestart}>
+      <button type="button" className="sb-btn sb-btn-primary" onClick={p.onRestart}>
         New Debate Duo
       </button>
     </div>

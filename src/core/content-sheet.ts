@@ -33,6 +33,7 @@ export const EventRowSchema = z.object({
   id: z.string().trim().min(1).max(60),
   title: z.string().trim().min(2).max(140),
   date: z.string().trim().min(4).max(40),
+  end: z.string().trim().max(40).optional(),
   city: z.string().trim().max(80).optional(),
   href: HttpsUrl.optional(),
 });

@@ -55,6 +55,32 @@
   margin-top: var(--space-2);
 }
 
+.comp-cal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.comp-cal-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  font: 600 var(--text-xs) / 1 var(--font-mono);
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-full);
+  text-decoration: none;
+}
+
+.comp-cal-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
 /* #colleges: accordion on phone, side-by-side stepper on desktop */
 .colleges-wrap {
   display: flex;

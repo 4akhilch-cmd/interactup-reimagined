@@ -166,3 +166,21 @@ test('prerendered programme pages pass WCAG 2.2 AA and link to apply + related',
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
   }
 });
+
+test('Speak Booth mode tabs expose proper tablist/tabpanel ARIA semantics', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/');
+  await page.evaluate(() => document.getElementById('booth')?.scrollIntoView({ block: 'start' }));
+  const tablist = page.getByRole('tablist', { name: 'Speak Booth practice modes' });
+  await expect(tablist).toBeVisible();
+  await expect(tablist).toMatchAriaSnapshot(`
+    - tablist "Speak Booth practice modes":
+      - tab "Solo 30 s" [selected]
+      - tab "Debate Duo"
+      - tab "Mock Interview"
+  `);
+  await tablist.getByRole('tab', { name: 'Debate Duo' }).click();
+  await expect(page.getByRole('tabpanel')).toBeVisible();
+  await tablist.getByRole('tab', { name: 'Mock Interview' }).click();
+  await expect(page.getByRole('tabpanel')).toBeVisible();
+});

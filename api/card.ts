@@ -16,7 +16,7 @@ export interface CardHandlerDeps {
 export function createCardHandler(deps: CardHandlerDeps = {}): ApiHandler {
   return createTextGetHandler({
     contentType: 'image/svg+xml; charset=utf-8',
-    headers: { 'Cache-Control': 'public, max-age=86400' },
+    headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=86400, immutable' },
     ...(deps.rateLimiter ? { rateLimiter: deps.rateLimiter } : {}),
     handler: (req) => {
       const parsedUrl = new URL(req.url ?? '/api/card', 'https://interactup.in');

@@ -11,9 +11,12 @@ interface BeatMark {
   readonly startSec: number;
 }
 
+type MarkFn = (id: number, label: string) => void;
+
 /** Injects a CSP-safe marigold-and-ink cursor + tap ripple via CSSOM. */
 async function installCursorHighlight(page: Page): Promise<void> {
   await page.evaluate(() => {
+    if (document.getElementById('iu-demo-cursor')) return;
     const dot = document.createElement('div');
     dot.id = 'iu-demo-cursor';
     Object.assign(dot.style, {
@@ -48,7 +51,7 @@ async function installCursorHighlight(page: Page): Promise<void> {
   });
 }
 
-/** Installs a deterministic SpeechRecognition mock so Beat 4 speaks Hindi live on screen. */
+/** Installs deterministic Hindi SpeechRecognition so the Speak Booth runs live with waveform. */
 async function installHindiSpeechMock(page: Page): Promise<void> {
   await page.addInitScript(() => {
     class DemoHindiRecognition {
@@ -61,27 +64,22 @@ async function installHindiSpeechMock(page: Page): Promise<void> {
       start(): void {
         window.setTimeout(() => {
           this.onresult?.({
-            results: [
-              {
-                0: { transcript: 'आज मंच पर बोलना हर छात्र के लिए' },
-                isFinal: false,
-              },
-            ],
+            results: [{ 0: { transcript: 'आज मंच पर बोलना हर छात्र के लिए' }, isFinal: false }],
           });
-        }, 700);
+        }, 650);
         window.setTimeout(() => {
           this.onresult?.({
             results: [
               {
                 0: {
                   transcript:
-                    'आज मंच पर बोलना हर छात्र के लिए आत्मविश्वास बढ़ाता है। इंटरैक्टअप पर हम हर सप्ताहांत नए विषयों पर अभ्यास करते हैं।',
+                    'आज मंच पर बोलना हर छात्र के लिए आत्मविश्वास बढ़ाता है। इंटरैक्टअप पर हम हर सप्ताह नए विषयों पर अभ्यास करते हैं।',
                 },
                 isFinal: true,
               },
             ],
           });
-        }, 1800);
+        }, 1600);
       }
       stop(): void {
         /* noop */
@@ -101,7 +99,7 @@ async function installHindiSpeechMock(page: Page): Promise<void> {
   });
 }
 
-async function glideTo(page: Page, selector: string, pauseMs = 2000): Promise<void> {
+async function glideTo(page: Page, selector: string, pauseMs = 1500): Promise<void> {
   const loc = page.locator(selector).first();
   if ((await loc.count()) === 0) return;
   await loc.evaluate((el) => {
@@ -110,19 +108,203 @@ async function glideTo(page: Page, selector: string, pauseMs = 2000): Promise<vo
   await page.waitForTimeout(pauseMs);
 }
 
-async function tapAndPause(page: Page, locator: Locator, pauseMs = 1500): Promise<void> {
+async function tapAndPause(page: Page, locator: Locator, pauseMs = 1300): Promise<void> {
   await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   if (box) {
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 10 });
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
   }
   await locator.click();
   await page.waitForTimeout(pauseMs);
 }
 
+async function playIntroBeats(page: Page, mark: MarkFn): Promise<void> {
+  // Beat 1: Tour start
+  mark(1, '1 · Guided tour');
+  await page.waitForTimeout(1400);
+  const tourBtn = page.getByRole('button', { name: /60-s tour|Take the 60-s tour/i }).first();
+  if ((await tourBtn.count()) > 0) {
+    await tapAndPause(page, tourBtn, 1600);
+    const nextBtn = page.getByRole('button', { name: /Next/i }).first();
+    if ((await nextBtn.count()) > 0) await tapAndPause(page, nextBtn, 1400);
+    const skipBtn = page.getByRole('button', { name: /Skip/i }).first();
+    if ((await skipBtn.count()) > 0) await tapAndPause(page, skipBtn, 900);
+  }
+
+  // Beat 2: Map city
+  mark(2, '2 · Official India map');
+  await glideTo(page, '#stage', 900);
+  const delhiHub = page.getByRole('button', { name: /Delhi NCR/i }).first();
+  if ((await delhiHub.count()) > 0) {
+    await tapAndPause(page, delhiHub, 1800);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(800);
+  }
+
+  // Beat 3: Hindi toggle
+  mark(3, '3 · Hindi UI toggle');
+  const hiBtn = page
+    .locator('.site-header')
+    .getByRole('button', { name: /हिन्दी \(Hindi\)/i })
+    .first();
+  if ((await hiBtn.count()) > 0) {
+    await tapAndPause(page, hiBtn, 1800);
+    const enBtn = page.locator('.site-header').getByRole('button', { name: 'English' }).first();
+    if ((await enBtn.count()) > 0) await tapAndPause(page, enBtn, 900);
+  }
+}
+
+async function playBoothBeats(page: Page, mark: MarkFn): Promise<void> {
+  // Beat 4: This week's stage
+  mark(4, "4 · This week's stage");
+  await glideTo(page, '#booth', 1400);
+  const booth = page.locator('#booth');
+  const weeklyBtn = booth.getByRole('button', { name: /Take this week's stage/i }).first();
+  await expect(weeklyBtn).toBeVisible({ timeout: 12_000 });
+  await tapAndPause(page, weeklyBtn, 1600);
+
+  // Beat 5: Booth in हिन्दी with waveform
+  mark(5, '5 · Speak Booth in हिन्दी');
+  const hindiRadio = booth.getByRole('radio', { name: /Hindi/i });
+  await expect(hindiRadio).toBeVisible({ timeout: 10_000 });
+  await tapAndPause(page, hindiRadio, 1100);
+  await tapAndPause(page, booth.getByRole('button', { name: /Start 30s mic challenge/i }), 900);
+  await expect(booth.getByRole('timer')).toBeVisible({ timeout: 8000 });
+  await page.waitForTimeout(2400);
+  await tapAndPause(page, booth.getByRole('button', { name: /Finish & score now/i }), 1500);
+  await expect(booth.getByText('out of 100', { exact: true })).toBeVisible({ timeout: 10_000 });
+
+  // Beat 6: Insights + Stage Ladder
+  mark(6, '6 · Insights & 30-day ladder');
+  const ladder = booth.locator('.sb-ladder, .sb-insights').first();
+  if ((await ladder.count()) > 0) {
+    await ladder.scrollIntoViewIfNeeded();
+  }
+  await page.waitForTimeout(2200);
+
+  // Beat 7: Certificate + Verify
+  mark(7, '7 · Practice certificate & verify');
+  const certInput = booth.locator('#sb-cert-name');
+  if ((await certInput.count()) > 0) {
+    await certInput.scrollIntoViewIfNeeded();
+    await certInput.fill('Asha Rao');
+    await tapAndPause(page, booth.getByRole('button', { name: /Create practice record/i }), 1400);
+    const certLink = booth.getByRole('link', { name: /Open A4 certificate/i }).first();
+    if ((await certLink.count()) > 0) {
+      const verifyHref = await certLink.getAttribute('href');
+      if (verifyHref) {
+        await page.goto(verifyHref, { waitUntil: 'networkidle' });
+        await page.waitForTimeout(2200);
+      }
+    }
+  }
+
+  // Beat 8: WhatsApp preview (multilingual PNG)
+  mark(8, '8 · Share card PNG (हिन्दी)');
+  await page.goto(
+    `${LIVE_URL}/api/card.png?topicId=stage-2&score=88&wpm=132&fillers=0&week=51&lang=hi-IN`,
+    { waitUntil: 'networkidle' },
+  );
+  await page.waitForTimeout(2400);
+
+  await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+  await installCursorHighlight(page);
+  await glideTo(page, '#booth', 1100);
+
+  // Beat 9: Debate Duo
+  mark(9, '9 · Debate Duo');
+  const debateTab = page.locator('#booth').getByRole('tab', { name: /Debate Duo/i });
+  await expect(debateTab).toBeVisible({ timeout: 12_000 });
+  await tapAndPause(page, debateTab, 1400);
+  const tossBtn = page
+    .locator('#booth')
+    .getByRole('button', { name: /Toss coin/i })
+    .first();
+  if ((await tossBtn.count()) > 0) await tapAndPause(page, tossBtn, 1400);
+
+  // Beat 10: Mock Interview
+  mark(10, '10 · Mock Interview');
+  const interviewTab = page.locator('#booth').getByRole('tab', { name: /Mock Interview/i });
+  await tapAndPause(page, interviewTab, 1800);
+}
+
+async function playEcosystemBeats(page: Page, mark: MarkFn): Promise<void> {
+  // Beat 11: Programmes + ⌘K
+  mark(11, '11 · Programmes & ⌘K Find');
+  await glideTo(page, '#programmes', 1400);
+  const explorer = page.locator('#programmes');
+  await expect(explorer.getByRole('button', { name: 'Soft Skills & Stage' })).toBeVisible({
+    timeout: 12_000,
+  });
+  await tapAndPause(page, explorer.getByRole('button', { name: 'Soft Skills & Stage' }), 1300);
+  await page.keyboard.press('Control+k');
+  const dialog = page.getByRole('dialog', { name: /Find anything/i });
+  if ((await dialog.count()) > 0) {
+    await page.waitForTimeout(900);
+    await dialog.getByRole('combobox').fill('Debate');
+    await page.waitForTimeout(1300);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(700);
+  }
+
+  // Beat 12: Partners + one-pager
+  mark(12, '12 · Partners & A4 one-pager');
+  await glideTo(page, '#partners', 1500);
+  const partners = page.locator('#partners');
+  const briefAnchor = partners.locator('.pbb-shell, .lf-skeleton').first();
+  if ((await briefAnchor.count()) > 0) await briefAnchor.scrollIntoViewIfNeeded();
+  await expect(partners.getByLabel('Company or brand name')).toBeVisible({ timeout: 12_000 });
+  await page.waitForTimeout(1200);
+
+  await page.goto(`${LIVE_URL}/partners.html`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2200);
+
+  // Beat 13: Chapter kit poster
+  mark(13, '13 · Campus Chapter Kit poster');
+  await page.goto(`${LIVE_URL}/chapter-kit.html`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2400);
+
+  // Beat 14: Case study
+  mark(14, '14 · Engineering case study');
+  await page.goto(`${LIVE_URL}/case-study.html`, { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2400);
+}
+
+async function playClosingBeats(page: Page, isPhone: boolean, mark: MarkFn): Promise<void> {
+  await page.goto(LIVE_URL, { waitUntil: 'networkidle' });
+  await installCursorHighlight(page);
+
+  // Beat 15: Phone app bar (highlighted on phone, scroll-up reveal)
+  mark(15, '15 · Phone app bottom bar');
+  if (isPhone) {
+    await page.evaluate(() => {
+      window.scrollTo(0, 500);
+    });
+    await page.waitForTimeout(900);
+    await page.evaluate(() => {
+      window.scrollTo(0, 320);
+    });
+    await page.waitForTimeout(1600);
+    const barFind = page
+      .getByRole('navigation', { name: 'Quick navigation' })
+      .getByRole('button', { name: 'Find' });
+    if ((await barFind.count()) > 0) {
+      await tapAndPause(page, barFind, 1200);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(700);
+    }
+  } else {
+    await glideTo(page, '#founders', 1500);
+  }
+
+  // Beat 16: Join band
+  mark(16, '16 · Join InteractUp free');
+  await glideTo(page, '#join', 2600);
+}
+
 async function runWalkthrough(page: Page, isPhone: boolean, marks: BeatMark[]): Promise<void> {
   const t0 = Date.now();
-  const mark = (id: number, label: string): void => {
+  const mark: MarkFn = (id, label) => {
     marks.push({ id, label, startSec: Math.max(0, (Date.now() - t0) / 1000) });
   };
 
@@ -131,159 +313,10 @@ async function runWalkthrough(page: Page, isPhone: boolean, marks: BeatMark[]): 
   await page.waitForSelector('#stage-heading');
   await installCursorHighlight(page);
 
-  // Beat 1: Hero + official India map -> tap Delhi NCR -> close
-  mark(1, '1 · Official map, tap a city');
-  await page.waitForTimeout(2200);
-  await page.mouse.move(isPhone ? 190 : 520, 300, { steps: 14 });
-  await page.waitForTimeout(1400);
-  const delhiHub = page.getByRole('button', { name: /Delhi NCR/i }).first();
-  if ((await delhiHub.count()) > 0) {
-    await tapAndPause(page, delhiHub, 2600);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(1400);
-  }
-
-  // Beat 2: Stats poster band (let marquee run 2+ s)
-  mark(2, '2 · Stats poster band');
-  await glideTo(page, '.stats-band, .stats-ticker', 3200);
-
-  // Beat 3: Audience lens -> Student -> "What you get as a member"
-  mark(3, '3 · Student lens & member benefits');
-  await glideTo(page, '#lens', 1800);
-  await tapAndPause(page, page.getByRole('radio', { name: /Student/i }), 2200);
-  const benefits = page.getByText(/What you get as a member/i).first();
-  if ((await benefits.count()) > 0) {
-    await benefits.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(2800);
-  }
-
-  // Beat 4: 7-language Speak Booth -> Hindi -> mocked Hindi speech -> result + coach -> Share my card -> /api/card
-  mark(4, '4 · 7-language Speak Booth (Hindi)');
-  await glideTo(page, '#booth', 2000);
-  const booth = page.locator('#booth');
-  const hindiRadio = booth.getByRole('radio', { name: /Hindi/i });
-  await expect(hindiRadio).toBeVisible({ timeout: 12_000 });
-  await tapAndPause(page, hindiRadio, 1800);
-  await tapAndPause(page, booth.getByRole('button', { name: 'Start 30s mic challenge' }), 1400);
-  await expect(booth.getByRole('timer')).toBeVisible({ timeout: 8000 });
-  await page.waitForTimeout(2600);
-  await tapAndPause(page, booth.getByRole('button', { name: 'Finish & score now' }), 2400);
-  await expect(booth.getByText('out of 100')).toBeVisible();
-  await page.waitForTimeout(2600);
-  const shareCardBtn = booth.getByRole('button', { name: /Share my card/i });
-  if ((await shareCardBtn.count()) > 0) {
-    await tapAndPause(page, shareCardBtn, 1600);
-  }
-  await page.goto(`${LIVE_URL}/api/card?topicId=stage-1&score=86&wpm=132&fillers=0`, {
-    waitUntil: 'networkidle',
-  });
-  await expect(page.locator('svg')).toBeVisible({ timeout: 10_000 });
-  await expect(page.locator('parsererror')).toHaveCount(0);
-  await page.waitForTimeout(3000);
-  await page.goto(`${LIVE_URL}/?for=student`, { waitUntil: 'networkidle' });
-  await installCursorHighlight(page);
-  await page.waitForTimeout(1000);
-
-  // Beat 5: Programme Explorer -> filter one track
-  mark(5, '5 · Programme Explorer');
-  await glideTo(page, '#programmes', 2000);
-  const explorer = page.locator('#programmes');
-  await expect(explorer.getByRole('button', { name: 'Soft Skills & Stage' })).toBeVisible({
-    timeout: 12_000,
-  });
-  await tapAndPause(page, explorer.getByRole('button', { name: 'Soft Skills & Stage' }), 2200);
-  await tapAndPause(page, explorer.getByRole('button', { name: 'All tracks' }), 1800);
-
-  // Beat 6: Find Your Circle -> 3 questions -> top 3
-  mark(6, '6 · Find Your Circle quiz');
-  await glideTo(page, '#circle', 2000);
-  const circle = page.locator('#circle');
-  await expect(circle.getByRole('button', { name: /Launch a startup/i })).toBeVisible({
-    timeout: 12_000,
-  });
-  await tapAndPause(page, circle.getByRole('button', { name: /Launch a startup/i }), 1500);
-  await tapAndPause(page, circle.getByRole('button', { name: /Hands-on execution/i }), 1500);
-  await tapAndPause(page, circle.getByRole('button', { name: /6\+ hours/i }), 2600);
-  await expect(circle.getByText('Your top 3 InteractUp circles')).toBeVisible();
-  await page.waitForTimeout(2000);
-
-  // Beat 7: Competitions strip
-  mark(7, '7 · Live Unstop competitions');
-  await glideTo(page, '#competitions', 3000);
-
-  // Beat 8: Colleges -> open 2 benefits -> Start a chapter / campus enquiry
-  mark(8, '8 · Colleges & campus chapter');
-  await glideTo(page, '#colleges', 2000);
-  const colleges = page.locator('#colleges');
-  const tabs = colleges.locator('.stepper-tab');
-  if ((await tabs.count()) >= 3) {
-    await tapAndPause(page, tabs.nth(1), 1600);
-    await tapAndPause(page, tabs.nth(2), 1800);
-  }
-  const campusName = colleges.getByLabel('Your name');
-  if ((await campusName.count()) > 0) {
-    await campusName.scrollIntoViewIfNeeded();
-    await campusName.pressSequentially('Dr. Meera Nair', { delay: 30 });
-    await colleges.getByLabel('Campus email').fill('meera@college.edu.in');
-    await colleges.getByLabel('College / institution').fill("St. Xavier's College");
-    await colleges.getByLabel('City').fill('Pune');
-    await colleges.getByLabel('What would you like to launch?').fill('Campus chapter & debates.');
-    await tapAndPause(
-      page,
-      colleges.getByRole('button', { name: 'Request a campus chapter' }),
-      2200,
-    );
-  } else {
-    const startChapter = colleges.getByRole('link', { name: /Start a chapter/i }).first();
-    if ((await startChapter.count()) > 0) {
-      await startChapter.scrollIntoViewIfNeeded();
-      await page.waitForTimeout(2200);
-    }
-  }
-
-  // Beat 9: Partners -> audience band -> ways to partner -> Scope a project -> brief -> one-pager
-  mark(9, '9 · Partners, brief builder & one-pager');
-  await glideTo(page, '#partners', 2400);
-  const partners = page.locator('#partners');
-  const waysHeading = partners.getByText(/Ways to partner|Partnership/i).first();
-  if ((await waysHeading.count()) > 0) {
-    await waysHeading.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(2200);
-  }
-  const trackCard = partners.locator('.bento-card').nth(1);
-  if ((await trackCard.count()) > 0) {
-    await tapAndPause(page, trackCard, 1500);
-  }
-  const scopeBtn = partners.getByRole('button', { name: /Scope a project/i }).first();
-  if ((await scopeBtn.count()) > 0) {
-    await tapAndPause(page, scopeBtn, 400);
-  }
-  const briefAnchor = partners.locator('.lf-skeleton, .pbb-shell').first();
-  if ((await briefAnchor.count()) > 0) {
-    await briefAnchor.scrollIntoViewIfNeeded();
-  }
-  await expect(partners.getByLabel('Company or brand name')).toBeVisible({ timeout: 12_000 });
-  await page.waitForTimeout(1000);
-  await partners
-    .getByLabel('Company or brand name')
-    .pressSequentially('Apex Retail India', { delay: 30 });
-  await partners.getByLabel('Number of locations').fill('25');
-  await partners.getByLabel('Your name').pressSequentially('Ananya Rao', { delay: 30 });
-  await tapAndPause(page, partners.getByRole('button', { name: 'Bengaluru' }), 1300);
-  await tapAndPause(page, partners.getByRole('button', { name: 'Generate WhatsApp brief' }), 2400);
-  await expect(partners.getByRole('link', { name: 'Send brief on WhatsApp' })).toBeVisible();
-  await page.waitForTimeout(2000);
-
-  // Show the printable A4 Partner one-pager (/partners.html)
-  await page.goto(`${LIVE_URL}/partners.html`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(3400);
-  await page.goto(`${LIVE_URL}/?for=student`, { waitUntil: 'networkidle' });
-  await installCursorHighlight(page);
-
-  // Beat 10: Founders strip -> final Join band
-  mark(10, '10 · Founders & Join band');
-  await glideTo(page, '#founders', 2800);
-  await glideTo(page, '#join', 3400);
+  await playIntroBeats(page, mark);
+  await playBoothBeats(page, mark);
+  await playEcosystemBeats(page, mark);
+  await playClosingBeats(page, isPhone, mark);
 }
 
 async function recordVariant(
@@ -301,7 +334,7 @@ async function recordVariant(
   const marks: BeatMark[] = [];
   await runWalkthrough(page, name === 'phone', marks);
   await context.close();
-  if (name === 'desktop' && BEAT_TIMINGS_OUT) {
+  if (name === 'phone' && BEAT_TIMINGS_OUT) {
     writeFileSync(BEAT_TIMINGS_OUT, JSON.stringify(marks, null, 2), 'utf8');
   }
   if (video) {
@@ -315,7 +348,7 @@ async function recordVariant(
   }
 }
 
-test('record Pixel 7 phone walkthrough (412x915)', async ({ browser }) => {
+test('record phone walkthrough (412x915)', async ({ browser }) => {
   test.setTimeout(300_000);
   await recordVariant(browser, 'phone', { width: 412, height: 915 });
 });

@@ -24,8 +24,16 @@ export function createEventsIcsHandler(deps: EventsIcsDeps = {}): ApiHandler {
       'Cache-Control': 'public, max-age=3600',
     },
     ...(deps.rateLimiter ? { rateLimiter: deps.rateLimiter } : {}),
-    handler: () =>
-      buildCalendarFeed(deps.competitions ?? COMPETITIONS, (deps.now ?? (() => new Date()))()),
+    handler: (req) => {
+      const parsed = new URL(req.url ?? '/api/events.ics', 'https://interactup.in');
+      const rawId = parsed.searchParams.get('id')?.trim();
+      const id = rawId && rawId.length > 0 ? rawId : undefined;
+      return buildCalendarFeed(
+        deps.competitions ?? COMPETITIONS,
+        (deps.now ?? (() => new Date()))(),
+        id,
+      );
+    },
   });
 }
 

@@ -20,7 +20,7 @@ test('Speak Booth typed fallback scores a response and highlights fillers', asyn
     .fill('Um, like, campus communities help students speak clearly and lead bold projects.');
   await booth.getByRole('button', { name: 'Score my response' }).click();
 
-  await expect(booth.getByText('out of 100')).toBeVisible();
+  await expect(booth.getByText('out of 100', { exact: true })).toBeVisible();
   await expect(booth.getByRole('progressbar', { name: 'Fluency' })).toBeVisible();
   await expect(booth.getByRole('link', { name: 'Get coached free' })).toBeVisible();
 });
@@ -158,7 +158,7 @@ test('Speak Booth voice flow with mocked webkitSpeechRecognition and mic-denied 
     booth.getByText('Public speaking builds real confidence on campus stages.'),
   ).toBeVisible();
   await booth.getByRole('button', { name: 'Finish & score now' }).click();
-  await expect(booth.getByText('out of 100')).toBeVisible();
+  await expect(booth.getByText('out of 100', { exact: true })).toBeVisible();
 
   // Mic-denied path falls back to typed mode and still reaches a result card
   await page.evaluate(() => {
@@ -171,7 +171,7 @@ test('Speak Booth voice flow with mocked webkitSpeechRecognition and mic-denied 
     .getByLabel(/Type what you would say/i)
     .fill('Even without a mic, clear structure wins the room.');
   await booth.getByRole('button', { name: 'Score my response' }).click();
-  await expect(booth.getByText('out of 100')).toBeVisible();
+  await expect(booth.getByText('out of 100', { exact: true })).toBeVisible();
 });
 
 test('Speak Booth displays AI coach when /api/coach succeeds and Quick feedback when it fails', async ({
@@ -277,20 +277,20 @@ test('Speak Booth Hindi language picker emits Hindi recognition result and rende
   expect(usedLang).toBe('hi-IN');
 
   await booth.getByRole('button', { name: 'Finish & score now' }).click();
-  await expect(booth.getByText('out of 100')).toBeVisible();
+  await expect(booth.getByText('out of 100', { exact: true })).toBeVisible();
   await expect(booth.getByText('Total words')).toBeVisible();
   await expect(booth.getByText('Words / min')).toBeVisible();
   await expect(booth.getByRole('button', { name: 'Share my card' })).toBeVisible();
 });
 
 test('PWA service worker registers and serves the app shell offline', async ({ page, context }) => {
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/', { waitUntil: 'load' });
   await page.evaluate(async () => {
     if ('serviceWorker' in navigator) {
       await navigator.serviceWorker.ready;
     }
   });
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.reload({ waitUntil: 'load' });
 
   await context.setOffline(true);
   await page.reload({ waitUntil: 'domcontentloaded' });
