@@ -167,24 +167,60 @@
   gap: var(--space-7);
 }
 
-.partner-reach-band {
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  border-radius: var(--radius-card);
+.partner-reach-strip {
+  padding: var(--space-4) var(--space-5);
+  border-left: 4px solid var(--poster);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
-.partner-reach-num {
-  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+.partner-reach-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
 }
 
 .partner-reach-cities {
-  padding-top: var(--space-3);
-  border-top: 1px solid rgba(246, 239, 224, 0.2);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--cream);
+  color: var(--ink-2);
+}
+
+.partner-reach-inline {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-3) 0 0;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-6);
+}
+
+.partner-reach-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.partner-reach-num {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  line-height: 1;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.partner-reach-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
 
 .partner-subhead {

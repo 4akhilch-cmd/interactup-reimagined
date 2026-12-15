@@ -521,17 +521,21 @@
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-poster);
   }
+
+  .mobile-sticky-bar {
+    display: none;
+  }
 }
 
 @media (min-width: 52rem) {
   .hero-stage {
-    min-height: calc(100svh - var(--nav-height) - 9rem);
+    min-height: min(calc(100svh - var(--nav-height) - 9rem), 44rem);
     display: flex;
     align-items: center;
   }
 
   .hero-grid {
-    grid-template-columns: 1.12fr 0.88fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: clamp(2rem, 4vw, 4rem);
   }
 
@@ -549,7 +553,7 @@
 }
 
 @media (min-width: 64rem) {
-  .mobile-sticky-bar {
-    display: none;
+  .hero-headline {
+    font-size: clamp(3.4rem, 5.2vw, 5.35rem);
   }
 }

@@ -97,28 +97,31 @@ export const PARTNER_STEPS: readonly {
 ];
 
 /**
- * Renders the deep-green Poster band inside `#partners` showing real reach numbers only.
- * @returns The reach poster band element.
+ * Renders the compact inline reach strip inside `#partners` (visually distinct
+ * from the hero Poster stats band) showing real reach numbers only.
+ * @returns The inline reach strip element.
  */
 export function PartnerReachBand(): ReactElement {
   const cityNames = CITIES.map((c) => c.name).join(' · ');
   return (
-    <div className="poster-band partner-reach-band" aria-label="The audience you reach">
-      <p className="poster-kicker">The audience you reach</p>
-      <ul className="poster-stats-grid">
+    <div className="paper-card partner-reach-strip" aria-label="The audience you reach">
+      <div className="partner-reach-top">
+        <span className="card-index">The audience you reach</span>
+        <span className="partner-reach-cities">
+          5 metros ({cityNames}) + {OTHER_HUBS_LABEL}
+        </span>
+      </div>
+      <ul className="partner-reach-inline">
         {STATS.map((stat) => (
-          <li key={stat.label} className="poster-stat-item">
-            <span className="poster-stat-num partner-reach-num">
+          <li key={stat.label} className="partner-reach-pill">
+            <strong className="partner-reach-num">
               {stat.value.toLocaleString('en-US')}
               {stat.suffix}
-            </span>
-            <span className="poster-stat-label">{stat.label}</span>
+            </strong>
+            <span className="partner-reach-label">{stat.label}</span>
           </li>
         ))}
       </ul>
-      <p className="partner-reach-cities">
-        5 metros ({cityNames}) + {OTHER_HUBS_LABEL}
-      </p>
     </div>
   );
 }
