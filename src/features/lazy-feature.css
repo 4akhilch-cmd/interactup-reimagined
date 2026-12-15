@@ -35,3 +35,53 @@ footer {
 .lf-skeleton {
   contain: layout style;
 }
+
+/* Data-saver Lite mode: system fonts only, no photos, no marquee animation */
+html[data-lite='true'] {
+  --font-poster: system-ui, -apple-system, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-display: system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+}
+
+html[data-lite='true'] .pe-card-media,
+html[data-lite='true'] .pe-card-img {
+  display: none;
+}
+
+html[data-lite='true'] .stats-marquee,
+html[data-lite='true'] .marquee-track {
+  animation: none;
+}
+
+.lm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  border-top: 1px solid var(--hairline-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink);
+}
+
+.lm-status {
+  font-weight: 700;
+  color: var(--poster);
+}
+
+.lm-toggle {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--ink);
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

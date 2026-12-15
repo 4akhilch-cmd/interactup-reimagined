@@ -441,6 +441,8 @@ describe('renderCardSvg XML safety', () => {
   it('uses only XML-defined or numeric entities so browsers render the SVG', () => {
     const svg = renderCardSvg(parseCardParams(new URLSearchParams('score=86&wpm=132&fillers=0')));
     const named = svg.match(/&[a-zA-Z]+;/g) ?? [];
-    expect(named.every((e) => ['&amp;', '&lt;', '&gt;', '&quot;', '&apos;'].includes(e))).toBe(true);
+    expect(named.every((e) => ['&amp;', '&lt;', '&gt;', '&quot;', '&apos;'].includes(e))).toBe(
+      true,
+    );
   });
 });

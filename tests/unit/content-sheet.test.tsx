@@ -34,7 +34,7 @@ async function runGet(
       headers[name.toLowerCase()] = val;
     },
     end(chunk) {
-      raw = chunk ?? '';
+      raw = typeof chunk === 'string' ? chunk : chunk ? Buffer.from(chunk).toString('utf8') : '';
     },
   };
   await handler({ method, headers: {} }, res);

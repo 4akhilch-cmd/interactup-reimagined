@@ -5,9 +5,11 @@
  * amber ring + check badge selection state, and section reordering maps.
  */
 import { useRef, type KeyboardEvent, type ReactElement } from 'react';
+import { AUDIENCE_LENS_HI } from '../content/i18n-extra';
 import type { Audience } from '../content/programs';
 import { AudienceIcon } from './AudienceIcons';
 import { isReducedMotion } from './motionPrefs';
+import { useUiLang } from './useUiLang';
 
 /** Metadata for one audience door card. */
 export interface AudienceDoor {
@@ -91,6 +93,26 @@ interface DoorCardProps {
   readonly onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
 }
 
+function resolveDoorCopy(
+  door: AudienceDoor,
+  lang: 'en' | 'hi',
+  active: boolean,
+): { readonly label: string; readonly promise: string; readonly cue: string } {
+  if (lang === 'hi') {
+    const hiDoor = AUDIENCE_LENS_HI.doors[door.id];
+    return {
+      label: hiDoor.label,
+      promise: hiDoor.promise,
+      cue: active ? AUDIENCE_LENS_HI.cueActive : AUDIENCE_LENS_HI.cueIdle,
+    };
+  }
+  return {
+    label: door.label,
+    promise: door.promise,
+    cue: active ? 'Tailoring page →' : 'Tailor my page →',
+  };
+}
+
 function DoorCard({
   door,
   active,
@@ -99,6 +121,8 @@ function DoorCard({
   onChoose,
   onKeyDown,
 }: DoorCardProps): ReactElement {
+  const { lang } = useUiLang();
+  const copy = resolveDoorCopy(door, lang, active);
   return (
     <button
       ref={setRef}
@@ -120,20 +144,19 @@ function DoorCard({
           </span>
         ) : null}
       </div>
-      <span className="lens-title">{door.label}</span>
-      <span className="lens-promise">{door.promise}</span>
-      <span className={active ? 'lens-cue lens-cue-active' : 'lens-cue'}>
-        {active ? 'Tailoring page →' : 'Tailor my page →'}
-      </span>
+      <span className="lens-title">{copy.label}</span>
+      <span className="lens-promise">{copy.promise}</span>
+      <span className={active ? 'lens-cue lens-cue-active' : 'lens-cue'}>{copy.cue}</span>
     </button>
   );
 }
 
 function ResetRow({ onReset }: { readonly onReset: () => void }): ReactElement {
+  const { lang } = useUiLang();
   return (
     <div className="lens-reset-row">
       <button type="button" className="btn btn-secondary" onClick={onReset}>
-        Reset to default view
+        {lang === 'hi' ? AUDIENCE_LENS_HI.resetLabel : 'Reset to default view'}
       </button>
     </div>
   );

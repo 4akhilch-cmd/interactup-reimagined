@@ -5,12 +5,15 @@
  */
 import { useState, type ReactElement } from 'react';
 import { FAQ_ITEMS } from '../content/faq';
+import { FAQ_ANSWERS_HI } from '../content/i18n-extra';
+import { useUiLang } from './useUiLang';
 
 /**
  * Renders the accessible `#faq` accordion list.
  * @returns The FAQ accordion list element.
  */
 export function FaqSection(): ReactElement {
+  const { lang, t } = useUiLang();
   const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   return (
@@ -31,7 +34,7 @@ export function FaqSection(): ReactElement {
                 }}
               >
                 <span className="faq-num">{String(idx + 1).padStart(2, '0')}</span>
-                <span className="faq-q">{item.question}</span>
+                <span className="faq-q">{t.faqQuestions[item.id] ?? item.question}</span>
                 <span className="faq-icon" aria-hidden="true">
                   {expanded ? '−' : '+'}
                 </span>
@@ -39,7 +42,7 @@ export function FaqSection(): ReactElement {
             </h3>
             {expanded ? (
               <div id={panelId} className="faq-panel">
-                <p>{item.answer}</p>
+                <p>{lang === 'hi' ? (FAQ_ANSWERS_HI[item.id] ?? item.answer) : item.answer}</p>
               </div>
             ) : null}
           </div>

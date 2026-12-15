@@ -4,7 +4,7 @@
  * Audience Lens, dynamically ordered sections (with Speak Booth as
  * Poster Band #2), and Footer (with Join CTA as Poster Band #3).
  */
-import type { ReactElement, ReactNode } from 'react';
+import { useState, type ReactElement, type ReactNode } from 'react';
 import {
   AUDIENCE_SECTION_ORDER,
   AudienceLens,
@@ -16,12 +16,22 @@ import { CompetitionsStrip } from './components/CompetitionsStrip';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { FoundersJourney } from './components/FoundersJourney';
+import { GuidedTour } from './components/GuidedTour';
 import { HeroStage } from './components/HeroStage';
 import { MemberBenefits } from './components/MemberBenefits';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { NavBar } from './components/NavBar';
 import { Section, type SectionVariant } from './components/Section';
 import { StageCurtain } from './components/StageCurtain';
+import { UiLangProvider, useUiLang } from './components/useUiLang';
+import {
+  closeTour,
+  createTourState,
+  nextTourStep,
+  openTour,
+  prevTourStep,
+  shouldAutoStartTour,
+} from './core/tour';
 import { CircleQuiz, ProgramExplorer, SpeakBooth } from './features';
 import { AudienceProvider, useAudience } from './hooks/useAudience';
 
@@ -92,11 +102,13 @@ const SECTION_MAP: Readonly<Record<string, SectionDef>> = {
 };
 
 function OrderedSections({ order }: { readonly order: readonly string[] }): ReactElement {
+  const { t } = useUiLang();
   return (
     <>
       {order.map((id, idx) => {
         const sec = SECTION_MAP[id];
         if (!sec) return null;
+        const copy = t.sections[sec.id] ?? sec;
         const number = String(idx + FIRST_ORDERED_NUMBER).padStart(2, '0');
         return (
           <Section
@@ -104,9 +116,9 @@ function OrderedSections({ order }: { readonly order: readonly string[] }): Reac
             id={sec.id}
             number={number}
             variant={sec.variant ?? 'paper'}
-            eyebrow={sec.eyebrow}
-            title={sec.title}
-            intro={sec.intro}
+            eyebrow={copy.eyebrow}
+            title={copy.title}
+            intro={copy.intro}
           >
             {sec.body}
           </Section>
@@ -116,56 +128,92 @@ function OrderedSections({ order }: { readonly order: readonly string[] }): Reac
   );
 }
 
+function MainContent({
+  audience,
+  setAudience,
+  order,
+  onStartTour,
+}: {
+  readonly audience: ReturnType<typeof useAudience>['audience'];
+  readonly setAudience: ReturnType<typeof useAudience>['setAudience'];
+  readonly order: readonly string[];
+  readonly onStartTour: () => void;
+}): ReactElement {
+  const { t } = useUiLang();
+  return (
+    <main id="main" tabIndex={-1}>
+      <HeroStage audience={audience} onStartTour={onStartTour} />
+      <Section
+        id="lens"
+        number="01"
+        eyebrow={t.lensEyebrow}
+        title={t.lensTitle}
+        intro={t.lensIntro}
+      >
+        <AudienceLens audience={audience} onSelect={setAudience} />
+        {audience === null || audience === 'student' ? <MemberBenefits /> : null}
+      </Section>
+      <OrderedSections order={order} />
+      <Section id="faq" number="09" eyebrow={t.faqEyebrow} title={t.faqTitle} intro={t.faqIntro}>
+        <FaqSection />
+      </Section>
+    </main>
+  );
+}
+
 function AppShell(): ReactElement {
   const { audience, setAudience } = useAudience();
+  const [tour, setTour] = useState(() =>
+    createTourState(typeof window !== 'undefined' && shouldAutoStartTour(window.location.search)),
+  );
   const order = audience ? AUDIENCE_SECTION_ORDER[audience] : DEFAULT_SECTION_ORDER;
+  const clearAudience = (): void => {
+    setAudience(null);
+  };
+  const startTour = (): void => {
+    setTour(openTour());
+  };
 
   return (
     <>
       <StageCurtain />
-      <NavBar
+      <NavBar audience={audience} onClearAudience={clearAudience} />
+      <MainContent
         audience={audience}
-        onClearAudience={() => {
-          setAudience(null);
-        }}
+        setAudience={setAudience}
+        order={order}
+        onStartTour={startTour}
       />
-      <main id="main" tabIndex={-1}>
-        <HeroStage audience={audience} />
-        <Section
-          id="lens"
-          number="01"
-          eyebrow="Choose your path"
-          title="Who are you?"
-          intro="Pick your role to tailor the page around what matters most to you."
-        >
-          <AudienceLens audience={audience} onSelect={setAudience} />
-          {audience === null || audience === 'student' ? <MemberBenefits /> : null}
-        </Section>
-        <OrderedSections order={order} />
-        <Section
-          id="faq"
-          number="09"
-          eyebrow="Common Questions"
-          title="Asked often"
-          intro="Direct answers from InteractUp's real community guidelines, programmes and partnership process."
-        >
-          <FaqSection />
-        </Section>
-      </main>
       <Footer />
       <MobileStickyBar />
+      <GuidedTour
+        open={tour.open}
+        index={tour.index}
+        onNext={() => {
+          setTour((s) => nextTourStep(s));
+        }}
+        onPrev={() => {
+          setTour((s) => prevTourStep(s));
+        }}
+        onClose={() => {
+          setTour(closeTour());
+        }}
+      />
     </>
   );
 }
 
 /**
- * Renders the InteractUp single-page experience wrapped in {@link AudienceProvider}.
+ * Renders the InteractUp single-page experience wrapped in {@link AudienceProvider}
+ * and {@link UiLangProvider}.
  * @returns The application shell with all anchored sections.
  */
 export function App(): ReactElement {
   return (
-    <AudienceProvider>
-      <AppShell />
-    </AudienceProvider>
+    <UiLangProvider>
+      <AudienceProvider>
+        <AppShell />
+      </AudienceProvider>
+    </UiLangProvider>
   );
 }

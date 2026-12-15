@@ -7,7 +7,9 @@
 import { useEffect, useRef, useState, type ReactElement, type RefObject } from 'react';
 import { MISSION } from '../content/impact';
 import { LINKS, type Cta } from '../content/links';
+import { ComfortButton } from './ComfortPanel';
 import { isReducedMotion } from './motionPrefs';
+import { useUiLang } from './useUiLang';
 
 const EXTERNAL_REL = 'noopener noreferrer';
 const EXTERNAL_TARGET = '_blank';
@@ -100,6 +102,7 @@ function useRevealOnce(): [RefObject<HTMLDivElement | null>, boolean] {
 }
 
 function JoinPosterBanner(): ReactElement {
+  const { t } = useUiLang();
   const [bannerRef, revealed] = useRevealOnce();
   const titleClass = revealed ? 'poster-display poster-display-in' : 'poster-display';
 
@@ -107,7 +110,7 @@ function JoinPosterBanner(): ReactElement {
     <div ref={bannerRef} className="poster-band footer-poster-band">
       <div className="container footer-poster-inner">
         <div className="footer-lead">
-          <p className="poster-kicker">Application Portal · 100% Free</p>
+          <p className="poster-kicker">{t.footerKicker}</p>
           <h2 id="join-heading" className={titleClass}>
             <span className="poster-word poster-word-0">STEP</span>{' '}
             <span className="poster-word poster-word-1">INTO</span>{' '}
@@ -122,7 +125,7 @@ function JoinPosterBanner(): ReactElement {
             target={EXTERNAL_TARGET}
             rel={EXTERNAL_REL}
           >
-            Join Free on WhatsApp
+            {t.footerCta}
           </a>
           <a
             className="link-underlined-cream"
@@ -130,7 +133,7 @@ function JoinPosterBanner(): ReactElement {
             target={EXTERNAL_TARGET}
             rel={EXTERNAL_REL}
           >
-            Partner with us →
+            {t.footerPartner}
           </a>
         </div>
       </div>
@@ -154,9 +157,10 @@ export function Footer(): ReactElement {
         </div>
         <div className="footer-bottom">
           <span>InteractUp — Global Public Speaking &amp; Leadership Community</span>
-          <span>
-            <a href="/case-study.html">Case study: old site vs new</a> ·{' '}
+          <span className="footer-bottom-links">
+            <a href="/case-study.html">Case study: old site vs new</a>
             <a href="/partners.html">Partner One-Pager (A4)</a>
+            <ComfortButton />
           </span>
         </div>
       </div>

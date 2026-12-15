@@ -117,3 +117,37 @@ test('case study judge page passes WCAG 2.2 AA and has keyboard before/after sli
   await page.keyboard.press('ArrowRight');
   await expect(slider).toHaveValue('51');
 });
+
+test('60-second guided tour completes all 6 steps cleanly', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/?tour=1');
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText('Step 1 / 6')).toBeVisible();
+  for (let i = 1; i < 6; i += 1) {
+    await dialog.getByRole('button', { name: /Next/i }).click();
+    await expect(dialog.getByText(`Step ${String(i + 1)} / 6`)).toBeVisible();
+  }
+  await dialog.getByRole('button', { name: /Finish tour/i }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
+test('comfort panel passes WCAG 2.2 AA with all four accessibility modes enabled', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto('/');
+  await page
+    .getByRole('button', { name: /Accessibility and reading comfort/i })
+    .first()
+    .click();
+  await page.getByRole('button', { name: '130%' }).click();
+  await page.getByRole('switch', { name: /High contrast/i }).click();
+  await page.getByRole('switch', { name: /Reduce motion/i }).click();
+  await page.getByRole('switch', { name: /Readable spacing/i }).click();
+  await page.keyboard.press('Escape');
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});

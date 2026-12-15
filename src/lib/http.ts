@@ -24,7 +24,7 @@ export interface ApiRequest {
 export interface ApiResponse {
   statusCode: number;
   setHeader(name: string, value: string): unknown;
-  end(chunk?: string): unknown;
+  end(chunk?: string | Uint8Array): unknown;
 }
 
 /** Signature of every Vercel / Vite dev API handler. */
@@ -79,6 +79,19 @@ export function sendJson(
     }
   }
   res.end(JSON.stringify(body));
+}
+
+/** Guards a GET-only endpoint with 405 method check and per-IP rate limiting. */
+export function guardGetRequest(
+  req: ApiRequest,
+  res: ApiResponse,
+  limiter: SlidingWindowRateLimiter,
+): boolean {
+  if (req.method !== 'GET') {
+    sendJson(res, 405, { ok: false, error: 'Method not allowed.' }, { Allow: 'GET' });
+    return false;
+  }
+  return enforceRateLimit(req, res, limiter);
 }
 
 /** Checks per-IP rate limit and responds 429 if exceeded; returns true when allowed. */

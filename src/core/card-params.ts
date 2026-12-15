@@ -84,6 +84,60 @@ export function buildCardImageUrl(params: Omit<CardParams, 'topicPrompt'>): stri
   return `/api/card?${encodeCardToken(params)}`;
 }
 
+/** Encodes card params into a URL-safe base64url path token for `/s/:token`. */
+export function encodeSharePathToken(params: Omit<CardParams, 'topicPrompt'>): string {
+  const raw = encodeCardToken(params);
+  if (typeof Buffer !== 'undefined') {
+    return Buffer.from(raw, 'utf8').toString('base64url');
+  }
+  return btoa(raw).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+}
+
+/** Decodes a `/s/:token` path token back into validated {@link CardParams}. */
+export function decodeSharePathToken(token: string | null | undefined): CardParams {
+  if (!token) return parseCardParams(new URLSearchParams());
+  try {
+    const raw =
+      typeof Buffer !== 'undefined'
+        ? Buffer.from(token, 'base64url').toString('utf8')
+        : atob(token.replace(/-/g, '+').replace(/_/g, '/'));
+    return parseCardParams(new URLSearchParams(raw));
+  } catch {
+    return parseCardParams(new URLSearchParams());
+  }
+}
+
+/** Renders the tiny Open Graph / Twitter Card HTML page for `GET /s/:token` with instant redirect. */
+export function renderSharePreviewHtml(params: CardParams, origin: string): string {
+  const cleanOrigin = origin.replace(/\/$/, '');
+  const tokenQs = encodeCardToken(params);
+  const pngUrl = `${cleanOrigin}/api/card.png?${tokenQs}`;
+  const targetUrl = `${cleanOrigin}/?card=${encodeURIComponent(tokenQs)}`;
+  const title = `I scored ${String(params.score)} at the InteractUp Speak Booth`;
+  const desc = `${String(params.wpm)} WPM · ${params.topicPrompt}`;
+  return [
+    '<!doctype html>',
+    '<html lang="en"><head><meta charset="UTF-8" />',
+    `<title>${escapeXml(title)}</title>`,
+    `<meta property="og:title" content="${escapeXml(title)}" />`,
+    `<meta property="og:description" content="${escapeXml(desc)}" />`,
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:url" content="${escapeXml(targetUrl)}" />`,
+    `<meta property="og:image" content="${escapeXml(pngUrl)}" />`,
+    '<meta property="og:image:type" content="image/png" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${escapeXml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeXml(desc)}" />`,
+    `<meta name="twitter:image" content="${escapeXml(pngUrl)}" />`,
+    `<meta http-equiv="refresh" content="0;url=${escapeXml(targetUrl)}" />`,
+    '</head><body>',
+    `<p>Redirecting to <a href="${escapeXml(targetUrl)}">InteractUp Speak Booth</a>…</p>`,
+    '</body></html>',
+  ].join('');
+}
+
 /** Escapes text safely for XML/SVG interpolation. */
 function escapeXml(text: string): string {
   return text

@@ -6,11 +6,12 @@
  * link, followed by Poster Band #1 (StatsTicker).
  */
 import type { ReactElement } from 'react';
-import { MISSION, TAGLINE } from '../content/impact';
+import { HERO_SUBLINES_HI } from '../content/i18n-extra';
 import { LINKS } from '../content/links';
 import type { Audience } from '../content/programs';
 import { IndiaLineMap } from './IndiaLineMap';
 import { StatsTicker } from './StatsTicker';
+import { useUiLang } from './useUiLang';
 
 /** Tailored hero sub-lines shown when a visitor selects an audience door. */
 export const AUDIENCE_SUBLINES: Readonly<Record<Audience, string>> = {
@@ -27,15 +28,46 @@ export const AUDIENCE_SUBLINES: Readonly<Record<Audience, string>> = {
 /** Props for {@link HeroStage}. */
 export interface HeroStageProps {
   readonly audience?: Audience | null;
+  readonly onStartTour?: () => void;
+}
+
+function HeroActions({ onStartTour }: { readonly onStartTour?: () => void }): ReactElement {
+  const { t } = useUiLang();
+  return (
+    <div className="hero-actions">
+      <a
+        className="btn btn-ink hero-primary-cta"
+        href={LINKS.whatsappCommunity}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t.heroCtaJoin}
+      </a>
+      <a className="link-underlined hero-secondary-link" href="#booth">
+        {t.heroCtaBooth}
+      </a>
+      {onStartTour ? (
+        <button type="button" className="btn btn-secondary hero-tour-btn" onClick={onStartTour}>
+          {t.heroCtaTour}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function resolveHeroLede(audience: Audience | null, lang: 'en' | 'hi', fallback: string): string {
+  if (!audience) return fallback;
+  return lang === 'hi' ? HERO_SUBLINES_HI[audience] : AUDIENCE_SUBLINES[audience];
 }
 
 /**
  * Renders the `#stage` Paper hero and the first green/marigold Poster stats band.
- * @param props Optional active audience to tailor the lede copy.
+ * @param props Optional active audience to tailor the lede copy and tour trigger.
  * @returns The hero section and stats poster band.
  */
-export function HeroStage({ audience = null }: HeroStageProps = {}): ReactElement {
-  const lede = audience ? AUDIENCE_SUBLINES[audience] : MISSION;
+export function HeroStage({ audience = null, onStartTour }: HeroStageProps = {}): ReactElement {
+  const { lang, t } = useUiLang();
+  const lede = resolveHeroLede(audience, lang, t.heroMission);
 
   return (
     <>
@@ -43,27 +75,15 @@ export function HeroStage({ audience = null }: HeroStageProps = {}): ReactElemen
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="kicker hero-kicker">
-              <span>Free · Public speaking &amp; leadership</span>
-              <span className="hero-kicker-break">Pan-India</span>
+              <span>{t.heroKickerMain}</span>
+              <span className="hero-kicker-break">{t.heroKickerSub}</span>
             </p>
-            <p className="hero-quote">{TAGLINE}</p>
+            <p className="hero-quote">{t.heroQuote}</p>
             <h1 id="stage-heading" className="hero-headline">
-              Start to be <em className="hero-italic">great.</em>
+              {t.heroTitleLead} <em className="hero-italic">{t.heroTitleAccent}</em>
             </h1>
             <p className="hero-mission">{lede}</p>
-            <div className="hero-actions">
-              <a
-                className="btn btn-ink hero-primary-cta"
-                href={LINKS.whatsappCommunity}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Join free on WhatsApp
-              </a>
-              <a className="link-underlined" href="#booth">
-                Test your speaking in 30 s →
-              </a>
-            </div>
+            <HeroActions onStartTour={onStartTour} />
           </div>
           <div className="hero-art">
             <IndiaLineMap interactive />

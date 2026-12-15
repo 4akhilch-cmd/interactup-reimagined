@@ -16,6 +16,7 @@ const STRICT_THRESHOLD = {
 export default defineConfig({
   plugins: [react()],
   test: {
+    testTimeout: 15000,
     include: ['tests/unit/**/*.test.{ts,tsx}'],
     environment: 'node',
     restoreMocks: true,

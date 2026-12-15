@@ -4,9 +4,12 @@
  * `window.load` so it never competes with first-paint resources.
  */
 
-/** Registers `/sw.js` once the page has finished loading. Safe no-op in tests/SSR. */
+import { detectLiteMode } from '../core/lite-mode';
+
+/** Registers `/sw.js` once the page has finished loading. Skips precache in Lite mode. */
 export function registerServiceWorker(): void {
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
+  if (detectLiteMode()) return;
   const register = (): void => {
     void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
   };

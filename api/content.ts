@@ -13,7 +13,7 @@ import {
   validateSheetTab,
   type ContentApiResponse,
 } from '../src/core/content-sheet';
-import { enforceRateLimit, sendJson, type ApiHandler } from '../src/lib/http';
+import { guardGetRequest, sendJson, type ApiHandler } from '../src/lib/http';
 import { SlidingWindowRateLimiter } from '../src/lib/ratelimit';
 
 const FETCH_TIMEOUT_MS = 5000;
@@ -96,11 +96,7 @@ export function createContentHandler(deps: ContentHandlerDeps = {}): ApiHandler 
   const limiter = deps.rateLimiter ?? new SlidingWindowRateLimiter();
   const timeoutMs = deps.timeoutMs ?? FETCH_TIMEOUT_MS;
   return async (req, res): Promise<void> => {
-    if (req.method !== 'GET') {
-      sendJson(res, 405, { ok: false, error: 'Method not allowed.' }, { Allow: 'GET' });
-      return;
-    }
-    if (!enforceRateLimit(req, res, limiter)) return;
+    if (!guardGetRequest(req, res, limiter)) return;
     const baseUrl = deps.sheetBaseUrl ?? process.env['CONTENT_SHEET_CSV_URL'];
     const payload = baseUrl
       ? await loadSheetContent(baseUrl, deps.fetchFn ?? fetch, timeoutMs)

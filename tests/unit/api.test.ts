@@ -12,7 +12,7 @@ async function invoke(
     statusCode: 200,
     setHeader: () => undefined,
     end(chunk) {
-      raw = chunk ?? '';
+      raw = typeof chunk === 'string' ? chunk : '';
     },
   };
   await handler({ method, headers: {} }, res);
@@ -20,11 +20,29 @@ async function invoke(
 }
 
 describe('api/health', () => {
-  it('returns ok: true for GET and rejects POST', async () => {
-    const handler = createHealthHandler({ rateLimiter: new SlidingWindowRateLimiter() });
+  it('returns ok: true with boolean-only checks (never secret values) and rejects POST', async () => {
+    const handler = createHealthHandler({
+      env: {
+        GEMINI_API_KEY: 'SUPER_SECRET_VALUE',
+        CONTENT_SHEET_CSV_URL: 'https://docs.google.com/secret',
+        CERT_SECRET: 'ANOTHER_SECRET',
+        VERCEL_GIT_COMMIT_SHA: 'abcdef1234567890',
+      },
+      rateLimiter: new SlidingWindowRateLimiter(),
+    });
     const ok = await invoke(handler, 'GET');
     expect(ok.status).toBe(200);
-    expect(ok.body as HealthResponse).toEqual({ ok: true });
+    const body = ok.body as HealthResponse;
+    expect(body.ok).toBe(true);
+    expect(body.checks).toEqual({
+      contentSheet: true,
+      enquiryWebhook: false,
+      geminiCoach: true,
+      certSecret: true,
+    });
+    expect(body.deployedAt).toBe('deploy-abcdef1');
+    expect(JSON.stringify(body)).not.toContain('SUPER_SECRET_VALUE');
+    expect(JSON.stringify(body)).not.toContain('ANOTHER_SECRET');
 
     const denied = await invoke(handler, 'POST');
     expect(denied.status).toBe(405);
@@ -33,6 +51,6 @@ describe('api/health', () => {
   it('works with default dependencies', async () => {
     const res = await invoke(createHealthHandler(), 'GET');
     expect(res.status).toBe(200);
-    expect(res.body).toEqual({ ok: true });
+    expect((res.body as HealthResponse).ok).toBe(true);
   });
 });

@@ -6,6 +6,7 @@
 import {
   createContext,
   createElement,
+  Fragment,
   useCallback,
   useContext,
   useEffect,
@@ -15,6 +16,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { Audience } from '../content/programs';
+import { LiteModeBar } from '../features/LiteModeBar/LiteModeBar';
 import { registerServiceWorker } from '../lib/sw-register';
 
 const STORAGE_KEY = 'iu-audience';
@@ -112,7 +114,11 @@ export function AudienceProvider({ children }: AudienceProviderProps): ReactElem
     [audience, setAudience],
   );
 
-  return createElement(AudienceContext, { value }, children);
+  return createElement(
+    AudienceContext,
+    { value },
+    createElement(Fragment, null, children, createElement(LiteModeBar)),
+  );
 }
 
 /**

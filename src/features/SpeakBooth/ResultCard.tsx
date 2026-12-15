@@ -7,16 +7,20 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState, type ReactElement } from 'react';
 import { LINKS } from '../../content/links';
 import type { BoothLangCode } from '../../core/booth-lang';
-import { encodeCardToken } from '../../core/card-params';
-import { formatShareText, type SpeechScore, type TranscriptSegment } from '../../core/speech-score';
+import { encodeSharePathToken } from '../../core/card-params';
+import { formatShareText, type SpeechScore } from '../../core/speech-score';
 import {
   buildStageLadder,
+  loadLadderEntries,
   recordLadderAttempt,
+  type LadderEntry,
   type StageLadderSnapshot,
 } from '../../core/stage-ladder';
 import type { SpeakTopic } from '../../core/topics';
 import { shareOrCopy } from '../../lib/speech-browser';
+import { CertificatePanel } from './CertificatePanel';
 import { CoachPanel } from './CoachPanel';
+import { buildInsightsProps, SpeechInsights, TranscriptPreview } from './SpeechInsights';
 import { StageLadder } from './StageLadder';
 
 /** Props for {@link ResultCard}. */
@@ -135,36 +139,7 @@ function MetricsStrip({ score }: { readonly score: SpeechScore }): ReactElement 
   );
 }
 
-/** Renders the spoken or typed transcript with filler words highlighted. */
-function TranscriptPreview({
-  segments,
-}: {
-  readonly segments: readonly TranscriptSegment[];
-}): ReactElement | null {
-  if (segments.length === 0) return null;
-  return (
-    <p className="sb-transcript-box">
-      {segments.map((seg, idx) =>
-        seg.isFiller ? (
-          <mark key={idx} className="sb-filler">
-            {seg.text}
-          </mark>
-        ) : (
-          <span key={idx}>{seg.text}</span>
-        ),
-      )}
-    </p>
-  );
-}
-
-/** Renders the coaching, share-card, share-text and retry action buttons. */
-function ResultActions({
-  shareStatus,
-  cardStatus,
-  onShare,
-  onShareCard,
-  onRetry,
-}: {
+function ResultActions(p: {
   readonly shareStatus: string | null;
   readonly cardStatus: string | null;
   readonly onShare: () => void;
@@ -181,13 +156,13 @@ function ResultActions({
       >
         Get coached free
       </a>
-      <button type="button" className="sb-btn sb-btn-primary" onClick={onShareCard}>
-        {cardStatus ?? 'Share my card'}
+      <button type="button" className="sb-btn sb-btn-primary" onClick={p.onShareCard}>
+        {p.cardStatus ?? 'Share my card'}
       </button>
-      <button type="button" className="sb-btn sb-btn-ghost" onClick={onShare}>
-        {shareStatus ?? 'Share your score'}
+      <button type="button" className="sb-btn sb-btn-ghost" onClick={p.onShare}>
+        {p.shareStatus ?? 'Share your score'}
       </button>
-      <button type="button" className="sb-btn sb-btn-ghost" onClick={onRetry}>
+      <button type="button" className="sb-btn sb-btn-ghost" onClick={p.onRetry}>
         Try another topic
       </button>
     </div>
@@ -201,14 +176,14 @@ function outcomeLabel(outcome: 'shared' | 'copied' | 'unavailable', copiedText: 
 }
 
 function buildCardShareUrl(topic: SpeakTopic, score: SpeechScore, streak: number): string {
-  const token = encodeCardToken({
+  const token = encodeSharePathToken({
     topicId: topic.id,
     score: score.overall,
     wpm: score.wpm,
     fillers: score.fillerCount,
     ...(streak >= 2 ? { streak } : {}),
   });
-  return `${window.location.origin}/?card=${encodeURIComponent(token)}`;
+  return `${window.location.origin}/s/${token}`;
 }
 
 function ShareCardSummary({
@@ -234,19 +209,28 @@ function ShareCardSummary({
   );
 }
 
-/**
- * Renders the Speak Booth evaluation card with AI/rule coaching and share actions.
- * @param props - Language, topic, transcript, computed score and retry callback.
- * @returns The result card element.
- */
+function initLadder(
+  score: SpeechScore,
+  lang: BoothLangCode,
+): { readonly ladder: StageLadderSnapshot; readonly previous: LadderEntry | null } {
+  const existing = loadLadderEntries();
+  const previous = existing[existing.length - 1] ?? null;
+  const updated = recordLadderAttempt({
+    score: score.overall,
+    wpm: score.wpm,
+    lang,
+    fillers: score.fillerCount,
+  });
+  return { ladder: buildStageLadder(updated), previous };
+}
+
+/** Renders the Speak Booth evaluation card with insights, ladder, certificate and share actions. */
 export function ResultCard(props: ResultCardProps): ReactElement {
   const { lang = 'en-IN', topic, transcript, score, onRetry } = props;
   const [shareStatus, setShareStatus] = useState<string | null>(null);
   const [cardStatus, setCardStatus] = useState<string | null>(null);
-  const [ladder] = useState<StageLadderSnapshot>(() =>
-    buildStageLadder(recordLadderAttempt({ score: score.overall, wpm: score.wpm, lang })),
-  );
-
+  const [{ ladder, previous }] = useState(() => initLadder(score, lang));
+  const insights = buildInsightsProps(score, previous);
   const handleShare = (): void => {
     void shareOrCopy(formatShareText(topic, score)).then((o) => {
       setShareStatus(outcomeLabel(o, 'Score copied!'));
@@ -257,11 +241,12 @@ export function ResultCard(props: ResultCardProps): ReactElement {
       setCardStatus(outcomeLabel(o, 'Card link copied!'));
     });
   };
-
   return (
     <div className="sb-result" aria-live="polite">
       <ShareCardSummary topic={topic} score={score} />
+      <SpeechInsights {...insights} />
       <StageLadder ladder={ladder} />
+      <CertificatePanel bestScore={ladder.personalBest} streak={ladder.streak} />
       <CoachPanel lang={lang} topic={topic} transcript={transcript} score={score} />
       <TranscriptPreview segments={score.segments} />
       <ResultActions

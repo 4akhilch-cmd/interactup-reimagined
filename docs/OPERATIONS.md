@@ -65,3 +65,9 @@ Create a new Google Sheet and name three tabs exactly:
 ## 3. Optional AI Speaking Coach (`GEMINI_API_KEY`)
 
 - Set `GEMINI_API_KEY` (server-only, never `VITE_`-prefixed) in Vercel to upgrade the 7-language Speak Booth from instant rule-based feedback to live Gemini 2.5 Flash coaching in the speaker's own language.
+
+---
+
+## 4. Check Live Integration Status (`/ops.html`)
+
+- Visit **`/ops.html`** (read-only, `noindex`) at any time to verify ✓/✗ status for Sheet content (`/api/content`), enquiry webhook, Gemini coach, `CERT_SECRET`, PWA service worker, and last deploy time. Backed by `GET /api/health`, which returns booleans only and never exposes secret values.

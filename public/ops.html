@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>InteractUp — Integration Status</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/ops.css" />
+  </head>
+  <body>
+    <main class="ops-card">
+      <p class="ops-kicker">InteractUp Operations · Read-Only Status</p>
+      <h1 class="ops-title">Integration Checklist</h1>
+      <p class="ops-sub">
+        Checks return booleans only — no secret values are ever exposed. See
+        <code>docs/OPERATIONS.md</code> to connect any optional integration.
+      </p>
+      <ul class="ops-list" id="ops-list" aria-live="polite">
+        <li class="ops-row"><span>Loading live checks…</span><span class="ops-badge">…</span></li>
+      </ul>
+      <p class="ops-meta" id="ops-deploy">Last deploy: checking…</p>
+      <p class="ops-actions">
+        <a class="ops-btn" href="/">Back to InteractUp</a>
+      </p>
+    </main>
+    <script type="module" src="/ops.js"></script>
+  </body>
+</html>

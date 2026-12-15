@@ -26,7 +26,7 @@ function makeMockRes(): { res: ApiResponse; read: () => RecordedResponse } {
       headers[name.toLowerCase()] = value;
     },
     end(chunk) {
-      raw = chunk ?? '';
+      raw = typeof chunk === 'string' ? chunk : chunk ? Buffer.from(chunk).toString('utf8') : '';
     },
   };
   return {

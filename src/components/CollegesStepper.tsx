@@ -6,6 +6,8 @@
 import { useRef, useState, type KeyboardEvent, type ReactElement, type RefObject } from 'react';
 import { CAMPUS_BENEFITS, type CampusBenefit } from '../content/impact';
 import { LINKS } from '../content/links';
+import { buildChapterKitUrl } from '../core/chapter-kit';
+import { CampusEnquiry } from '../features';
 import { Reveal } from './Reveal';
 
 const EXTERNAL_TARGET = '_blank';
@@ -128,26 +130,62 @@ function BenefitAccordionList({
   );
 }
 
+const KIT_FIELDS = [
+  { key: 'college', label: 'Starter kit college name', placeholder: 'College name' },
+  { key: 'city', label: 'Starter kit city', placeholder: 'City' },
+  { key: 'lead', label: 'Starter kit lead name', placeholder: 'Chapter lead name' },
+] as const;
+
+function StarterKitLauncher(): ReactElement {
+  const [kit, setKit] = useState({ college: '', city: '', lead: '' });
+  return (
+    <div className="paper-card" aria-label="Campus Chapter Starter Kit">
+      <p className="card-index">Printable A4 Noticeboard Poster + QR</p>
+      <div className="ce-grid">
+        {KIT_FIELDS.map((f) => (
+          <input
+            key={f.key}
+            type="text"
+            className="ce-input"
+            aria-label={f.label}
+            placeholder={f.placeholder}
+            value={kit[f.key]}
+            onChange={(e) => {
+              setKit((prev) => ({ ...prev, [f.key]: e.target.value }));
+            }}
+          />
+        ))}
+        <a className="btn btn-ink" href={buildChapterKitUrl(kit)}>
+          Get the starter kit →
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function CollegeCtas(): ReactElement {
   return (
-    <div className="college-ctas">
-      <a
-        className="btn btn-ink"
-        href={LINKS.whatsappTeam}
-        target={EXTERNAL_TARGET}
-        rel={EXTERNAL_REL}
-      >
-        Start a chapter on your campus
-      </a>
-      <a
-        className="link-underlined"
-        href={LINKS.immersionNewDelhi}
-        target={EXTERNAL_TARGET}
-        rel={EXTERNAL_REL}
-      >
-        New Delhi Immersion Edition →
-      </a>
-    </div>
+    <>
+      <div className="college-ctas">
+        <a
+          className="btn btn-ink"
+          href={LINKS.whatsappTeam}
+          target={EXTERNAL_TARGET}
+          rel={EXTERNAL_REL}
+        >
+          Start a chapter on your campus
+        </a>
+        <a
+          className="link-underlined"
+          href={LINKS.immersionNewDelhi}
+          target={EXTERNAL_TARGET}
+          rel={EXTERNAL_REL}
+        >
+          New Delhi Immersion Edition →
+        </a>
+      </div>
+      <StarterKitLauncher />
+    </>
   );
 }
 
@@ -193,6 +231,7 @@ export function CollegesStepper(): ReactElement {
         ) : null}
       </div>
       <CollegeCtas />
+      <CampusEnquiry />
     </Reveal>
   );
 }

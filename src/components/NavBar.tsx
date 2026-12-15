@@ -5,8 +5,10 @@
  */
 import { useEffect, useRef, type ReactElement, type RefObject } from 'react';
 import type { Audience } from '../content/programs';
+import { ComfortButton } from './ComfortPanel';
 import { FindPalette, FindTriggerButton } from './FindPalette';
 import { useActiveSection, useNavModals, useScrollProgress } from './useNavState';
+import { LangToggle, useUiLang } from './useUiLang';
 
 /** A single navigation link targeting an anchored section. */
 export interface NavItem {
@@ -114,6 +116,7 @@ function DrawerHeader({ onClose }: { readonly onClose: () => void }): ReactEleme
 }
 
 function MobileDrawer({ open, onClose }: MobileDrawerProps): ReactElement | null {
+  const { t } = useUiLang();
   const drawerRef = useRef<HTMLDivElement>(null);
   useDrawerTrap(open, drawerRef, onClose);
   if (!open) return null;
@@ -130,11 +133,15 @@ function MobileDrawer({ open, onClose }: MobileDrawerProps): ReactElement | null
     >
       <div className="mobile-drawer" ref={drawerRef}>
         <DrawerHeader onClose={onClose} />
+        <div className="mobile-drawer-tools">
+          <LangToggle />
+          <ComfortButton />
+        </div>
         <ul className="mobile-drawer-list">
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
               <a href={item.href} onClick={onClose}>
-                {item.label}
+                {t.nav[item.href] ?? item.label}
               </a>
             </li>
           ))}
@@ -206,6 +213,10 @@ function NavActions({
           <span aria-hidden="true">✕</span>
         </button>
       ) : null}
+      <LangToggle />
+      <span className="nav-desktop-comfort">
+        <ComfortButton />
+      </span>
       <FindTriggerButton btnRef={findRef} onClick={onOpenFind} />
       <MenuToggleButton toggleRef={toggleRef} menuOpen={menuOpen} onOpenMenu={onOpenMenu} />
     </div>
@@ -215,6 +226,7 @@ function NavActions({
 const NAV_SECTION_IDS: readonly string[] = NAV_ITEMS.map((item) => item.href.slice(1));
 
 function DesktopNavLinks({ activeId }: { readonly activeId: string }): ReactElement {
+  const { t } = useUiLang();
   return (
     <ul className="nav-links">
       {NAV_ITEMS.map((item) => {
@@ -222,7 +234,7 @@ function DesktopNavLinks({ activeId }: { readonly activeId: string }): ReactElem
         return (
           <li key={item.href}>
             <a href={item.href} aria-current={current ? 'true' : undefined}>
-              {item.label}
+              {t.nav[item.href] ?? item.label}
             </a>
           </li>
         );

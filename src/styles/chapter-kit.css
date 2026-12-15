@@ -1,0 +1,208 @@
+/* Printable A4 Paper + Poster stylesheet for /chapter-kit.html */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3eee4;
+  color: #141414;
+  font-family: 'Inter Tight', system-ui, sans-serif;
+}
+
+.ck-page {
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.ck-toolbar {
+  width: min(100%, 210mm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ck-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ck-btn-ink {
+  background: #141414;
+  color: #f6efe0;
+  border: 2px solid #141414;
+}
+
+.ck-btn-outline {
+  background: #fffdf8;
+  color: #141414;
+  border: 1.5px solid #141414;
+}
+
+.ck-sheet {
+  width: min(100%, 210mm);
+  min-height: 297mm;
+  background: #fffdf8;
+  border: 2px solid #141414;
+  box-shadow: 6px 6px 0 #141414;
+  padding: 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10mm;
+}
+
+.ck-banner {
+  background: #0f3b2c;
+  color: #f6efe0;
+  padding: 12mm 10mm;
+  border-radius: 4px;
+}
+
+.ck-kicker {
+  margin: 0 0 0.5rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f2a900;
+}
+
+.ck-college {
+  margin: 0 0 0.4rem;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.ck-city {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.ck-motto {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 4px solid #e0480f;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.ck-sec-head {
+  margin: 0 0 0.8rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0f3b2c;
+}
+
+.ck-benefit-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.ck-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8mm;
+  padding-top: 6mm;
+  border-top: 2px solid #141414;
+}
+
+.ck-qr-wrap {
+  width: 44mm;
+  height: 44mm;
+  padding: 2mm;
+  border: 2px solid #141414;
+  background: #fffdf8;
+  flex-shrink: 0;
+}
+
+.ck-qr-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ck-cta-copy {
+  flex: 1 1 60mm;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ck-scan-title {
+  margin: 0;
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  color: #e0480f;
+}
+
+.ck-scan-url,
+.ck-meta {
+  margin: 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  word-break: break-all;
+}
+
+.ck-lead {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fffdf8;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .ck-page {
+    padding: 0;
+  }
+  .ck-sheet {
+    width: 210mm;
+    height: 297mm;
+    border: none;
+    box-shadow: none;
+  }
+}

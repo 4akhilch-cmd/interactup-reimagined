@@ -4,6 +4,11 @@
  * injectable `fetchFn` for unit tests and graceful offline/fallback handling.
  */
 import {
+  encodeCertToken,
+  type CertApiResponse,
+  type CertificatePayload,
+} from '../core/certificate';
+import {
   buildRulesCoachFallback,
   CoachFeedbackSchema,
   stripToPlainText,
@@ -102,5 +107,38 @@ export async function fetchLiveContent(fetchFn: typeof fetch = fetch): Promise<C
     return json as ContentApiResponse;
   } catch {
     return getBundledContent();
+  }
+}
+
+/**
+ * Requests an HMAC-signed practice certificate from `POST /api/cert`, falling back
+ * to a client-encoded unverified practice record when offline.
+ */
+export async function requestPracticeCertificate(
+  payload: CertificatePayload,
+  fetchFn: typeof fetch = fetch,
+): Promise<CertApiResponse> {
+  const localFallback = (): CertApiResponse => {
+    const token = encodeCertToken(payload, 'UNVERIFIED');
+    return {
+      ok: true,
+      verified: false,
+      certId: 'PRACTICE-UNVERIFIED',
+      token,
+      verifyPath: `/verify?c=${encodeURIComponent(token)}`,
+    };
+  };
+  try {
+    const res = await fetchFn('/api/cert', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) return localFallback();
+    const json = (await res.json()) as Partial<CertApiResponse>;
+    if (json.ok !== true || !json.verifyPath) return localFallback();
+    return json as CertApiResponse;
+  } catch {
+    return localFallback();
   }
 }

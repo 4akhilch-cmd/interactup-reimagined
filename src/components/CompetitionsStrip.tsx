@@ -5,6 +5,7 @@
  */
 import type { ReactElement } from 'react';
 import { COMPETITIONS, type Competition } from '../content/programs';
+import { BulletinStrip } from '../features';
 import { Reveal } from './Reveal';
 
 const EXTERNAL_TARGET = '_blank';
@@ -45,6 +46,7 @@ function CompetitionCard({
 export function CompetitionsStrip(): ReactElement {
   return (
     <Reveal>
+      <BulletinStrip />
       <div className="comp-track" role="region" aria-label="Open Unstop competitions" tabIndex={0}>
         {COMPETITIONS.map((item, idx) => (
           <CompetitionCard key={item.name} item={item} index={idx} />

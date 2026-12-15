@@ -22,6 +22,7 @@ export interface LadderEntry {
   readonly score: number;
   readonly wpm: number;
   readonly lang: BoothLangCode;
+  readonly fillers?: number;
 }
 
 /** One cell of the 30-day Stage Ladder grid. */
@@ -81,6 +82,7 @@ export function recordLadderAttempt(
     score: Math.max(0, Math.min(100, Math.round(entry.score))),
     wpm: Math.max(0, Math.round(entry.wpm)),
     lang: entry.lang,
+    ...(entry.fillers !== undefined ? { fillers: Math.max(0, Math.round(entry.fillers)) } : {}),
   };
   const merged = [...loadLadderEntries(), next].slice(-120);
   try {
