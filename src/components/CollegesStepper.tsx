@@ -1,0 +1,198 @@
+/**
+ * @module components/CollegesStepper
+ * Interactive campus chapter benefits: one-open-at-a-time accordion (`aria-expanded`)
+ * on phone, side-by-side keyboard-navigable stepper on desktop, plus campus CTAs.
+ */
+import { useRef, useState, type KeyboardEvent, type ReactElement, type RefObject } from 'react';
+import { CAMPUS_BENEFITS, type CampusBenefit } from '../content/impact';
+import { LINKS } from '../content/links';
+import { Reveal } from './Reveal';
+
+const EXTERNAL_TARGET = '_blank';
+const EXTERNAL_REL = 'noopener noreferrer';
+
+function stepperDelta(key: string): number {
+  if (key === 'ArrowRight' || key === 'ArrowDown') return 1;
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return -1;
+  return 0;
+}
+
+function StepDetailPanel({
+  benefit,
+  index,
+  total,
+  onStep,
+}: {
+  readonly benefit: CampusBenefit;
+  readonly index: number;
+  readonly total: number;
+  readonly onStep: (delta: number) => void;
+}): ReactElement {
+  const stepLabel = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  const stepPrev = (): void => {
+    onStep(-1);
+  };
+  const stepNext = (): void => {
+    onStep(1);
+  };
+  return (
+    <div className="paper-card stepper-panel" aria-live="polite">
+      <div className="stepper-panel-body">
+        <p className="card-index">Benefit {stepLabel}</p>
+        <h3 className="stepper-title">{benefit.title}</h3>
+        <p className="stepper-summary">{benefit.summary}</p>
+      </div>
+      <div className="stepper-controls">
+        <button type="button" className="btn btn-outline" onClick={stepPrev}>
+          ← Previous
+        </button>
+        <button type="button" className="btn btn-outline" onClick={stepNext}>
+          Next →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+interface AccordionListProps {
+  readonly activeIndex: number;
+  readonly itemRefs: RefObject<(HTMLButtonElement | null)[]>;
+  readonly onSelect: (index: number) => void;
+  readonly onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+}
+
+function BenefitAccordionRow({
+  benefit,
+  idx,
+  open,
+  setRef,
+  onSelect,
+  onKeyDown,
+}: {
+  readonly benefit: CampusBenefit;
+  readonly idx: number;
+  readonly open: boolean;
+  readonly setRef: (el: HTMLButtonElement | null) => void;
+  readonly onSelect: () => void;
+  readonly onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void;
+}): ReactElement {
+  const panelId = `college-acc-panel-${String(idx)}`;
+  return (
+    <div className={open ? 'stepper-item stepper-item-open' : 'stepper-item'}>
+      <button
+        ref={setRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        className={open ? 'stepper-tab stepper-tab-active' : 'stepper-tab'}
+        onClick={onSelect}
+        onKeyDown={onKeyDown}
+      >
+        <span className="stepper-num">{String(idx + 1).padStart(2, '0')}</span>
+        <span className="stepper-label">{benefit.title}</span>
+        <span className="stepper-caret" aria-hidden="true">
+          {open ? '−' : '+'}
+        </span>
+      </button>
+      <div id={panelId} className="stepper-mobile-body" hidden={!open}>
+        <p>{benefit.summary}</p>
+      </div>
+    </div>
+  );
+}
+
+function BenefitAccordionList({
+  activeIndex,
+  itemRefs,
+  onSelect,
+  onKeyDown,
+}: AccordionListProps): ReactElement {
+  return (
+    <div className="stepper-list">
+      {CAMPUS_BENEFITS.map((benefit, idx) => (
+        <BenefitAccordionRow
+          key={benefit.title}
+          benefit={benefit}
+          idx={idx}
+          open={idx === activeIndex}
+          setRef={(el) => {
+            itemRefs.current[idx] = el;
+          }}
+          onSelect={() => {
+            onSelect(idx);
+          }}
+          onKeyDown={onKeyDown}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CollegeCtas(): ReactElement {
+  return (
+    <div className="college-ctas">
+      <a
+        className="btn btn-ink"
+        href={LINKS.whatsappTeam}
+        target={EXTERNAL_TARGET}
+        rel={EXTERNAL_REL}
+      >
+        Start a chapter on your campus
+      </a>
+      <a
+        className="link-underlined"
+        href={LINKS.immersionNewDelhi}
+        target={EXTERNAL_TARGET}
+        rel={EXTERNAL_REL}
+      >
+        New Delhi Immersion Edition →
+      </a>
+    </div>
+  );
+}
+
+/**
+ * Renders the `#colleges` chapter benefits (accordion on phone, stepper on desktop).
+ * @returns The colleges layout.
+ */
+export function CollegesStepper(): ReactElement {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const total = CAMPUS_BENEFITS.length;
+  const activeBenefit = CAMPUS_BENEFITS[activeIndex] ?? CAMPUS_BENEFITS[0];
+
+  const moveBy = (delta: number): void => {
+    const next = (activeIndex + delta + total) % total;
+    setActiveIndex(next);
+    itemRefs.current[next]?.focus();
+  };
+
+  const onTabKey = (event: KeyboardEvent<HTMLButtonElement>): void => {
+    const delta = stepperDelta(event.key);
+    if (delta === 0) return;
+    event.preventDefault();
+    moveBy(delta);
+  };
+
+  return (
+    <Reveal className="colleges-wrap">
+      <div className="stepper-layout">
+        <BenefitAccordionList
+          activeIndex={activeIndex}
+          itemRefs={itemRefs}
+          onSelect={setActiveIndex}
+          onKeyDown={onTabKey}
+        />
+        {activeBenefit ? (
+          <StepDetailPanel
+            benefit={activeBenefit}
+            index={activeIndex}
+            total={total}
+            onStep={moveBy}
+          />
+        ) : null}
+      </div>
+      <CollegeCtas />
+    </Reveal>
+  );
+}

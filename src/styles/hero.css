@@ -1,0 +1,555 @@
+.hero-stage {
+  background: var(--paper);
+  padding-block: clamp(0.65rem, 2.2vw, 2rem) clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Mobile-first: official India ink map on top (<= 300px), whole hero fits 390x844 */
+.hero-art {
+  order: -1;
+  display: flex;
+  justify-content: center;
+}
+
+.india-map-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.india-map-wrap-compact {
+  margin-inline: auto;
+}
+
+.india-map-stage {
+  position: relative;
+  width: 100%;
+}
+
+.india-line-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.india-hub-buttons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.india-hub-btn {
+  position: absolute;
+  left: var(--hx, 50%);
+  top: var(--hy, 50%);
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 140ms var(--ease-out);
+}
+
+.india-hub-btn:hover,
+.india-hub-btn-active {
+  border-color: var(--ink);
+  background: rgba(224, 72, 15, 0.12);
+}
+
+.india-hub-btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.map-tap-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* Interactive city sheet (bottom sheet on phone, card on desktop) */
+.city-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(20, 20, 20, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.city-sheet-card {
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  padding: var(--space-5);
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: sheet-rise 220ms var(--ease-out);
+}
+
+.city-sheet-card:hover {
+  transform: none;
+}
+
+@keyframes sheet-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.city-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.city-sheet-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1.02;
+  margin-top: var(--space-1);
+}
+
+.city-sheet-close {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--hairline-strong);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.city-sheet-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.city-sheet-note {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.city-sheet-lists {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--space-3);
+}
+
+.city-sheet-subhead {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+  margin-bottom: var(--space-1);
+}
+
+.city-sheet-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.city-sheet-cta {
+  width: 100%;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hero-kicker-break {
+  color: var(--accent-text);
+}
+
+.india-boundary-path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.india-line-map-draw .india-boundary-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: india-draw 1.6s var(--ease-out) forwards;
+}
+
+@keyframes india-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.india-tier-dot {
+  fill: var(--ink-2);
+  opacity: 0.45;
+}
+
+.india-hub-dot {
+  fill: var(--accent);
+}
+
+.india-hub-label {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+
+.india-line-map-draw .india-hub {
+  opacity: 0;
+  animation: hub-stamp 280ms var(--ease-out) forwards;
+}
+
+.india-line-map-draw .india-hub-0 {
+  animation-delay: 1.55s;
+}
+
+.india-line-map-draw .india-hub-1 {
+  animation-delay: 1.72s;
+}
+
+.india-line-map-draw .india-hub-2 {
+  animation-delay: 1.89s;
+}
+
+.india-line-map-draw .india-hub-3 {
+  animation-delay: 2.06s;
+}
+
+@keyframes hub-stamp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hero-quote {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-hero);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hero-italic {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-mission {
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  color: var(--ink-2);
+  max-width: 48ch;
+  line-height: 1.5;
+  margin-top: var(--space-1);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.hero-primary-cta {
+  width: 100%;
+}
+
+/* Poster Band #1: Stats in huge marigold Anton numerals */
+.poster-stats-band {
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.poster-stats-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.poster-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-top: 1px solid var(--poster-hairline);
+  padding-top: var(--space-3);
+}
+
+.poster-stat-num {
+  font-family: var(--font-poster);
+  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: 0.015em;
+  color: var(--marigold);
+}
+
+.poster-stat-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+
+/* Kinetic poster marquee of all 13 programmes under the stats numerals */
+.poster-marquee {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--poster-hairline);
+  overflow: hidden;
+  width: 100%;
+}
+
+.poster-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: poster-marquee-scroll 34s linear infinite;
+}
+
+.poster-marquee:hover .poster-marquee-track,
+.poster-marquee:focus-within .poster-marquee-track {
+  animation-play-state: paused;
+}
+
+.poster-marquee-group {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.poster-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-3);
+  font-family: var(--font-poster);
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.poster-marquee-star {
+  color: var(--marigold);
+  font-size: 0.9em;
+}
+
+@keyframes poster-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-marquee-track {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--gutter);
+  }
+
+  .poster-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .poster-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* First-visit subtle Paper curtain */
+.stage-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: flex;
+  pointer-events: none;
+}
+
+.curtain-panel {
+  flex: 1;
+  background: var(--paper);
+}
+
+.curtain-left {
+  border-right: 1px solid var(--ink);
+  animation: curtain-open-left 550ms var(--ease-out) forwards;
+}
+
+.curtain-right {
+  border-left: 1px solid var(--ink);
+  animation: curtain-open-right 550ms var(--ease-out) forwards;
+}
+
+@keyframes curtain-open-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes curtain-open-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Mobile-only sticky bottom CTA bar */
+.mobile-sticky-bar {
+  position: fixed;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 95;
+}
+
+.mobile-sticky-cta {
+  width: 100%;
+  min-height: 2.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.65rem 1.2rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 var(--text-sm) / 1 var(--font-sans);
+  text-decoration: none;
+}
+
+@media (min-width: 48rem) {
+  .hero-kicker {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .hero-kicker-break::before {
+    content: '· ';
+    color: var(--ink);
+  }
+
+  .hero-primary-cta {
+    width: auto;
+  }
+
+  .poster-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .city-sheet-backdrop {
+    align-items: center;
+    padding: var(--space-4);
+  }
+
+  .city-sheet-card {
+    border-bottom: 1px solid var(--ink);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-poster);
+  }
+}
+
+@media (min-width: 52rem) {
+  .hero-stage {
+    min-height: calc(100svh - var(--nav-height) - 9rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .hero-art {
+    order: 2;
+  }
+
+  .india-map-wrap {
+    max-width: 420px;
+  }
+
+  .hero-copy {
+    gap: var(--space-3);
+  }
+}
+
+@media (min-width: 64rem) {
+  .mobile-sticky-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "InteractUp",
+  "url": "https://interactup-woad.vercel.app/",
+  "logo": "https://interactup-woad.vercel.app/favicon.svg",
+  "description": "A 100% free global public speaking and leadership community for students of every discipline, working professionals and founders.",
+  "sameAs": [
+    "https://www.linkedin.com/company/interactup/",
+    "https://www.instagram.com/interactup/"
+  ]
+}

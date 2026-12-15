@@ -1,0 +1,26 @@
+.lf-skeleton {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  display: grid;
+  place-items: center;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.lf-skel-booth {
+  min-height: 24rem;
+}
+
+.lf-skel-explorer {
+  min-height: 28rem;
+}
+
+.lf-skel-quiz {
+  min-height: 20rem;
+}
+
+.lf-skel-brief {
+  min-height: 26rem;
+}

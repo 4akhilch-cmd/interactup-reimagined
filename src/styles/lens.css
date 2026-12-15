@@ -1,0 +1,134 @@
+.lens-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Compact 2x2 tile grid on phone */
+.lens-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.lens-door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  position: relative;
+}
+
+.lens-door-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.lens-door-active {
+  border-color: var(--ink);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--accent);
+}
+
+.lens-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
+}
+
+.lens-door-active .lens-icon {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.lens-icon svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.lens-check {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--card);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.lens-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.08;
+}
+
+.lens-promise {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.lens-cue {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-top: var(--space-1);
+}
+
+.lens-cue-active {
+  display: inline-flex;
+}
+
+.lens-reset-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+@media (min-width: 64rem) {
+  .lens-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .lens-door {
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .lens-door:hover {
+    transform: translateY(-2px);
+  }
+
+  .lens-title {
+    font-size: 1.85rem;
+  }
+
+  .lens-promise {
+    font-size: var(--text-sm);
+  }
+
+  .lens-cue {
+    display: inline-flex;
+  }
+}

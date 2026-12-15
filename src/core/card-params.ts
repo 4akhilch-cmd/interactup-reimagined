@@ -1,0 +1,126 @@
+/**
+ * @module core/card-params
+ * Query-string validation, share-link encoding and Paper + Poster 1200x630 SVG
+ * renderer for `GET /api/card`.
+ */
+import { z } from 'zod';
+import { SPEAK_TOPICS } from './topics';
+
+const CardQuerySchema = z.object({
+  topicId: z.string().trim().min(1).max(40).optional(),
+  score: z.coerce.number().optional(),
+  wpm: z.coerce.number().optional(),
+  fillers: z.coerce.number().optional(),
+});
+
+/** Validated, clamped score-card parameters. */
+export interface CardParams {
+  readonly topicId: string;
+  readonly topicPrompt: string;
+  readonly score: number;
+  readonly wpm: number;
+  readonly fillers: number;
+}
+
+const TOPIC_MAP = new Map(SPEAK_TOPICS.map((t) => [t.id, t]));
+const DEFAULT_TOPIC = SPEAK_TOPICS[0];
+
+function clampInt(val: number | undefined, min: number, max: number, fallback: number): number {
+  if (val === undefined || Number.isNaN(val)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(val)));
+}
+
+function resolveTopic(topicId: string | undefined): {
+  readonly id: string;
+  readonly prompt: string;
+} {
+  const found = topicId ? TOPIC_MAP.get(topicId) : undefined;
+  const chosen = found ?? DEFAULT_TOPIC;
+  return chosen
+    ? { id: chosen.id, prompt: chosen.prompt }
+    : { id: 'stage-1', prompt: 'Start before you feel ready.' };
+}
+
+/** Parses and clamps score-card query params; maps `topicId` strictly against `SPEAK_TOPICS`. */
+export function parseCardParams(searchParams: URLSearchParams): CardParams {
+  const raw = CardQuerySchema.safeParse({
+    topicId: searchParams.get('topicId') ?? undefined,
+    score: searchParams.get('score') ?? undefined,
+    wpm: searchParams.get('wpm') ?? undefined,
+    fillers: searchParams.get('fillers') ?? undefined,
+  });
+  const data = raw.success ? raw.data : {};
+  const topic = resolveTopic(data.topicId);
+  return {
+    topicId: topic.id,
+    topicPrompt: topic.prompt,
+    score: clampInt(data.score, 0, 100, 82),
+    wpm: clampInt(data.wpm, 0, 350, 130),
+    fillers: clampInt(data.fillers, 0, 100, 1),
+  };
+}
+
+/** Encodes score-card params into a compact `topicId,score,wpm,fillers` token for `/?card=`. */
+export function encodeCardToken(params: Omit<CardParams, 'topicPrompt'>): string {
+  const qs = new URLSearchParams({
+    topicId: params.topicId,
+    score: String(params.score),
+    wpm: String(params.wpm),
+    fillers: String(params.fillers),
+  });
+  return qs.toString();
+}
+
+/** Builds the `/api/card?...` image URL for a given set of score-card params. */
+export function buildCardImageUrl(params: Omit<CardParams, 'topicPrompt'>): string {
+  return `/api/card?${encodeCardToken(params)}`;
+}
+
+/** Escapes text safely for XML/SVG interpolation. */
+function escapeXml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/** Wraps a prompt into at most two clean lines for the 1200x630 poster card. */
+function wrapTwoLines(text: string, maxChars = 48): readonly [string, string] {
+  if (text.length <= maxChars) return [text, ''];
+  const cut = text.lastIndexOf(' ', maxChars);
+  const splitAt = cut > 15 ? cut : maxChars;
+  const line1 = text.slice(0, splitAt).trim();
+  const rest = text.slice(splitAt).trim();
+  const line2 = rest.length > maxChars ? `${rest.slice(0, maxChars - 1).trim()}…` : rest;
+  return [line1, line2];
+}
+
+/**
+ * Renders a 1200×630 Paper + Poster score card SVG (cream paper, ink type,
+ * forest-green poster strip, marigold score, topic, WPM, fillers, interactup.in footer).
+ */
+export function renderCardSvg(params: CardParams): string {
+  const [line1, line2] = wrapTwoLines(params.topicPrompt);
+  const subtitle = 'I took the 30-second InteractUp Speak Booth';
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">',
+    '<rect width="1200" height="630" fill="#f5efe6"/>',
+    '<rect x="36" y="36" width="1128" height="558" rx="20" fill="#fbf8f2" stroke="#181818" stroke-width="3"/>',
+    '<rect x="36" y="36" width="380" height="558" rx="20" fill="#184a33"/>',
+    '<text x="226" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="700" letter-spacing="3" fill="#f5efe6">SPEAK BOOTH</text>',
+    `<text x="226" y="335" text-anchor="middle" font-family="system-ui,sans-serif" font-size="168" font-weight="800" fill="#f2a922">${String(params.score)}</text>`,
+    '<text x="226" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#f5efe6">OUT OF 100</text>',
+    `<text x="226" y="510" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#f2a922">${String(params.wpm)} WPM  ·  ${String(params.fillers)} FILLERS</text>`,
+    `<text x="464" y="136" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#184a33">${escapeXml(subtitle.toUpperCase())}</text>`,
+    `<text x="464" y="255" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="#141414">&ldquo;${escapeXml(line1)}${line2 ? '' : '&rdquo;'}</text>`,
+    line2
+      ? `<text x="464" y="310" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="#141414">${escapeXml(line2)}&rdquo;</text>`
+      : '',
+    '<line x1="464" y1="470" x2="1110" y2="470" stroke="#181818" stroke-width="2" stroke-opacity="0.18"/>',
+    '<text x="464" y="534" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#141414">interactup.in</text>',
+    '<text x="1110" y="534" text-anchor="end" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#4a4a4a">100% Free Speaking &amp; Leadership Community</text>',
+    '</svg>',
+  ].join('');
+}

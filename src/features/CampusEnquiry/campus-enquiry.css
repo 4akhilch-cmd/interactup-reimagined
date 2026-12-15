@@ -1,0 +1,114 @@
+.ce-shell {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ce-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--fg);
+}
+
+.ce-sub {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.ce-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ce-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+}
+
+.ce-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ce-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.ce-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.ce-input:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+.ce-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ce-status {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-accent);
+  background-color: var(--bg-elevated);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.ce-status-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg);
+}
+
+.ce-error {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--accent-amber);
+}
+
+.ce-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: var(--accent);
+  color: var(--fg);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ce-btn-secondary {
+  background-color: var(--accent-amber);
+  color: var(--fg-inverse);
+}
+
+.ce-btn:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}

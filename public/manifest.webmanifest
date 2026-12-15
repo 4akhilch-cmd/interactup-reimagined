@@ -1,0 +1,17 @@
+{
+  "name": "InteractUp — Start to be great",
+  "short_name": "InteractUp",
+  "description": "A 100% free global public speaking and leadership community for students, colleges, companies and founders.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3eee4",
+  "theme_color": "#f3eee4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
