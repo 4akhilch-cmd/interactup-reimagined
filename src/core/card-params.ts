@@ -86,15 +86,29 @@ function escapeXml(text: string): string {
     .replace(/'/g, '&#39;');
 }
 
-/** Wraps a prompt into at most two clean lines for the 1200x630 poster card. */
-function wrapTwoLines(text: string, maxChars = 48): readonly [string, string] {
-  if (text.length <= maxChars) return [text, ''];
-  const cut = text.lastIndexOf(' ', maxChars);
-  const splitAt = cut > 15 ? cut : maxChars;
-  const line1 = text.slice(0, splitAt).trim();
-  const rest = text.slice(splitAt).trim();
-  const line2 = rest.length > maxChars ? `${rest.slice(0, maxChars - 1).trim()}…` : rest;
-  return [line1, line2];
+/** Wraps a prompt into at most `maxLines` word-boundary lines that fit the card's text column. */
+function wrapLines(text: string, maxChars = 32, maxLines = 3): readonly string[] {
+  const lines: string[] = [];
+  let current = '';
+  const words = text
+    .split(/\s+/)
+    .flatMap((w) =>
+      Array.from({ length: Math.ceil(w.length / maxChars) }, (_, i) =>
+        w.slice(i * maxChars, (i + 1) * maxChars),
+      ),
+    );
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length <= maxChars) current = next;
+    else {
+      if (current) lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  if (lines.length <= maxLines) return lines;
+  const lastLine = lines[maxLines - 1] ?? '';
+  return [...lines.slice(0, maxLines - 1), `${lastLine.slice(0, maxChars - 1).trim()}…`];
 }
 
 /**
@@ -102,7 +116,8 @@ function wrapTwoLines(text: string, maxChars = 48): readonly [string, string] {
  * forest-green poster strip, marigold score, topic, WPM, fillers, interactup.in footer).
  */
 export function renderCardSvg(params: CardParams): string {
-  const [line1, line2] = wrapTwoLines(params.topicPrompt);
+  const lines = wrapLines(params.topicPrompt);
+  const last = lines.length - 1;
   const subtitle = 'I took the 30-second InteractUp Speak Booth';
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">',
@@ -114,10 +129,10 @@ export function renderCardSvg(params: CardParams): string {
     '<text x="226" y="388" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="600" fill="#f5efe6">OUT OF 100</text>',
     `<text x="226" y="510" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#f2a922">${String(params.wpm)} WPM  ·  ${String(params.fillers)} FILLERS</text>`,
     `<text x="464" y="136" font-family="system-ui,sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#184a33">${escapeXml(subtitle.toUpperCase())}</text>`,
-    `<text x="464" y="255" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="#141414">&ldquo;${escapeXml(line1)}${line2 ? '' : '&rdquo;'}</text>`,
-    line2
-      ? `<text x="464" y="310" font-family="system-ui,sans-serif" font-size="38" font-weight="800" fill="#141414">${escapeXml(line2)}&rdquo;</text>`
-      : '',
+    ...lines.map(
+      (line, i) =>
+        `<text x="464" y="${String(230 + i * 48)}" font-family="system-ui,sans-serif" font-size="36" font-weight="800" fill="#141414">${i === 0 ? '&#8220;' : ''}${escapeXml(line)}${i === last ? '&#8221;' : ''}</text>`,
+    ),
     '<line x1="464" y1="470" x2="1110" y2="470" stroke="#181818" stroke-width="2" stroke-opacity="0.18"/>',
     '<text x="464" y="534" font-family="system-ui,sans-serif" font-size="28" font-weight="800" fill="#141414">interactup.in</text>',
     '<text x="1110" y="534" text-anchor="end" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#4a4a4a">100% Free Speaking &amp; Leadership Community</text>',
